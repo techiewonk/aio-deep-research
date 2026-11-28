@@ -24,8 +24,8 @@ A repository owner should first restrict release tag creation to release maintai
 
 | Repository variable | Effect when `true` |
 |---|---|
-| `GITHUB_STABLE_RELEASE_ENABLED` | A stable tag push can publish a GitHub release. The tag must point to the current `main` commit. |
-| `GITHUB_PRERELEASE_ENABLED` | A beta tag can publish a GitHub prerelease. |
+| `STABLE_RELEASE_ENABLED` | A stable tag push can publish a GitHub release. The tag must point to the current `main` commit. |
+| `PRERELEASE_ENABLED` | A beta tag can publish a GitHub prerelease. |
 | `NPM_TRUSTED_PUBLISHING_ENABLED` | After a successful GitHub publish, dispatch the separate npm workflow; also allow its publish job to run. Enable only after npm trusted publishing is configured. |
 
 The workflow must already be present in the tagged commit. A stable or beta tag push with its GitHub variable unset can build the archive but cannot publish it. Existing releases are not overwritten. Follow the [npm release runbook](npm-release.md) for the first publish and trusted publisher setup.
