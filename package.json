@@ -1,0 +1,63 @@
+{
+  "name": "aio-research",
+  "version": "0.1.0-beta.1",
+  "description": "Installable skills and workflows for reproducible research, research software, and publication.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "aio-research": "bin/aio-research.mjs"
+  },
+  "files": [
+    "bin/",
+    "adapters/fetch-public-file.mjs",
+    "skills/",
+    "agents/",
+    "workflows/",
+    "docs/agent-roadmap.md",
+    "docs/delivery-plan.md",
+    "docs/host-compatibility.md",
+    "docs/npm-release.md",
+    "docs/repository-design.md",
+    "docs/research-phases.md",
+    "docs/research-subphases.md",
+    "docs/skill-roadmap.md",
+    "docs/task-and-artifact-standard.md",
+    "docs/security-and-permissions.md",
+    "schemas/task.schema.json",
+    "schemas/decision.schema.json",
+    "scripts/check-task.mjs",
+    "scripts/compare-evaluations.mjs",
+    "evals/README.md",
+    "examples/synthetic-experiment/README.md",
+    "examples/synthetic-experiment/pilot.mjs",
+    "guardrails/audit-config.mjs",
+    "guardrails/check-policy.mjs",
+    "memory/README.md",
+    "memory/checkpoint.mjs",
+    "plugins/build-local.mjs",
+    "hooks/session-start.mjs",
+    "catalog/skills.json",
+    "catalog/agents.json",
+    "AGENTS.md",
+    "NOTICE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/techiewonk/aio-research.git"
+  },
+  "bugs": {
+    "url": "https://github.com/techiewonk/aio-research/issues"
+  },
+  "homepage": "https://github.com/techiewonk/aio-research#readme",
+  "scripts": {
+    "test": "node --test",
+    "validate": "node bin/aio-research.mjs validate"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "beta"
+  }
+}

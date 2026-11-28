@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "agents": [
+    {
+      "id": "research-planner",
+      "skills": [
+        "research-intake",
+        "research-question-framing",
+        "research-workflow-routing"
+      ]
+    },
+    {
+      "id": "literature-search-specialist",
+      "skills": [
+        "research-review-protocol",
+        "research-scholarly-search",
+        "research-bibliography-management"
+      ]
+    },
+    {
+      "id": "screening-evidence-specialist",
+      "skills": [
+        "research-study-screening",
+        "research-evidence-extraction",
+        "research-study-appraisal",
+        "research-evidence-synthesis"
+      ]
+    },
+    {
+      "id": "research-gap-challenger",
+      "skills": [
+        "research-novelty-challenge",
+        "research-topic-exploration"
+      ]
+    },
+    {
+      "id": "research-methodologist",
+      "skills": [
+        "research-theory-mapping",
+        "research-study-design",
+        "research-sample-justification",
+        "research-protocol-review"
+      ]
+    },
+    {
+      "id": "statistics-inference-reviewer",
+      "skills": [
+        "research-statistical-analysis",
+        "research-sensitivity-analysis",
+        "research-claim-interpretation"
+      ]
+    },
+    {
+      "id": "data-steward",
+      "skills": [
+        "research-ethics-and-data-governance",
+        "research-data-preparation",
+        "research-data-quality-audit"
+      ]
+    },
+    {
+      "id": "survey-qualitative-specialist",
+      "skills": [
+        "research-instrument-design",
+        "research-pilot-readiness",
+        "research-qualitative-analysis",
+        "research-mixed-methods-integration"
+      ]
+    },
+    {
+      "id": "experiment-operator",
+      "skills": [
+        "research-experiment-execution",
+        "research-study-data-collection"
+      ]
+    },
+    {
+      "id": "reproducibility-verifier",
+      "skills": [
+        "research-result-reproduction",
+        "research-code-verification",
+        "research-revision-verification"
+      ]
+    },
+    {
+      "id": "visualization-reviewer",
+      "skills": [
+        "research-statistical-tables",
+        "research-statistical-plots",
+        "research-flow-diagrams",
+        "research-figure-audit"
+      ]
+    },
+    {
+      "id": "evidence-reviewer",
+      "skills": [
+        "research-citation-verification",
+        "research-claim-audit",
+        "research-evidence-extraction"
+      ]
+    },
+    {
+      "id": "manuscript-venue-reviewer",
+      "skills": [
+        "research-venue-selection",
+        "research-manuscript-drafting",
+        "research-manuscript-peer-review"
+      ]
+    },
+    {
+      "id": "peer-review-adjudicator",
+      "skills": [
+        "research-manuscript-peer-review",
+        "research-revision-verification",
+        "research-reviewer-response"
+      ]
+    },
+    {
+      "id": "research-release-coordinator",
+      "skills": [
+        "research-submission-packaging",
+        "research-proof-review",
+        "research-artifact-deposit",
+        "research-post-publication-monitoring"
+      ]
+    },
+    {
+      "id": "thesis-viva-coach",
+      "skills": [
+        "research-thesis-assembly",
+        "research-viva-preparation",
+        "research-defense-corrections"
+      ]
+    },
+    {
+      "id": "project-memory-steward",
+      "skills": [
+        "research-decision-memory",
+        "research-checkpoint-resume",
+        "research-context-budgeting"
+      ]
+    },
+    {
+      "id": "skill-evaluator-maintainer",
+      "skills": [
+        "research-skill-authoring",
+        "research-skill-audit",
+        "research-skill-evaluation"
+      ]
+    },
+    {
+      "id": "dataset-fulltext-specialist",
+      "skills": [
+        "research-dataset-discovery",
+        "research-dataset-collection",
+        "research-paper-retrieval",
+        "research-bibliography-management"
+      ]
+    },
+    {
+      "id": "research-software-engineer",
+      "skills": [
+        "research-software-selection",
+        "research-code-testing",
+        "research-algorithm-implementation",
+        "research-model-training"
+      ]
+    },
+    {
+      "id": "repository-npm-maintainer",
+      "skills": [
+        "research-package-release-review",
+        "research-skill-audit"
+      ]
+    }
+  ]
+}
