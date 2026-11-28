@@ -1,4 +1,4 @@
-name: GitHub prerelease
+name: GitHub release
 
 on:
   push:
@@ -6,19 +6,23 @@ on:
     paths:
       - .github/workflows/github-release.yml
     tags:
-      - 'v*-beta.*'
+      - 'v*.*.*'
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing beta tag, such as v0.1.0-beta.1
+        description: Existing lightweight tag, such as v0.1.0 or v0.1.0-beta.1
         type: string
         required: true
+      commit:
+        description: Approved source commit (required for a manual stable release)
+        type: string
+        required: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: github-prerelease-${{ inputs.tag || github.ref_name }}
+  group: github-release-${{ inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -53,27 +57,40 @@ jobs:
       tag: ${{ steps.target.outputs.tag }}
       commit: ${{ steps.target.outputs.commit }}
       unpublished: ${{ steps.target.outputs.unpublished }}
+      channel: ${{ steps.target.outputs.channel }}
     steps:
-      - name: Resolve an existing beta tag to a commit
+      - name: Resolve an existing release tag to a commit
         id: target
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+          APPROVED_COMMIT: ${{ inputs.commit }}
         run: |
           set -euo pipefail
-          [[ "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)-beta\.(0|[1-9][0-9]*)$ ]]
+          [[ "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-beta\.(0|[1-9][0-9]*))?$ ]]
           commit=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" --jq '.object | select(.type == "commit") | .sha')
           [[ "$commit" =~ ^[a-f0-9]{40}$ ]]
           if [[ "$GITHUB_EVENT_NAME" == push ]]; then test "$GITHUB_SHA" = "$commit"; fi
+          channel=beta
+          if [[ "$RELEASE_TAG" != *-beta.* ]]; then
+            channel=latest
+            main=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+            test "$commit" = "$main"
+            if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+              test "$GITHUB_REF" = refs/heads/main
+              test "$GITHUB_SHA" = "$commit"
+              test "$APPROVED_COMMIT" = "$commit"
+            fi
+          fi
           if response=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" 2>&1); then
-            echo 'The prerelease already exists; nothing will be built or changed.'
+            echo 'The release already exists; nothing will be built or changed.'
             exit 0
           fi
           if ! grep -Fq 'HTTP 404' <<< "$response"; then
             echo 'Could not check whether the tag has a release.' >&2
             exit 1
           fi
-          printf 'tag=%s\ncommit=%s\nunpublished=true\n' "$RELEASE_TAG" "$commit" >> "$GITHUB_OUTPUT"
+          printf 'tag=%s\ncommit=%s\nchannel=%s\nunpublished=true\n' "$RELEASE_TAG" "$commit" "$channel" >> "$GITHUB_OUTPUT"
 
   build:
     needs: resolve
@@ -131,8 +148,10 @@ jobs:
 
   publish:
     needs: [resolve, build]
-    if: vars.GITHUB_PRERELEASE_ENABLED == 'true'
-    environment: github-prerelease
+    if: >-
+      (needs.resolve.outputs.channel == 'beta' && vars.GITHUB_PRERELEASE_ENABLED == 'true') ||
+      (needs.resolve.outputs.channel == 'latest' && (github.event_name == 'workflow_dispatch' || vars.GITHUB_STABLE_RELEASE_ENABLED == 'true'))
+    environment: ${{ needs.resolve.outputs.channel == 'beta' && 'github-prerelease' || 'github-stable-release' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -141,11 +160,12 @@ jobs:
         with:
           name: github-beta
           path: ${{ runner.temp }}/github-beta
-      - name: Publish a prerelease without replacing an existing release
+      - name: Publish the approved GitHub release without replacing a release
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ needs.resolve.outputs.tag }}
           RELEASE_COMMIT: ${{ needs.resolve.outputs.commit }}
+          RELEASE_CHANNEL: ${{ needs.resolve.outputs.channel }}
         working-directory: ${{ runner.temp }}/github-beta
         run: |
           set -euo pipefail
@@ -153,6 +173,30 @@ jobs:
           ref=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" --jq '.object | select(.type == "commit") | .sha')
           test "$ref" = "$RELEASE_COMMIT"
           sha256sum --check "$file.sha256"
+          if [[ "$RELEASE_CHANNEL" == beta ]]; then
+            flags=(--prerelease --latest=false)
+          else
+            test "$RELEASE_CHANNEL" = latest
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$RELEASE_COMMIT"
+            flags=(--latest)
+          fi
           gh release create "$RELEASE_TAG" "$file" "$file.sha256" --repo "$GITHUB_REPOSITORY" \
-            --verify-tag --prerelease --latest=false --title "aio-research $RELEASE_TAG" \
-            --notes 'Verified beta archive and SHA-256 checksum. This GitHub release does not publish to npm.'
+            --verify-tag "${flags[@]}" --title "aio-research $RELEASE_TAG" \
+            --notes "Verified archive and SHA-256 checksum. See the changelog in the tagged source. npm publication is a separate step."
+
+  dispatch-npm:
+    needs: [resolve, publish]
+    if: vars.NPM_TRUSTED_PUBLISHING_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch the separate npm release workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.resolve.outputs.tag }}
+          RELEASE_COMMIT: ${{ needs.resolve.outputs.commit }}
+        run: |
+          set -euo pipefail
+          gh workflow run npm-release.yml --repo "$GITHUB_REPOSITORY" --ref main \
+            -f "version=${RELEASE_TAG#v}" -f "commit=$RELEASE_COMMIT"

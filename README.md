@@ -3,7 +3,7 @@
 <p align="center"><strong>From research question to a result someone else can check.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/techiewonk/aio-research/releases/tag/v0.1.0-beta.1">Download beta</a> ·
+  <a href="https://github.com/techiewonk/aio-research/releases/tag/v0.1.0">Download 0.1.0</a> ·
   <a href="docs/research-phases.md">Explore the 45 phases</a> ·
   <a href="examples/synthetic-experiment/README.md">Run the pilot</a> ·
   <a href="docs/host-compatibility.md">Set up a plugin</a>
@@ -19,13 +19,13 @@ Use the stages that fit the task. A review begins with the exact artifact and ev
 
 ## Quick start
 
-### Use the GitHub beta
+### Use the GitHub release
 
-Download `aio-research-0.1.0-beta.1.tgz` and its checksum from the [GitHub prerelease](https://github.com/techiewonk/aio-research/releases/tag/v0.1.0-beta.1). Verify the checksum, then run these commands from the folder containing the archive:
+Download `aio-research-0.1.0.tgz` and its checksum from the [GitHub release](https://github.com/techiewonk/aio-research/releases/tag/v0.1.0). Verify the checksum, then run these commands from the folder containing the archive:
 
 ```sh
-npx --offline --yes --package ./aio-research-0.1.0-beta.1.tgz -- aio-research list --packs
-npx --offline --yes --package ./aio-research-0.1.0-beta.1.tgz -- aio-research install --project . --dry-run
+npx --offline --yes --package ./aio-research-0.1.0.tgz -- aio-research list --packs
+npx --offline --yes --package ./aio-research-0.1.0.tgz -- aio-research install --project . --dry-run
 ```
 
 Replace `.` with your existing project path. Remove `--dry-run` when the preview shows the intended destination. The tarball is distributed through GitHub Releases; these commands do not depend on an npm registry release.
@@ -83,7 +83,7 @@ The builder selects the starter pack unless you specify another. Use `--all --wi
 | Choose a skill or review role | [Skill roadmap](docs/skill-roadmap.md) · [Agent roadmap](docs/agent-roadmap.md) |
 | Check artifacts and authorization boundaries | [Task and artifact standard](docs/task-and-artifact-standard.md) · [Security and permissions](docs/security-and-permissions.md) |
 | See what runs today and what remains planned | [Delivery plan](docs/delivery-plan.md) · [Repository design](docs/repository-design.md) |
-| Review release procedures | [GitHub prereleases](docs/github-release.md) · [npm releases](docs/npm-release.md) |
+| Review release procedures | [GitHub releases](docs/github-release.md) · [npm releases](docs/npm-release.md) |
 
 ## Verify a change
 

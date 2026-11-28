@@ -1,6 +1,6 @@
 {
   "name": "aio-research",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0",
   "description": "Installable skills and workflows for reproducible research, research software, and publication.",
   "type": "module",
   "license": "Apache-2.0",
@@ -43,6 +43,7 @@
     "catalog/skills.json",
     "catalog/agents.json",
     "AGENTS.md",
+    "CHANGELOG.md",
     "NOTICE"
   ],
   "repository": {
@@ -58,7 +59,6 @@
     "validate": "node bin/aio-research.mjs validate"
   },
   "publishConfig": {
-    "access": "public",
-    "tag": "beta"
+    "access": "public"
   }
 }
