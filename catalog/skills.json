@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "skills": [
+    {
+      "id": "research-paper-retrieval",
+      "phase": "R08",
+      "summary": "Resolve source identity and retrieve accessible paper versions."
+    },
+    {
+      "id": "research-statistical-analysis",
+      "phase": "R25",
+      "summary": "Generate reproducible statistical results and uncertainty."
+    },
+    {
+      "id": "research-figure-planning",
+      "phase": "R33",
+      "summary": "Route statistical figures, flows, schematics, and illustrations."
+    },
+    {
+      "id": "research-software-selection",
+      "phase": "R23",
+      "summary": "Evaluate reusable research software and record the versioned reuse decision."
+    },
+    {
+      "id": "research-code-testing",
+      "phase": "R27",
+      "summary": "Test a research-code change against explicit expectations and frozen fixtures."
+    },
+    {
+      "id": "research-code-verification",
+      "phase": "R29",
+      "summary": "Independently rerun research code and verify recorded outputs against a contract."
+    },
+    {
+      "id": "research-experiment-execution",
+      "phase": "R23",
+      "summary": "Record an experiment and verify a local synthetic run with pinned inputs."
+    },
+    {
+      "id": "research-statistical-tables",
+      "phase": "R33",
+      "summary": "Render a reproducible statistical table from a versioned results ledger."
+    },
+    {
+      "id": "research-statistical-plots",
+      "phase": "R33",
+      "summary": "Plot paired differences from a versioned synthetic results ledger."
+    },
+    {
+      "id": "research-claim-audit",
+      "phase": "R34",
+      "summary": "Check claims against exact evidence; verify the paired pilot's claim record."
+    },
+    {
+      "id": "research-dataset-collection",
+      "phase": "R22",
+      "summary": "Collect an authorized local dataset file with a pinned digest and acquisition receipt."
+    },
+    {
+      "id": "research-flow-diagrams",
+      "phase": "R33",
+      "summary": "Reconcile a serial screening or participant ledger and emit an editable flow."
+    },
+    {
+      "id": "research-scientific-schematics",
+      "phase": "R33",
+      "summary": "Render an editable directed method schematic with versioned source provenance."
+    },
+    {
+      "id": "research-conceptual-illustrations",
+      "phase": "R33",
+      "summary": "Render a labeled three-panel conceptual image from an approved brief."
+    },
+    {
+      "id": "research-figure-audit",
+      "phase": "R33",
+      "summary": "Audit exact figure, source and caption files before manual review."
+    },
+    {
+      "id": "research-supplement-packaging",
+      "phase": "R33",
+      "summary": "Stage a local set of reviewed supplements with exact digests."
+    },
+    {
+      "id": "research-study-screening",
+      "phase": "R07",
+      "summary": "Validate study decisions and produce reconciled flow counts."
+    },
+    {
+      "id": "research-evidence-extraction",
+      "phase": "R09",
+      "summary": "Pin an excerpt to exact UTF-8 source bytes and locators."
+    },
+    {
+      "id": "research-model-training",
+      "phase": "R27",
+      "summary": "Fit and evaluate a local model baseline with explicit split checks."
+    },
+    {
+      "id": "research-intake",
+      "phase": "R00",
+      "summary": "Scope a new research project."
+    },
+    {
+      "id": "research-supervision-milestones",
+      "phase": "R01",
+      "summary": "Plan research supervision milestones."
+    },
+    {
+      "id": "research-topic-exploration",
+      "phase": "R02",
+      "summary": "Explore candidate research topics."
+    },
+    {
+      "id": "research-topic-feasibility",
+      "phase": "R03",
+      "summary": "Compare feasibility and choose a fallback."
+    },
+    {
+      "id": "research-question-framing",
+      "phase": "R04",
+      "summary": "Frame a bounded research question."
+    },
+    {
+      "id": "research-novelty-challenge",
+      "phase": "R11",
+      "summary": "Challenge a claim of novelty."
+    },
+    {
+      "id": "research-review-protocol",
+      "phase": "R05",
+      "summary": "Specify a review protocol before screening."
+    },
+    {
+      "id": "research-scholarly-search",
+      "phase": "R06",
+      "summary": "Design and record a replayable scholarly search."
+    },
+    {
+      "id": "research-bibliography-management",
+      "phase": "R08",
+      "summary": "Normalize and maintain research bibliographic records."
+    },
+    {
+      "id": "research-study-appraisal",
+      "phase": "R09",
+      "summary": "Appraise the methods and limitations of a study."
+    },
+    {
+      "id": "research-evidence-synthesis",
+      "phase": "R10",
+      "summary": "Synthesize eligible studies and conflicting evidence."
+    },
+    {
+      "id": "research-theory-mapping",
+      "phase": "R12",
+      "summary": "Map a theory, mechanism or contribution model."
+    },
+    {
+      "id": "research-hypothesis-formulation",
+      "phase": "R13",
+      "summary": "Specify hypotheses, propositions or proof obligations."
+    },
+    {
+      "id": "research-study-design",
+      "phase": "R14",
+      "summary": "Design a study with defensible comparisons."
+    },
+    {
+      "id": "research-sample-justification",
+      "phase": "R15",
+      "summary": "Justify sample size, precision or case selection."
+    },
+    {
+      "id": "research-ethics-and-data-governance",
+      "phase": "R17",
+      "summary": "Record ethics and data governance decisions."
+    },
+    {
+      "id": "research-proposal-and-funding",
+      "phase": "R18",
+      "summary": "Prepare a research proposal and funding rationale."
+    },
+    {
+      "id": "research-preregistration",
+      "phase": "R19",
+      "summary": "Freeze confirmatory choices and document amendments."
+    },
+    {
+      "id": "research-protocol-review",
+      "phase": "R20",
+      "summary": "Review a protocol before execution."
+    },
+    {
+      "id": "research-instrument-design",
+      "phase": "R16",
+      "summary": "Design and check a versioned research instrument."
+    },
+    {
+      "id": "research-pilot-readiness",
+      "phase": "R21",
+      "summary": "Test whether an instrument or procedure is ready."
+    },
+    {
+      "id": "research-qualitative-analysis",
+      "phase": "R26",
+      "summary": "Interpret qualitative evidence with an audit trail."
+    },
+    {
+      "id": "research-mixed-methods-integration",
+      "phase": "R26",
+      "summary": "Integrate evidence from distinct research methods."
+    },
+    {
+      "id": "research-dataset-discovery",
+      "phase": "R22",
+      "summary": "Compare candidate datasets before transfer."
+    },
+    {
+      "id": "research-study-data-collection",
+      "phase": "R22",
+      "summary": "Record authorized study data collection."
+    },
+    {
+      "id": "research-data-preparation",
+      "phase": "R24",
+      "summary": "Prepare an analysis-ready dataset with exact lineage."
+    },
+    {
+      "id": "research-data-quality-audit",
+      "phase": "R24",
+      "summary": "Audit dataset quality before inference."
+    },
+    {
+      "id": "research-result-reproduction",
+      "phase": "R29",
+      "summary": "Reproduce a recorded research result independently."
+    },
+    {
+      "id": "research-sensitivity-analysis",
+      "phase": "R28",
+      "summary": "Check how assumptions and deviations change conclusions."
+    },
+    {
+      "id": "research-claim-interpretation",
+      "phase": "R30",
+      "summary": "Calibrate a research claim to the evidence."
+    },
+    {
+      "id": "research-algorithm-selection",
+      "phase": "R27",
+      "summary": "Choose an algorithm and defensible baseline."
+    },
+    {
+      "id": "research-algorithm-implementation",
+      "phase": "R27",
+      "summary": "Implement a bounded research algorithm."
+    },
+    {
+      "id": "research-algorithm-benchmarking",
+      "phase": "R27",
+      "summary": "Benchmark algorithms against a fixed comparison."
+    },
+    {
+      "id": "research-formal-evaluation",
+      "phase": "R27",
+      "summary": "Check a formal, theoretical or symbolic result."
+    },
+    {
+      "id": "research-model-development",
+      "phase": "R27",
+      "summary": "Design a model and evaluation protocol before training."
+    },
+    {
+      "id": "research-model-evaluation",
+      "phase": "R27",
+      "summary": "Evaluate a frozen model on approved data."
+    },
+    {
+      "id": "research-code-review",
+      "phase": "R29",
+      "summary": "Review a research code change before accepting results."
+    },
+    {
+      "id": "research-venue-selection",
+      "phase": "R31",
+      "summary": "Compare publication venues and reporting requirements."
+    },
+    {
+      "id": "research-manuscript-drafting",
+      "phase": "R32",
+      "summary": "Draft a manuscript from a verified evidence set."
+    },
+    {
+      "id": "research-citation-verification",
+      "phase": "R34",
+      "summary": "Check citation identity and passage support."
+    },
+    {
+      "id": "research-manuscript-peer-review",
+      "phase": "R35",
+      "summary": "Conduct a structured internal manuscript review."
+    },
+    {
+      "id": "research-revision-verification",
+      "phase": "R36",
+      "summary": "Verify closure on a revised research artifact."
+    },
+    {
+      "id": "research-submission-packaging",
+      "phase": "R37",
+      "summary": "Prepare a submission candidate for owner approval."
+    },
+    {
+      "id": "research-reviewer-response",
+      "phase": "R38",
+      "summary": "Respond to external peer-review findings."
+    },
+    {
+      "id": "research-proof-review",
+      "phase": "R39",
+      "summary": "Check publication proofs against approved files."
+    },
+    {
+      "id": "research-thesis-assembly",
+      "phase": "R40",
+      "summary": "Assemble a coherent thesis from versioned work."
+    },
+    {
+      "id": "research-viva-preparation",
+      "phase": "R41",
+      "summary": "Prepare an evidence-linked defense."
+    },
+    {
+      "id": "research-defense-corrections",
+      "phase": "R41",
+      "summary": "Track and verify examiner-requested corrections."
+    },
+    {
+      "id": "research-artifact-deposit",
+      "phase": "R42",
+      "summary": "Prepare an approved archival deposit."
+    },
+    {
+      "id": "research-post-publication-monitoring",
+      "phase": "R43",
+      "summary": "Monitor a publication and its research artifacts."
+    },
+    {
+      "id": "research-correction-assessment",
+      "phase": "R43",
+      "summary": "Assess a possible correction to published research."
+    },
+    {
+      "id": "research-workflow-routing",
+      "phase": "R44",
+      "summary": "Choose and re-enter a research workflow."
+    },
+    {
+      "id": "research-task-contracts",
+      "phase": "R00",
+      "summary": "Define a checkable research task contract."
+    },
+    {
+      "id": "research-context-budgeting",
+      "phase": "R44",
+      "summary": "Bound context while retaining research evidence."
+    },
+    {
+      "id": "research-checkpoint-resume",
+      "phase": "R44",
+      "summary": "Resume from a verified artifact checkpoint."
+    },
+    {
+      "id": "research-decision-memory",
+      "phase": "R44",
+      "summary": "Remember a scoped research decision."
+    },
+    {
+      "id": "research-skill-authoring",
+      "phase": "R44",
+      "summary": "Author a standalone research skill."
+    },
+    {
+      "id": "research-skill-audit",
+      "phase": "R44",
+      "summary": "Audit the skill catalog for overlap and readiness."
+    },
+    {
+      "id": "research-skill-evaluation",
+      "phase": "R44",
+      "summary": "Evaluate a proposed skill change against a baseline."
+    },
+    {
+      "id": "research-package-release-review",
+      "phase": "R44",
+      "summary": "Review the exact package before npm or host release."
+    }
+  ],
+  "packs": [
+    {
+      "id": "starter",
+      "summary": "Paper retrieval, statistics, and figure planning.",
+      "skills": [
+        "research-paper-retrieval",
+        "research-statistical-analysis",
+        "research-figure-planning"
+      ]
+    },
+    {
+      "id": "research-engineering",
+      "summary": "Software reuse, test-first research code, and independent verification.",
+      "skills": [
+        "research-software-selection",
+        "research-code-testing",
+        "research-code-verification"
+      ]
+    }
+  ]
+}

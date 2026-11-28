@@ -1,0 +1,127 @@
+name: Publish npm release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact version of an already published GitHub release
+        required: true
+        type: string
+      commit:
+        description: Approved source commit targeted by the release tag
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-release-${{ inputs.version }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'techiewonk/aio-research' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      channel: ${{ steps.archive.outputs.channel }}
+      sha256: ${{ steps.archive.outputs.sha256 }}
+    steps:
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Download and verify the exact GitHub release archive
+        id: archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          RELEASE_COMMIT: ${{ inputs.commit }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-beta\.(0|[1-9][0-9]*))?$ ]]
+          tag="v$RELEASE_VERSION"
+          file="aio-research-$RELEASE_VERSION.tgz"
+          channel=latest
+          prerelease=false
+          if [[ "$RELEASE_VERSION" == *-beta.* ]]; then
+            channel=beta
+            prerelease=true
+          fi
+          [[ "$RELEASE_COMMIT" =~ ^[a-f0-9]{40}$ ]]
+          commit=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq '.object | select(.type == "commit") | .sha')
+          test "$commit" = "$RELEASE_COMMIT"
+          relation=$(gh api "repos/$GITHUB_REPOSITORY/compare/$commit...$GITHUB_SHA" --jq .status)
+          [[ "$relation" == identical || "$relation" == ahead ]]
+          release=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag")
+          digest=$(jq -er --arg file "$file" --argjson prerelease "$prerelease" '
+            select(.draft == false and .prerelease == $prerelease)
+            | .assets[] | select(.name == $file and .state == "uploaded") | .digest
+          ' <<< "$release")
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          archive="$RUNNER_TEMP/npm-release"
+          mkdir "$archive"
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir "$archive" --pattern "$file" --pattern "$file.sha256"
+          printf '%s  %s\n' "${digest#sha256:}" "$file" | cmp - "$archive/$file.sha256"
+          (cd "$archive" && sha256sum --check "$file.sha256")
+          tar -xOf "$archive/$file" package/package.json | node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            const manifest = JSON.parse(readFileSync(0, "utf8"));
+            if (manifest.name !== "aio-research" || manifest.version !== process.env.RELEASE_VERSION || manifest.publishConfig?.access !== "public") {
+              throw new Error("Published archive does not match the requested package version.");
+            }
+          '
+          consumer="$RUNNER_TEMP/npm-consumer"
+          npm install --prefix "$consumer" --offline --ignore-scripts --no-audit --no-fund --no-save --package-lock=false "$archive/$file"
+          "$consumer/node_modules/.bin/aio-research" validate
+          pilot="$consumer/node_modules/aio-research/examples/synthetic-experiment/pilot.mjs"
+          node "$pilot" run "$consumer/synthetic-run"
+          node "$pilot" verify "$consumer/synthetic-run"
+          test "$(sha256sum "$archive/$file" | cut -d ' ' -f 1)" = "${digest#sha256:}"
+          mv "$archive/$file" "$archive/package.tgz"
+          printf '%s  package.tgz\n' "${digest#sha256:}" > "$archive/package.sha256"
+          printf 'channel=%s\nsha256=%s\n' "$channel" "${digest#sha256:}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: aio-research-npm-release
+          path: |
+            ${{ runner.temp }}/npm-release/package.tgz
+            ${{ runner.temp }}/npm-release/package.sha256
+          if-no-files-found: error
+
+  publish:
+    needs: verify
+    if: vars.NPM_TRUSTED_PUBLISHING_ENABLED == 'true'
+    environment: npm-release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org/
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: aio-research-npm-release
+          path: ${{ runner.temp }}/npm-release
+      - name: Publish the verified archive with the matching dist-tag
+        env:
+          NPM_CHANNEL: ${{ needs.verify.outputs.channel }}
+          RELEASE_SHA256: ${{ needs.verify.outputs.sha256 }}
+        working-directory: ${{ runner.temp }}/npm-release
+        run: |
+          set -euo pipefail
+          [[ "$NPM_CHANNEL" == latest || "$NPM_CHANNEL" == beta ]]
+          node --input-type=module -e '
+            const [major, minor, patch] = process.argv[1].split(".").map(Number);
+            if (major < 11 || (major === 11 && (minor < 5 || (minor === 5 && patch < 1)))) {
+              throw new Error("npm 11.5.1 or newer is required for trusted publishing.");
+            }
+          ' "$(npm --version)"
+          [[ "$RELEASE_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          printf '%s  package.tgz\n' "$RELEASE_SHA256" | cmp - package.sha256
+          sha256sum --check package.sha256
+          npm publish ./package.tgz --registry https://registry.npmjs.org/ --tag "$NPM_CHANNEL" --access public --ignore-scripts
