@@ -11,12 +11,21 @@ on:
         description: Approved source commit targeted by the release tag
         required: true
         type: string
+      use_token:
+        description: One-time stable first publish using the npm-release environment secret
+        required: false
+        type: boolean
+        default: false
+      sha256:
+        description: Independently verified GitHub archive SHA-256 (required for first-publish mode)
+        required: false
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: npm-release-${{ inputs.version }}
+  group: npm-release
   cancel-in-progress: false
 
 jobs:
@@ -37,6 +46,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_VERSION: ${{ inputs.version }}
           RELEASE_COMMIT: ${{ inputs.commit }}
+          USE_TOKEN: ${{ inputs.use_token }}
+          APPROVED_SHA256: ${{ inputs.sha256 }}
         run: |
           set -euo pipefail
           [[ "$RELEASE_VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-beta\.(0|[1-9][0-9]*))?$ ]]
@@ -59,6 +70,11 @@ jobs:
             | .assets[] | select(.name == $file and .state == "uploaded") | .digest
           ' <<< "$release")
           [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          if [[ "$USE_TOKEN" == true ]]; then
+            test "$channel" = latest
+            [[ "$APPROVED_SHA256" =~ ^[a-f0-9]{64}$ ]]
+            test "$APPROVED_SHA256" = "${digest#sha256:}"
+          fi
           archive="$RUNNER_TEMP/npm-release"
           mkdir "$archive"
           gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir "$archive" --pattern "$file" --pattern "$file.sha256"
@@ -71,13 +87,6 @@ jobs:
               throw new Error("Published archive does not match the requested package version.");
             }
           '
-          consumer="$RUNNER_TEMP/npm-consumer"
-          npm install --prefix "$consumer" --offline --ignore-scripts --no-audit --no-fund --no-save --package-lock=false "$archive/$file"
-          "$consumer/node_modules/.bin/aio-research" validate
-          pilot="$consumer/node_modules/aio-research/examples/synthetic-experiment/pilot.mjs"
-          node "$pilot" run "$consumer/synthetic-run"
-          node "$pilot" verify "$consumer/synthetic-run"
-          test "$(sha256sum "$archive/$file" | cut -d ' ' -f 1)" = "${digest#sha256:}"
           mv "$archive/$file" "$archive/package.tgz"
           printf '%s  package.tgz\n' "${digest#sha256:}" > "$archive/package.sha256"
           printf 'channel=%s\nsha256=%s\n' "$channel" "${digest#sha256:}" >> "$GITHUB_OUTPUT"
@@ -89,9 +98,38 @@ jobs:
             ${{ runner.temp }}/npm-release/package.sha256
           if-no-files-found: error
 
-  publish:
+  smoke-test:
     needs: verify
-    if: vars.NPM_TRUSTED_PUBLISHING_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: aio-research-npm-release
+          path: ${{ runner.temp }}/npm-release
+      - name: Install and run the exact archive without publication credentials
+        env:
+          RELEASE_SHA256: ${{ needs.verify.outputs.sha256 }}
+        working-directory: ${{ runner.temp }}/npm-release
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          printf '%s  package.tgz\n' "$RELEASE_SHA256" | cmp - package.sha256
+          sha256sum --check package.sha256
+          consumer="$RUNNER_TEMP/npm-consumer"
+          npm install --prefix "$consumer" --offline --ignore-scripts --no-audit --no-fund --no-save --package-lock=false ./package.tgz
+          "$consumer/node_modules/.bin/aio-research" validate
+          pilot="$consumer/node_modules/aio-research/examples/synthetic-experiment/pilot.mjs"
+          node "$pilot" run "$consumer/synthetic-run"
+          node "$pilot" verify "$consumer/synthetic-run"
+
+  publish:
+    needs: [verify, smoke-test]
+    if: ${{ !inputs.use_token && vars.NPM_TRUSTED_PUBLISHING_ENABLED == 'true' }}
     environment: npm-release
     runs-on: ubuntu-latest
     permissions:
@@ -125,3 +163,42 @@ jobs:
           printf '%s  package.tgz\n' "$RELEASE_SHA256" | cmp - package.sha256
           sha256sum --check package.sha256
           npm publish ./package.tgz --registry https://registry.npmjs.org/ --tag "$NPM_CHANNEL" --access public --ignore-scripts
+
+  first-publish:
+    needs: [verify, smoke-test]
+    if: inputs.use_token && needs.verify.outputs.channel == 'latest'
+    environment: npm-release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org/
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: aio-research-npm-release
+          path: ${{ runner.temp }}/npm-release
+      - name: Publish the verified stable archive using the environment token
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          RELEASE_SHA256: ${{ needs.verify.outputs.sha256 }}
+        working-directory: ${{ runner.temp }}/npm-release
+        run: |
+          set -euo pipefail
+          if [[ -z "$NODE_AUTH_TOKEN" ]]; then
+            echo 'Add NPM_TOKEN to the npm-release environment before requesting first-publish mode.' >&2
+            exit 1
+          fi
+          [[ "$RELEASE_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          printf '%s  package.tgz\n' "$RELEASE_SHA256" | cmp - package.sha256
+          sha256sum --check package.sha256
+          npm whoami --registry https://registry.npmjs.org/ >/dev/null
+          node --input-type=module <<'NODE'
+          const response = await fetch("https://registry.npmjs.org/aio-research", { signal: AbortSignal.timeout(15000) });
+          if (response.status !== 404) throw new Error(`First-publish mode requires an unpublished namespace (HTTP ${response.status}).`);
+          await response.body?.cancel();
+          NODE
+          npm publish ./package.tgz --registry https://registry.npmjs.org/ --tag latest --access public --ignore-scripts

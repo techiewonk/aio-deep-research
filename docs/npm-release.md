@@ -8,7 +8,9 @@ Download `aio-research-0.1.0.tgz` and its checksum from the [GitHub release](htt
 
 ## First npm publication
 
-A repository workflow cannot use npm trusted publishing until an authorized maintainer can configure trust on the npm package. Verify name eligibility and authentication before the first publish. In an interactive terminal, from the directory containing the exact reviewed tarball:
+A repository workflow cannot use npm trusted publishing until an authorized maintainer can configure trust on the npm package. For the first stable release only, the owner can dispatch **Publish npm release** from `main` with the version, exact tagged commit, verified archive SHA-256, and `use_token=true`. This requires a publish-capable `NPM_TOKEN` secret on the GitHub `npm-release` environment. Use the shortest-lived token with only the needed npm permissions, restrict the environment to `main`, and configure a reviewer when a separate approver is available. The token path runs only for a stable archive and a namespace that is not yet published. The token is not used by automatic dispatches; revoke it and remove the secret after bootstrap.
+
+If you prefer an interactive first publish, verify name eligibility and authentication. In your terminal, from the directory containing the exact reviewed tarball:
 
 ```sh
 npm login --registry https://registry.npmjs.org/
