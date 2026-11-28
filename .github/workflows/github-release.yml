@@ -149,8 +149,8 @@ jobs:
   publish:
     needs: [resolve, build]
     if: >-
-      (needs.resolve.outputs.channel == 'beta' && vars.GITHUB_PRERELEASE_ENABLED == 'true') ||
-      (needs.resolve.outputs.channel == 'latest' && (github.event_name == 'workflow_dispatch' || vars.GITHUB_STABLE_RELEASE_ENABLED == 'true'))
+      (needs.resolve.outputs.channel == 'beta' && vars.PRERELEASE_ENABLED == 'true') ||
+      (needs.resolve.outputs.channel == 'latest' && (github.event_name == 'workflow_dispatch' || vars.STABLE_RELEASE_ENABLED == 'true'))
     environment: ${{ needs.resolve.outputs.channel == 'beta' && 'github-prerelease' || 'github-stable-release' }}
     runs-on: ubuntu-latest
     permissions:
