@@ -1,0 +1,158 @@
+name: GitHub prerelease
+
+on:
+  push:
+    branches: [automation/github-releases]
+    paths:
+      - .github/workflows/github-release.yml
+    tags:
+      - 'v*-beta.*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing beta tag, such as v0.1.0-beta.1
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-prerelease-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  verify-published:
+    if: github.repository == 'techiewonk/aio-research' && github.event_name == 'push' && github.ref == 'refs/heads/automation/github-releases'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify the already published beta without modifying it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: v0.1.0-beta.1
+          RELEASE_COMMIT: 4dc62d16019bf454cb899b7909b1948ac1881837
+          RELEASE_SHA256: cdcf294304bad609f26e3551c2b7e53d6694db1fc6d13adc54a38a89b50ea0f3
+        run: |
+          set -euo pipefail
+          file="aio-research-${RELEASE_TAG#v}.tgz"
+          ref=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" --jq '.object | select(.type == "commit") | .sha')
+          test "$ref" = "$RELEASE_COMMIT"
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease,assets | jq -e \
+            --arg file "$file" '(.isDraft == false) and .isPrerelease and ([.assets[].name] | sort == ([$file, ($file + ".sha256")] | sort))'
+          dir="$RUNNER_TEMP/published-beta"
+          mkdir "$dir"
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --dir "$dir" --pattern "$file" --pattern "$file.sha256"
+          printf '%s  %s\n' "$RELEASE_SHA256" "$file" | cmp - "$dir/$file.sha256"
+          (cd "$dir" && sha256sum --check "$file.sha256")
+          printf 'Verified existing prerelease %s at %s. No release changes made.\n' "$RELEASE_TAG" "$RELEASE_COMMIT"
+
+  resolve:
+    if: github.repository == 'techiewonk/aio-research' && (github.ref_type == 'tag' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.target.outputs.tag }}
+      commit: ${{ steps.target.outputs.commit }}
+      unpublished: ${{ steps.target.outputs.unpublished }}
+    steps:
+      - name: Resolve an existing beta tag to a commit
+        id: target
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)-beta\.(0|[1-9][0-9]*)$ ]]
+          commit=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" --jq '.object | select(.type == "commit") | .sha')
+          [[ "$commit" =~ ^[a-f0-9]{40}$ ]]
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then test "$GITHUB_SHA" = "$commit"; fi
+          if response=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" 2>&1); then
+            echo 'The prerelease already exists; nothing will be built or changed.'
+            exit 0
+          fi
+          if ! grep -Fq 'HTTP 404' <<< "$response"; then
+            echo 'Could not check whether the tag has a release.' >&2
+            exit 1
+          fi
+          printf 'tag=%s\ncommit=%s\nunpublished=true\n' "$RELEASE_TAG" "$commit" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: resolve
+    if: needs.resolve.outputs.unpublished == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.resolve.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Match the tag to the packaged version
+        env:
+          RELEASE_TAG: ${{ needs.resolve.outputs.tag }}
+          RELEASE_COMMIT: ${{ needs.resolve.outputs.commit }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$RELEASE_COMMIT"
+          node --input-type=module <<'NODE'
+          import { readFileSync } from "node:fs";
+          const { name, version } = JSON.parse(readFileSync("package.json", "utf8"));
+          if (name !== "aio-research" || `v${version}` !== process.env.RELEASE_TAG) {
+            throw new Error("Package name or version does not match the release tag.");
+          }
+          NODE
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run validate
+      - run: node scripts/check-repo-links.mjs
+      - name: Pack and smoke-test the exact release archive
+        env:
+          RELEASE_TAG: ${{ needs.resolve.outputs.tag }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/github-beta"
+          mkdir "$dir"
+          file="aio-research-${RELEASE_TAG#v}.tgz"
+          npm pack --ignore-scripts --pack-destination "$dir" --json > "$RUNNER_TEMP/pack.json"
+          node scripts/check-package.mjs < "$RUNNER_TEMP/pack.json"
+          consumer="$RUNNER_TEMP/consumer"
+          npm install --prefix "$consumer" --offline --ignore-scripts --no-audit --no-fund --no-save --package-lock=false "$dir/$file"
+          "$consumer/node_modules/.bin/aio-research" validate
+          pilot="$consumer/node_modules/aio-research/examples/synthetic-experiment/pilot.mjs"
+          node "$pilot" run "$consumer/synthetic-run"
+          node "$pilot" verify "$consumer/synthetic-run"
+          (cd "$dir" && sha256sum "$file" > "$file.sha256")
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: github-beta
+          path: ${{ runner.temp }}/github-beta/
+          if-no-files-found: error
+
+  publish:
+    needs: [resolve, build]
+    if: vars.GITHUB_PRERELEASE_ENABLED == 'true'
+    environment: github-prerelease
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: github-beta
+          path: ${{ runner.temp }}/github-beta
+      - name: Publish a prerelease without replacing an existing release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.resolve.outputs.tag }}
+          RELEASE_COMMIT: ${{ needs.resolve.outputs.commit }}
+        working-directory: ${{ runner.temp }}/github-beta
+        run: |
+          set -euo pipefail
+          file="aio-research-${RELEASE_TAG#v}.tgz"
+          ref=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" --jq '.object | select(.type == "commit") | .sha')
+          test "$ref" = "$RELEASE_COMMIT"
+          sha256sum --check "$file.sha256"
+          gh release create "$RELEASE_TAG" "$file" "$file.sha256" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --prerelease --latest=false --title "aio-research $RELEASE_TAG" \
+            --notes 'Verified beta archive and SHA-256 checksum. This GitHub release does not publish to npm.'

@@ -18,6 +18,7 @@
     "workflows/",
     "docs/agent-roadmap.md",
     "docs/delivery-plan.md",
+    "docs/github-release.md",
     "docs/host-compatibility.md",
     "docs/npm-release.md",
     "docs/repository-design.md",

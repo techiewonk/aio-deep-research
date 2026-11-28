@@ -34,6 +34,7 @@ Use an existing project as the target. With no selector the installer copies onl
 | Research reference audit (`docs/research-references.md`, source checkout only) | Pinned inventory, targeted source comparisons, scope limits, and adoption evidence |
 | [Repository and skill design](docs/repository-design.md) | Canonical skills, agent roles, artifacts and milestones |
 | [Claude Code and Codex plugins](docs/host-compatibility.md) | Build and validate local plugins without changing normal settings |
-| [npm packaging and release](docs/npm-release.md) | Local packaging, verification and future release setup |
+| [GitHub prereleases](docs/github-release.md) | Tagged archive verification and release through Actions |
+| [npm packaging and release](docs/npm-release.md) | Local packaging, verification and separate npm setup |
 
 Run `npm test` and `npm run validate` for the local checks. The skills guide tasks through the host agent and its available tools. The CLI lists, validates and installs the bundles.
