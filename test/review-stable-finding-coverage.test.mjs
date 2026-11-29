@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -21,7 +21,7 @@ const artifacts = {
 };
 
 function fixture(t, contents) {
-  const root = mkdtempSync(join(process.env.CLAUDE_TEST_SCRATCHPAD || tmpdir(), 'stable-finding-'));
+  const root = mkdtempSync(join(realpathSync(process.env.CLAUDE_TEST_SCRATCHPAD || tmpdir()), 'stable-finding-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const paths = Object.fromEntries(Object.keys(contents).map(name => [name, join(root, name)]));
   const pins = Object.freeze(Object.fromEntries(Object.entries(contents).map(([name, bytes]) => [name, sha(bytes)])));

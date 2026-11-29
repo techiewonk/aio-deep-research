@@ -21,11 +21,12 @@ const newReceipt = (revision = 'first') => ({
   views: request.views.map(view => ({ ...structuredClone(view), status: 'pass',
     observation: 'Synthetic note: labels and legend fit; braces { } and a "quoted": value.', findings: [] }))
 });
-const run = (receipt, revision = 'first') => {
+const run = (receipt, revision = 'first', allowClosedPipe = false) => {
   const input = typeof receipt === 'string' ? receipt : JSON.stringify(receipt);
   const workspace = fileURLToPath(new URL(`${revision}/`, fixture));
   const result = spawnSync(process.execPath, [script, workspace, fileURLToPath(requestFile), '-'], { input, encoding: 'utf8' });
-  assert.ifError(result.error);
+  // The bounded reader can close stdin before the parent finishes an oversized write.
+  if (!(allowClosedPipe && result.error?.code === 'EPIPE')) assert.ifError(result.error);
   return result;
 };
 const resultFor = (receipt, code, revision) => {
@@ -130,7 +131,7 @@ test('does not round a changed size into a match and caps piped receipts', () =>
   assert.equal(changed.status, 2);
   assert.equal(changed.stdout, '');
   assert.match(changed.stderr, /canonical JSON numbers/);
-  const oversized = run(' '.repeat(1024 * 1024 + 1));
+  const oversized = run(' '.repeat(1024 * 1024 + 1), 'first', true);
   assert.equal(oversized.status, 2);
   assert.equal(oversized.stdout, '');
   assert.match(oversized.stderr, /size limit/);

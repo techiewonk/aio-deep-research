@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -38,7 +38,7 @@ const pins = {
 };
 
 function replay(t, returned, { originalBytes = original, originalPin = pins.original, returnedPin = sha(returned) } = {}) {
-  const dir = mkdtempSync(join(tmpdir(), 'held-note-round-trip-'));
+  const dir = mkdtempSync(join(realpathSync(tmpdir()), 'held-note-round-trip-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const before = join(dir, 'original.json');
   const after = join(dir, 'returned.json');
