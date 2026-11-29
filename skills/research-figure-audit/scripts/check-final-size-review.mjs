@@ -17,26 +17,41 @@ const isContext = value => objectWith(value, sizeFields) && isText(value.placeme
   positive(value.width) && positive(value.height) && units.has(value.unit);
 
 function readLocal(path, maxBytes) {
-  if (path === 0 && process.stdin.isTTY) throw new Error('Supply the receipt through standard input.');
-  if (path !== 0 && !lstatSync(path).isFile()) throw new Error('Expected a regular local file.');
-  const fd = path === 0 ? 0 : openSync(path, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0));
+  if (!lstatSync(path).isFile()) throw new Error('Expected a regular local file.');
+  const fd = openSync(path, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0));
   try {
-    const stat = path === 0 ? null : fstatSync(fd);
-    if (stat && (!stat.isFile() || stat.size > maxBytes)) throw new Error('Expected a regular local file within the size limit.');
-    const buffer = Buffer.alloc((stat?.size ?? maxBytes) + 1);
+    const stat = fstatSync(fd);
+    if (!stat.isFile() || stat.size > maxBytes) throw new Error('Expected a regular local file within the size limit.');
+    const buffer = Buffer.alloc(stat.size + 1);
     let size = 0;
     while (size < buffer.length) {
       const n = readSync(fd, buffer, size, buffer.length - size, null);
       if (!n) break;
       size += n;
     }
-    if (!size || size > maxBytes || (stat && size !== stat.size)) throw new Error('Input is empty, over the size limit, or changed while read.');
+    if (!size || size > maxBytes || size !== stat.size) throw new Error('Input is empty, over the size limit, or changed while read.');
     return buffer.subarray(0, size);
-  } finally { if (path !== 0) closeSync(fd); }
+  } finally { closeSync(fd); }
 }
 
-function record(path, label) {
-  const bytes = readLocal(path, 1024 * 1024);
+async function readReceiptStream(maxBytes) {
+  if (process.stdin.isTTY) throw new Error('Supply the receipt through standard input.');
+  const chunks = [];
+  let size = 0;
+  // A spawned stdin can be a nonblocking pipe. Wait for stream data rather than
+  // treating an empty pipe between writes as a failed synchronous file read.
+  for await (const chunk of process.stdin) {
+    size += chunk.length;
+    if (size > maxBytes) throw new Error('Input is over the size limit.');
+    chunks.push(chunk);
+  }
+  if (!size) throw new Error('Input is empty.');
+  return Buffer.concat(chunks, size);
+}
+
+async function record(path, label) {
+  const maxBytes = 1024 * 1024;
+  const bytes = path === 0 ? await readReceiptStream(maxBytes) : readLocal(path, maxBytes);
   const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
   const value = JSON.parse(text, (key, item, context) => {
     if ((key === 'width' || key === 'height') && typeof item === 'number' && JSON.stringify(item) !== context.source) {
@@ -106,9 +121,9 @@ try {
   if (!workspace || !requestPath || !receiptPath || extra.length) {
     throw new Error('Usage: check-final-size-review.mjs WORKSPACE REQUEST RECEIPT (use - for receipt on stdin)');
   }
-  const request = record(requestPath, 'request');
+  const request = await record(requestPath, 'request');
   const expected = requestViews(request.value);
-  const receipt = record(receiptPath === '-' ? 0 : receiptPath, 'receipt');
+  const receipt = await record(receiptPath === '-' ? 0 : receiptPath, 'receipt');
   const declared = receiptViews(receipt.value);
   const root = realpathSync(workspace);
   if (!lstatSync(root).isDirectory()) throw new Error('Expected a workspace directory.');
