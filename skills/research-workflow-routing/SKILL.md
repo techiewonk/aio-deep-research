@@ -23,3 +23,11 @@ Proposed route with next action and gate evidence. Identify exact sources or rev
 ## Acceptance check
 
 The route has an observable completion condition and cannot grant new permissions. If the check fails, return to the stage that owns the source artifact and keep the finding open.
+
+## Select one next unit from a local worklist
+
+Run `node scripts/select-ready-unit.mjs assets/unit-worklist.json` to see the first eligible unit in the declared order. The version 1 input has `kind: "unit-worklist"`, `workflowRevision`, and `units`. Each unit has a unique `id`, `revision`, `state` (`pending`, `complete`, `blocked`, or `skipped`), `requiresApproval`, and `dependsOn` IDs. Unknown dependencies and cycles are errors.
+
+A recorded approval names the current `workflowRevision`, `unitRevision`, and `decision: "approved"`. A completed unit needs a `completion` with matching revisions, a `receiptSha256`, `status: "checks-recorded"`, and a `dependencies` array in the same order as `dependsOn`. Each dependency pin records its `id`, `revision`, and `receiptSha256`; use an empty array for a root unit. If a prerequisite is recompleted with a new revision or receipt, the old downstream completion stays stale. These are records supplied by the caller; use task and policy checks separately to verify files and authority. Stale or skipped units do not satisfy dependencies. When no unit is eligible, use the reported reasons to resolve the blocker; do not change revisions to force progression.
+
+This helper proposes one next unit. It never executes work, marks steps complete, authenticates evidence, or authorizes any action.

@@ -74,6 +74,7 @@ These detailed IDs are stable references for task records, findings and proposed
 | R33.06 | Generate illustrative images | Illustration brief and permitted references | Record generation provenance and disclosure where applicable. Empirical images trace to documented observations or datasets. |
 | R33.07 | Audit figures and tables | Visuals, captions and source outputs | Check figures against source values and verify labels, captions and accessibility. |
 | R33.08 | Prepare supplements and exports | Audited assets and venue requirements | Cross-references, file formats and source versions match the exact submitted package. |
+| R33.09 | Assemble a research deck | Reviewed slide content and versioned research artifacts | Slide claims and visuals trace to reviewed inputs. Check the assembled deck for readability before sharing. |
 
 The [first full pilot](../workflows/pilot-workflows.md#experiment-to-claim-pilot) preserves this chain across artifacts:
 

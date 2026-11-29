@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "kind": "claim-worklist",
+  "manuscriptRevision": "synthetic-results-draft-v1",
+  "claims": [
+    {
+      "id": "paired-mean",
+      "kind": "measured",
+      "text": "The three synthetic pairs had a mean difference of 1 fixture unit."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "paired-result",
+      "kind": "measured-result",
+      "sourceRevision": "synthetic-ledger-v1",
+      "locator": "/meanDifference",
+      "access": "available",
+      "contentSha256": "2ad351b84b4e3856ac01502b73229c69d66bdabdbb3373fc116d5d791eaa446e"
+    }
+  ],
+  "reviews": [
+    {
+      "claimId": "paired-mean",
+      "evidenceId": "paired-result",
+      "reviewerId": "synthetic-reviewer",
+      "claimSha256": "f08bd5386d18987c13d935f150a5444a390989347bf74c0d52cb7aeae39de2e4",
+      "evidenceSha256": "be7a8ce43d8cf386e4b3cdc254edf68e5544d3a5f10cba1f8be89ba6f5988222",
+      "judgment": "supports"
+    }
+  ]
+}

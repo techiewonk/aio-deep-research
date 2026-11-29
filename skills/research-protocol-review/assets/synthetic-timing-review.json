@@ -1,0 +1,8 @@
+{
+  "scenario": "Desk review of a proposed timing rule for labeling fictional file names. No labeling session or pilot is run.",
+  "analysisPlanV1": "Analysis plan v1\nTiming rule: 12 s per label\n",
+  "protocolV1": "Protocol v1\nTask: Label fictional file names in a local dry run.\nTiming rule: 12 ms per label\n",
+  "protocolV2": "Protocol v2\nTask: Label fictional file names in a local dry run.\nTiming rule: 12 s per label\n",
+  "authorId": "synthetic-protocol-owner",
+  "reviewerId": "synthetic-independent-reviewer"
+}

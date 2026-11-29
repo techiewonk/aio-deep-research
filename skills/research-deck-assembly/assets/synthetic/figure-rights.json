@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "kind": "figure-rights-worklist",
+  "releaseRevision": "synthetic-presentation-use-v1",
+  "figures": [
+    {
+      "id": "fixture-swatch",
+      "figureSha256": "493f0f6ffcef0faed87d09f35a31b1565f6bea11272bca8d6d07b6d4d8fba766",
+      "components": [
+        {
+          "id": "swatch",
+          "origin": "original",
+          "sourceRevision": "synthetic-swatch-v1",
+          "sourceSha256": "493f0f6ffcef0faed87d09f35a31b1565f6bea11272bca8d6d07b6d4d8fba766",
+          "rights": {
+            "decision": "cleared",
+            "figureSha256": "493f0f6ffcef0faed87d09f35a31b1565f6bea11272bca8d6d07b6d4d8fba766",
+            "releaseRevision": "synthetic-presentation-use-v1",
+            "origin": "original",
+            "sourceRevision": "synthetic-swatch-v1",
+            "sourceSha256": "493f0f6ffcef0faed87d09f35a31b1565f6bea11272bca8d6d07b6d4d8fba766",
+            "reviewerId": "synthetic-figure-reviewer",
+            "evidenceRef": "Original synthetic swatch for this fixture."
+          }
+        }
+      ]
+    }
+  ]
+}

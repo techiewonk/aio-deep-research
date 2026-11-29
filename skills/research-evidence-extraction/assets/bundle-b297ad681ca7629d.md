@@ -1,0 +1,19 @@
+# Replay local evidence locators
+
+From the source checkout root, run `node --test test/bundle-b297ad681ca7629d.test.mjs`. These fixtures use fictional documents and archives. The helper `scripts/check-bundle-b297ad681ca7629d.mjs` exports pure functions; it does not fetch, render, invoke a converter, or write to a destination.
+
+## Inventory a TeX source package
+
+Pass `inventoryTex({ bytes, sha256, version })` an authorized local archive as a `Buffer`, its independently recorded SHA-256, and a version identifier. The accepted format is an uncompressed ustar archive up to 1 MiB with at most 64 regular-file entries. Use simple case-sensitive paths relative to the archive root. Links, directory entries, path traversal, tar extensions, and compressed archives are not supported. Members are read in memory, not unpacked to disk.
+
+The first call returns member digests and root candidates. Pass a returned name as `root` on a second call to follow simple literal `\input`, `\include`, and `\bibliography` commands. The returned lines are one-based in the exact member, not output page numbers. A missing include keeps the result incomplete. Equation openings, simple captions, and BibTeX entry keys are literal locators only. This is not a TeX interpreter: it does not expand macros, evaluate conditionals, render math, or establish that the package builds. An `inventory-only` result is not proof that every reference is resolved.
+
+## Check held text records
+
+The remaining functions take held source records with `sourceId`, `version`, `sha256` (of the exact UTF-8 bytes), and `text`. Use independently recorded pins. Line locators use one-based LF or CRLF lines and exact line text, without the separator.
+
+- `readingLedger(papers)` checks explicit field locators against each paper revision. Each input is `{ source, availability, fields }`. `availability` is `full-text` or `abstract-only`; a provided locator is `{ line, quote }`. Keep unlocated fields and abstract-only assumptions pending. `located` says the cited bytes match, not that the assigned field is correct or the evidence supports a conclusion.
+- `bilingualHandoff(source, note)` takes `{ locator, physicalPage, printedPage, translation }`. It retains the caller-supplied physical and printed locators separately and flags possible loss of a literal French `ne … pas` when the English note has no recognized negation marker. This narrow check can miss semantic errors or raise false warnings. Translation review stays pending and transfer stays unapproved, even when there is no warning. No source page was independently inspected or transferred.
+- `patentChart(source, { dependentClaim, elements })` expects toy lines such as `Claim 1: …`, `Claim 2 from 1: … [Fig A]`, and `Fig A: …`. `dependentClaim` is a claim number string, and `elements` are literal phrases to look for once in both claim lines. Spans are zero-based UTF-16 offsets within the exact quote, end exclusive. Missing or ambiguous phrases and absent exhibit locators are not inferred. The exhibits are held text diagrams, not viewed PDF figures. The chart makes no infringement, validity, or other legal determination.
+- `snapshotEdges(source, { label, nodeType, allowedEdgeTypes })` expects four-column TSV without a header: `node`, ID, type, label for nodes; `edge`, source ID, edge type, destination ID for edges. It resolves exactly one typed identity and returns only matching outgoing edges, each with its exact snapshot line and digest. It does not infer missing edges or traverse external graphs.
+- `markdownIntake(source)` preserves the pinned Markdown, headings, and source markers without summary or critique. It is Markdown-only. The canonical-draft case remains open: there was no actual PDF extraction or observation of a missing appendix page, and no PDF output is fabricated.

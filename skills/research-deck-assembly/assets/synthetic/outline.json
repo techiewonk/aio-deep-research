@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "kind": "reviewed-research-deck",
+  "title": "Research evidence walkthrough",
+  "useRevision": "synthetic-presentation-use-v1",
+  "claimWorklist": {
+    "name": "claims.json",
+    "sha256": "55d35e8c74eeea0be9e2301dfc51089f21fc36f790346d20bd1facfd084cd3a9"
+  },
+  "claimReceipt": {
+    "name": "claim-receipt.json",
+    "sha256": "76d32bdc15ee285e563e05827f18b6c21b6666c5f7c183c74c235d4bad6565f1"
+  },
+  "heldEvidence": {
+    "id": "paired-result",
+    "name": "paired-result.json",
+    "sha256": "2ad351b84b4e3856ac01502b73229c69d66bdabdbb3373fc116d5d791eaa446e"
+  },
+  "figure": {
+    "id": "fixture-swatch",
+    "name": "figure.png",
+    "sha256": "493f0f6ffcef0faed87d09f35a31b1565f6bea11272bca8d6d07b6d4d8fba766",
+    "width": 240,
+    "height": 88,
+    "caption": "A synthetic visual placement fixture; it encodes no study values.",
+    "alt": "A dark teal and a light teal swatch inside a pale border.",
+    "rightsWorklist": {
+      "name": "figure-rights.json",
+      "sha256": "cc324f946e4f6c3a3e9d0b75b3623c3f8f3bf45f7f94cdffcb5b32ad9a9f9668"
+    },
+    "rightsReceipt": {
+      "name": "figure-rights-receipt.json",
+      "sha256": "1cdbe99e85029fcfdc65f6b770506c3735e8c4bd04f6b572b1f43c9b5f76a665"
+    }
+  },
+  "slides": [
+    {
+      "id": "intro",
+      "kind": "orientation",
+      "title": "Project orientation",
+      "statement": "This fixture demonstrates how a reviewed result travels from its source to a presentation."
+    },
+    {
+      "id": "result",
+      "kind": "result",
+      "title": "Recorded result",
+      "statement": "The three synthetic pairs had a mean difference of 1 fixture unit.",
+      "claimId": "paired-mean",
+      "evidenceId": "paired-result"
+    },
+    {
+      "id": "close",
+      "kind": "takeaway",
+      "title": "Review next",
+      "statement": "Verify the evidence and check scientific and visual interpretation separately."
+    }
+  ]
+}

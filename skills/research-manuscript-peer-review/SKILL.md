@@ -17,6 +17,11 @@ Exact draft, target criteria, analysis evidence, and review scope. If a required
 4. request precise closure conditions.
 5. do not rewrite evidence during review.
 
+For a scoped recorded-value review, bind each finding to the affected draft passage, results row, and exact checker receipt. Capture the author's disposition separately from the review. The repository fixture `node --test test/manuscript-review-closure.test.mjs` demonstrates a denominator discrepancy and a usable closure criterion. It does not judge the manuscript's scientific contribution or authenticate the participants.
+
+- [Check review applicability and critical findings](assets/applicability-and-critical-review-gate.md): exclude genuinely inapplicable criteria without letting a high score override an open critical issue.
+- [Replay objections ground by ground](assets/per-ground-objection-replay.md): a response to one objection does not answer a different one.
+
 ## Handoff
 
 Prioritized findings and versioned author decisions. Identify exact sources or revisions, observed checks, assumptions and unresolved limitations. Label proposed or unperformed actions rather than claiming they happened.
@@ -24,3 +29,7 @@ Prioritized findings and versioned author decisions. Identify exact sources or r
 ## Acceptance check
 
 Each material concern cites an affected passage or artifact and an observable closure check. If the check fails, return to the stage that owns the source artifact and keep the finding open.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

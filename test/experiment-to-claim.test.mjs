@@ -15,6 +15,16 @@ test("reproduces the full paired pilot and detects tampered plot and claim", asy
   const directory = join(temp, "run");
   const result = invoke("run", directory);
   assert.equal(result.status, 0, result.stderr);
+  const execution = JSON.parse(result.stdout);
+  const handoffs = [
+    ["run.json", "research-experiment-execution", "paired-run.mjs"],
+    ["results.json", "research-statistical-analysis", "paired-summary.mjs"],
+    ["table.csv", "research-statistical-tables", "paired-table.mjs"],
+    ["plot.svg", "research-statistical-plots", "paired-plot.mjs"],
+    ["claim.json", "research-claim-audit", "paired-claim.mjs"],
+  ].map(([artifact, skill, script]) => ({ artifact, skill, script }));
+  assert.deepEqual(execution.skillRuns, handoffs);
+  assert.deepEqual(execution.claimCheck, handoffs.at(-1));
   const get = name => readFile(join(directory, name), "utf8");
   const ledger = JSON.parse(await get("results.json"));
   assert.deepEqual(ledger.differences, [2, -1, 2]);
@@ -26,7 +36,10 @@ test("reproduces the full paired pilot and detects tampered plot and claim", asy
   assert.match(JSON.parse(claim).text, /difference was 1 fixture units/);
   const verified = invoke("verify", directory);
   assert.equal(verified.status, 0, verified.stderr);
-  assert.equal(JSON.parse(verified.stdout).artifacts.length, 5);
+  const replay = JSON.parse(verified.stdout);
+  assert.equal(replay.artifacts.length, 5);
+  assert.deepEqual(replay.skillRuns, execution.skillRuns);
+  assert.deepEqual(replay.claimCheck, execution.claimCheck);
   assert.notEqual(invoke("run", directory).status, 0);
 
   await writeFile(join(directory, "plot.svg"), plot.replace('data-difference="2"', 'data-difference="9"'));

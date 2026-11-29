@@ -16,6 +16,12 @@ Actual program rules, project dependencies and supervisor decisions. If a requir
 3. distinguish an estimate from a required date.
 4. preserve superseded decisions.
 
+When resuming after a recorded change of rule, bind each affected milestone to its checkpointed requirement file. The package-root `node memory/checkpoint.mjs resume WORKSPACE CHECKPOINT WORKLIST` reports which milestones need revalidation without rewriting earlier decisions. Verify the changed rule and applicable authority separately.
+
+- [Replan within a review capacity](assets/capacity-replan-evidence.md): retain the deferred package, its blocker, and the condition for reconsidering it.
+- [Draft a decision brief for a blocked transfer](assets/blocked-transfer-decision-brief.md): retain the hold and compare local alternatives without disclosing restricted material.
+- [Check rebaselined outcome commitments](assets/rebaselined-outcome-commitments.md): preserve the original and revised targets, and check the observed outcome independently of delivery status.
+
 ## Handoff
 
 Milestone calendar with owners and evidence prerequisites. Identify exact sources or revisions, observed checks, assumptions and unresolved limitations. Label proposed or unperformed actions rather than claiming they happened.
@@ -23,3 +29,7 @@ Milestone calendar with owners and evidence prerequisites. Identify exact source
 ## Acceptance check
 
 Every required milestone cites a dated source; a changed requirement reopens only affected dependencies. If the check fails, return to the stage that owns the source artifact and keep the finding open.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

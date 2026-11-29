@@ -16,6 +16,8 @@ Study question, needed units and coverage, permitted registries and budget. If a
 3. reject unusable candidates.
 4. do not acquire until authorized.
 
+The [held integer-sequence example](assets/held-number-sequence-identity.md) keeps distinct candidates for a common prefix and resolves one only with its exact confirmed accession and offset.
+
 ## Handoff
 
 Dataset shortlist and proposed acquisition specification. Identify exact sources or revisions, observed checks, assumptions and unresolved limitations. Label proposed or unperformed actions rather than claiming they happened.
@@ -23,3 +25,7 @@ Dataset shortlist and proposed acquisition specification. Identify exact sources
 ## Acceptance check
 
 The selected version, expected file identity and restrictions can be checked before retrieval. If the check fails, return to the stage that owns the source artifact and keep the finding open.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

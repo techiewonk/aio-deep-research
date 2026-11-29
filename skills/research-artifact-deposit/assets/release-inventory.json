@@ -1,0 +1,30 @@
+{
+  "kind": "synthetic-release-inventory",
+  "schemaVersion": 1,
+  "releaseRevision": "synthetic-pilot-r1",
+  "depositStatus": "pending",
+  "inventory": [
+    {
+      "name": "analysis.txt",
+      "version": "v1",
+      "accessStatus": "allowed",
+      "decisionRef": "synthetic-decision-01",
+      "sha256": "93671ebd81fe9271d008adec6a6c3cccc1dffe91cd1424c2b16794ba759b2630"
+    },
+    {
+      "name": "restricted-placeholder.txt",
+      "version": "v1",
+      "accessStatus": "restricted",
+      "decisionRef": "synthetic-decision-02",
+      "reasonCode": "restricted-no-payload"
+    },
+    {
+      "name": "methods.txt",
+      "version": "v2",
+      "accessStatus": "allowed",
+      "decisionRef": "synthetic-decision-03",
+      "sha256": "d5c86cfc047f2475cbe087f58313438ae2fab9421d848f0de8ae1725bc98d674"
+    }
+  ],
+  "requestedPayload": ["analysis.txt", "restricted-placeholder.txt", "methods.txt"]
+}

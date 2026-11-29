@@ -16,6 +16,10 @@ Candidate tarball, source revision, CI evidence, notices and release authority. 
 3. check notice and data exclusions.
 4. require explicit owner authorization for any public release.
 
+- [Review offline configuration precedence](assets/redacted-config-precedence-replay.md): report located findings without capturing setting values or claiming activation.
+- [Check workflow-document stewardship](assets/workflow-document-stewardship.md): retain outdated links and missing owners as review findings, not reasons to archive silently.
+- [Rehearse local recovery and waiver checks](assets/local-recovery-waiver-evidence.md): hold an unowned step or unapproved waiver; a rehearsal does not perform a rollback.
+
 ## Handoff
 
 Release readiness verdict and exact archive fingerprint. Identify exact sources or revisions, observed checks, assumptions and unresolved limitations. Label proposed or unperformed actions rather than claiming they happened.

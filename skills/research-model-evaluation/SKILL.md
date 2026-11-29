@@ -16,6 +16,8 @@ Model revision, approved evaluation splits, metric definitions and baseline. If 
 3. record uncertainty and errors.
 4. separate exploratory subgroup results.
 
+The [frozen retrieval ranking replay](assets/frozen-retrieval-ranking-replay.md) uses equal cutoffs, known relevance, and exact result IDs to distinguish a missed result from a rank inversion.
+
 ## Handoff
 
 Evaluation report and prediction provenance. Identify exact sources or revisions, observed checks, assumptions and unresolved limitations. Label proposed or unperformed actions rather than claiming they happened.
@@ -23,3 +25,7 @@ Evaluation report and prediction provenance. Identify exact sources or revisions
 ## Acceptance check
 
 Metrics can be recomputed from exact predictions and split records; evaluation does not authorize deployment. If the check fails, return to the stage that owns the source artifact and keep the finding open.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

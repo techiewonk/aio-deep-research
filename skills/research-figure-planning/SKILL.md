@@ -16,6 +16,12 @@ Use the intended audience, venue or format, the claim or process to communicate,
 3. Review at the intended size. Check the plotted data, scales, units and uncertainty for statistical plots. Reconcile flow counts. Verify components and relationships in schematics. Document origin and disclosure for generated illustrations.
 4. If a finding affects an underlying value or claim, return it to the analysis or evidence owner. Rerender after the source revision passes verification.
 
+Use the [poster trim and credit proof](assets/poster-trim-and-credit-proof.md) to check physical size, visible credits, and font substitutions separately from the editability of the source.
+
 ## Output and acceptance
 
 Return a figure brief, reproducible or editable source when requested, and a provenance or audit record. Every empirical value or relationship has a verified source. Label conceptual content according to its role.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

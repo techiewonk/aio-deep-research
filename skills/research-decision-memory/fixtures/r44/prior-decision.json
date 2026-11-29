@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "kind": "scoped-research-decision",
+  "decisionId": "synthetic-ledger-draft-method",
+  "revision": 1,
+  "scope": "synthetic-project/decision-ledger-draft",
+  "owner": "synthetic-project-steward",
+  "recordedOn": "2026-11-28",
+  "methodRevision": "ledger-draft-v1",
+  "rule": "Keep unresolved findings visible in every decision ledger recap."
+}

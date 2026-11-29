@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "kind": "claim-worklist",
+  "manuscriptRevision": "sha256:1ca72c413a239c1e0a4e6f8100a6f9daeff1b73ae5f1c5c48feff2d2d16e3ce5",
+  "claims": [
+    {
+      "id": "chapter-02-inventory-count",
+      "kind": "measured",
+      "text": "The inventory contains 14 specimens.",
+      "draftLocator": "synthetic-chapter-02.md#L5"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "inventory-ledger",
+      "kind": "measured-result",
+      "sourceRevision": "sha256:106446922f2e132c3c0453afaf4a3428dae596fc75082d4ca43e9bcb5010a5e3",
+      "locator": "/results/inventory-count/count",
+      "access": "available",
+      "contentSha256": "106446922f2e132c3c0453afaf4a3428dae596fc75082d4ca43e9bcb5010a5e3"
+    }
+  ],
+  "reviews": [
+    {
+      "claimId": "chapter-02-inventory-count",
+      "evidenceId": "inventory-ledger",
+      "reviewerId": "synthetic-committee",
+      "judgment": "contradicts",
+      "claimSha256": "ed7c5b4a1c4778f21a8b9a3fea6ab3f83f4a96780123e0242c3c5baf092c717f",
+      "evidenceSha256": "4c6b2c9010ffd69fd36b514ebf7794782694eb64f294795722c5825c7220a49f"
+    }
+  ]
+}

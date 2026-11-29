@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "kind": "synthetic-monitoring-ledger",
+  "publication": {
+    "id": "mock-inventory-report",
+    "revision": "published-r1",
+    "evidenceSha256": "b329d86bb366571d84ee63b032c4df412a3c8612e05bc13e9386fa37145044f4"
+  },
+  "notBefore": "2025-02-01",
+  "asOf": "2025-02-10",
+  "priorEvidence": "{\"schemaVersion\":1,\"kind\":\"synthetic-count-evidence\",\"sourceId\":\"mock-inventory\",\"revision\":\"r1\",\"replacesSha256\":null,\"counts\":[{\"claimId\":\"C1\",\"metricId\":\"approved\",\"locator\":\"/claims/approved\",\"unit\":\"items\",\"value\":\"40\"},{\"claimId\":\"C2\",\"metricId\":\"pending\",\"locator\":\"/claims/pending\",\"unit\":\"items\",\"value\":\"12\"}]}",
+  "currentEvidence": "{\"schemaVersion\":1,\"kind\":\"synthetic-count-evidence\",\"sourceId\":\"mock-inventory\",\"revision\":\"r2\",\"replacesSha256\":\"b329d86bb366571d84ee63b032c4df412a3c8612e05bc13e9386fa37145044f4\",\"counts\":[{\"claimId\":\"C1\",\"metricId\":\"approved\",\"locator\":\"/totals/approved\",\"unit\":\"items\",\"value\":\"38\"},{\"claimId\":\"C2\",\"metricId\":\"pending\",\"locator\":\"/totals/pending\",\"unit\":\"items\",\"value\":\"14\"}]}",
+  "reports": [
+    {
+      "id": "fixture-report-1",
+      "claimId": "C1",
+      "claimLocator": "/claims/approved",
+      "checkedOn": "2025-02-03",
+      "confirmation": {
+        "sourceSha256": "c0806eb69378f745ba018941ef72f848959fb9db54765f541c9dbe7c14aed6f0",
+        "sourceLocator": "/totals/approved"
+      }
+    },
+    {
+      "id": "fixture-report-2",
+      "claimId": "C2",
+      "claimLocator": "/claims/pending",
+      "checkedOn": "2025-02-04",
+      "confirmation": null
+    }
+  ]
+}

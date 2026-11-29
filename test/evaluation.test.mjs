@@ -27,4 +27,36 @@ test("evaluation comparator separates activation, delivery and cost", async t =>
   const duplicate = run();
   assert.equal(duplicate.status, 1);
   assert.match(duplicate.stderr, /Duplicate/);
+
+  input.trials.pop();
+  input.trials[0].caseKind = "capability";
+  input.trials[1].caseKind = "regression";
+  input.trials.push({ ...input.trials[0], seed: 2, candidate: arm(true, false, 22) });
+  await writeFile(file, JSON.stringify(input));
+  const repeated = run();
+  assert.equal(repeated.status, 0, repeated.stderr);
+  const buckets = JSON.parse(repeated.stdout).repeatReliability;
+  assert.deepEqual(buckets, [
+    { kind: "capability", expectedActivation: true, recordedAttempts: 2, cases: 1,
+      baseline: { anyPass: 0, allPass: 0 }, candidate: { anyPass: 1, allPass: 0 } },
+    { kind: "regression", expectedActivation: false, recordedAttempts: 1, cases: 1,
+      baseline: { anyPass: 1, allPass: 1 }, candidate: { anyPass: 1, allPass: 1 } },
+  ]);
+  input.trials[2].caseKind = "regression";
+  await writeFile(file, JSON.stringify(input));
+  const conflict = run();
+  assert.equal(conflict.status, 1);
+  assert.match(conflict.stderr, /Inconsistent evaluation case metadata/);
+  input.trials[2].caseKind = "capability";
+  input.plannedAttempts = [ { caseId: "retrieval", seed: 1 }, { caseId: "retrieval", seed: 2 }, { caseId: "retrieval", seed: 3 },
+    { caseId: "unrelated", seed: 1 } ];
+  await writeFile(file, JSON.stringify(input));
+  const incomplete = run();
+  assert.equal(incomplete.status, 1);
+  assert.deepEqual(JSON.parse(incomplete.stdout).planCoverage, { status: "mismatch", missing: [["retrieval", 3]], unexpected: [] });
+  input.plannedAttempts.splice(2, 1);
+  await writeFile(file, JSON.stringify(input));
+  const matched = run();
+  assert.equal(matched.status, 0, matched.stderr);
+  assert.equal(JSON.parse(matched.stdout).planCoverage.status, "declared-plan-matches");
 });

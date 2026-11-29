@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "kind": "claim-worklist",
+  "manuscriptRevision": "sha256:eaad1d934d6fb7e66bde179465199f596b124e92e8ef877c425bd711785cd3d0",
+  "claims": [
+    {
+      "id": "paired-description",
+      "kind": "measured",
+      "text": "For the 3 synthetic pairs, the mean candidate-minus-baseline difference was 1 fixture units.",
+      "draftLocator": "synthetic-subsection.md#L5"
+    },
+    {
+      "id": "population-overclaim",
+      "kind": "measured",
+      "text": "The candidate improves outcomes in the broader population.",
+      "draftLocator": "synthetic-subsection.md#L7"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "paired-input",
+      "kind": "measured-result",
+      "sourceRevision": "paired-fixture.json@sha256:c55422201e342adf8f72cbfd8990fa82da2775a939ea327a62931c200fcd87a1",
+      "locator": "/pairs",
+      "access": "available",
+      "contentSha256": "c55422201e342adf8f72cbfd8990fa82da2775a939ea327a62931c200fcd87a1"
+    }
+  ],
+  "reviews": [
+    {
+      "claimId": "paired-description",
+      "evidenceId": "paired-input",
+      "reviewerId": "synthetic-reviewer",
+      "judgment": "supports",
+      "claimSha256": "eebddf71a6b6565a789a2cafc1b1aa48dac785bd6dba91d38f02286ae600a95a",
+      "evidenceSha256": "38a54dbb37a4b8247bafe69115475114de1cc00743168d9b96c69e3a4f398482"
+    },
+    {
+      "claimId": "population-overclaim",
+      "evidenceId": "paired-input",
+      "reviewerId": "synthetic-reviewer",
+      "judgment": "partial",
+      "claimSha256": "83bb3b09afbad0d12bd915281a2b3f06ae16d56c62f31dc84dfc1db98cf71ba2",
+      "evidenceSha256": "38a54dbb37a4b8247bafe69115475114de1cc00743168d9b96c69e3a4f398482"
+    }
+  ]
+}

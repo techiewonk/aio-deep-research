@@ -29,7 +29,7 @@ export function checkRepositoryLinks(text, path) {
 }
 
 export function sourceText(path) {
-  return /\.(?:md|mjs|json|ya?ml|txt)$/i.test(path) || /(?:^|\/)(?:LICENSE|NOTICE)$/.test(path);
+  return /\.(?:md|mjs|py|json|ya?ml|txt)$/i.test(path) || /(?:^|\/)(?:LICENSE|NOTICE)$/.test(path);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

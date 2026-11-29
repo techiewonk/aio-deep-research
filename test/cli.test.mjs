@@ -31,14 +31,18 @@ test("catalog lists and validates shipped skills", () => {
     "research-figure-audit", "research-supplement-packaging", "research-study-screening", "research-evidence-extraction", "research-model-training",
   ]);
   assert.deepEqual([...new Set(entries.map(item => item.phase))].sort(), Array.from({ length: 45 }, (_, i) => `R${String(i).padStart(2, "0")}`));
-  assert.equal(entries.length, 79);
+  assert.equal(entries.length, 81);
+  assert.ok(entries.some(entry => entry.id === "research-run-comparison" && entry.phase === "R27"));
+  const deck = entries.at(-1);
+  assert.equal(deck.id, "research-deck-assembly");
+  assert.equal(deck.phase, "R33");
   const agents = run("list", "--agents", "--json");
   assert.equal(agents.status, 0, agents.stderr);
   assert.equal(JSON.parse(agents.stdout).length, 21);
   assert.equal(run("list", "--agents", "--packs").status, 1);
   const check = run("validate");
   assert.equal(check.status, 0, check.stderr);
-  assert.match(check.stdout, /79 skill bundles and 21 role definitions/);
+  assert.match(check.stdout, /81 skill bundles and 21 role definitions/);
 });
 
 test("lists exact pack membership in both formats", () => {
@@ -70,8 +74,47 @@ test("engineering pack previews, installs only replacement skill files, and refu
   assert.equal(installed.status, 0, installed.stderr);
   const directory = join(project, ".agents", "skills");
   assert.deepEqual(await readdir(directory), [...engineering].sort());
+  const engineeringFiles = {
+    'research-software-selection': [
+      'assets/option-scorecard-sensitivity.md', 'scripts/check-option-scorecard-sensitivity.mjs',
+      'assets/scorecard-gates-and-preferences.md', 'scripts/check-scorecard-gates-and-preferences.mjs',
+      'assets/migration-metadata-parity-hold.md',
+      'assets/version-matched-debug-evidence.md', 'scripts/check-version-matched-debug-evidence.mjs',
+      'assets/compute-cost-crossover-fixture.md', 'scripts/check-compute-cost-crossover-fixture.mjs',
+      'assets/bundle-491a9eed8cc2fe21.md', 'scripts/check-bundle-491a9eed8cc2fe21.mjs',
+      'assets/bundle-685f76c071d8c347.md', 'scripts/check-bundle-685f76c071d8c347.mjs',
+      'assets/verified-fragment-fixtures.md',
+    ],
+    'research-code-testing': [
+      'assets/owned-test-gate-coverage.md', 'scripts/check-owned-test-gate-coverage.mjs',
+      'assets/revision-bound-test-gate-history.md', 'scripts/check-revision-bound-test-gate-history.mjs',
+      'assets/test-boundary-substitution-coverage.md', 'scripts/check-test-boundary-substitution-coverage.mjs',
+      'assets/weighted-batch-state-replay.md', 'scripts/check-weighted-batch-state-replay.mjs',
+      'assets/mobile-empty-state-and-caution.md', 'scripts/check-mobile-empty-state-and-caution.mjs',
+      'assets/mobile-keyboard-observed-proof.md', 'assets/verified-fragment-fixtures.md',
+      'assets/bundle-bad6e021a679d68a.md', 'assets/bundle-c7ca0a86d348812d.md',
+    ],
+    'research-code-verification': [
+      'assets/residual-and-conditioning-evidence.md',
+      'assets/convergence-and-sensitivity-cases.md',
+      'assets/numerical-reference-and-identification.md',
+      'assets/fixed-grid-convergence-control.md',
+      'assets/bundle-20c58e791946c640.md', 'scripts/check-bundle-20c58e791946c640.mjs',
+      'assets/bundle-77206165ed9b4698.md', 'scripts/check-bundle-77206165ed9b4698.mjs',
+      'assets/verified-fragment-fixtures.md',
+      'scripts/check-convergence-and-sensitivity-cases.mjs',
+      'scripts/check-numerical-reference-and-identification.mjs',
+    ],
+  };
   for (const id of engineering) {
-    assert.deepEqual(await readdir(join(directory, id)), ["SKILL.md"]);
+    const files = ['SKILL.md', ...engineeringFiles[id]];
+    const directories = [...new Set(files.filter(file => file.includes('/')).map(file => file.split('/')[0]))];
+    const actual = (await readdir(join(directory, id), { recursive: true })).map(file => file.replaceAll('\\', '/'));
+    assert.deepEqual(actual.sort(), [...files, ...directories].sort());
+    for (const file of files) {
+      assert.deepEqual(await readFile(join(directory, id, file)),
+        await readFile(new URL(`../skills/${id}/${file}`, import.meta.url)));
+    }
   }
   const retry = run(...args);
   assert.equal(retry.status, 1);
