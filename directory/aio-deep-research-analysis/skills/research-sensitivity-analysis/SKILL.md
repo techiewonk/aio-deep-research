@@ -22,7 +22,7 @@ Sensitivity ledger keyed to original runs and alternative assumptions. Identify 
 
 ### Bounded recorded handoff
 
-From this skill directory, pipe [the synthetic worklist](assets/synthetic-sensitivity-handoff.json) to [the checker](scripts/check-sensitivity-handoff.mjs):
+From this skill directory, pipe [the synthetic worklist](assets/synthetic-sensitivity-handoff.json) to [the checker](https://github.com/techiewonk/aio-deep-research/blob/main/skills/research-sensitivity-analysis/scripts/check-sensitivity-handoff.mjs):
 
 ```sh
 node scripts/check-sensitivity-handoff.mjs < assets/synthetic-sensitivity-handoff.json
@@ -42,7 +42,7 @@ A reviewer can distinguish planned results from alternatives and see which claim
 
 ## Additional local fixture replays
 
-Use the [sensitivity flip-boundary reference](assets/sensitivity-flip-boundary.md) to distinguish an observed grid flip from minimality on the grid and to report an observed continuous bracket without extrapolating. See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for other scope-specific checks and known gaps.
+Use the [sensitivity flip-boundary reference](references.md#sensitivity-flip-boundary) to distinguish an observed grid flip from minimality on the grid and to report an observed continuous bracket without extrapolating. See the [synthetic fixture index](references.md#verified-fragment-fixtures) for other scope-specific checks and known gaps.
 
 ---
 

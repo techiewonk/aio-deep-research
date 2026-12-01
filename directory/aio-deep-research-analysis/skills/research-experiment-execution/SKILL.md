@@ -15,11 +15,11 @@ Run a small fixture first. Test both a valid result and a known bad input. A fai
 
 Record inputs, command, status, observed output, and any deviation for each attempt. Preserve failed attempts and valid null outcomes separately. Give a separate verifier the exact artifacts and check to repeat; successful execution alone does not verify a research claim.
 
-Use the [assignment integrity replay](assets/assignment-integrity-replay.md) to check the expected arm ratio, cross-arm exposure, and metric revision. A clean comparison uses assigned arms and does not filter out subjects by exposure.
+Use the [assignment integrity replay](references.md#assignment-integrity-replay) to check the expected arm ratio, cross-arm exposure, and metric revision. A clean comparison uses assigned arms and does not filter out subjects by exposure.
 
-Use the [guardrail restoration replay](assets/guardrail-restoration-evidence.md) to retain the breach and observation windows. Restoration stays pending until both the baseline settings and a fresh check match; the replay does not roll anything back.
+Use the [guardrail restoration replay](references.md#guardrail-restoration-evidence) to retain the breach and observation windows. Restoration stays pending until both the baseline settings and a fresh check match; the replay does not roll anything back.
 
-Use the [capped one-factor replay](assets/capped-one-factor-result-ledger.md) to retain a rejected candidate and a separate errored attempt without changing the baseline or treating either as a null result.
+Use the [capped one-factor replay](references.md#capped-one-factor-result-ledger) to retain a rejected candidate and a separate errored attempt without changing the baseline or treating either as a null result.
 
 ## Reconcile multiple computational attempts
 
@@ -33,7 +33,7 @@ Run `node scripts/check-attempts.mjs ATTEMPT-LEDGER.json` from this bundle. Supp
 
 Preserve the affected attempts and outputs before changing the plan. Record expected and observed behavior, where the failure was detected, and the consequences for downstream analyses, figures, and claims. A valid null result is not a failed pilot. Separate evidenced contributing factors from guesses, and distinguish temporary containment from a change intended to prevent recurrence.
 
-For each preventive action, name an owner, target date, and a check that could show the action did not work. Keep the action open after implementation until someone verifies it against the new revision. Pass durable decisions and their evidence to decision memory without erasing the history. See the [synthetic failed-pilot review](assets/failed-pilot-review.md).
+For each preventive action, name an owner, target date, and a check that could show the action did not work. Keep the action open after implementation until someone verifies it against the new revision. Pass durable decisions and their evidence to decision memory without erasing the history. See the [synthetic failed-pilot review](references.md#failed-pilot-review).
 
 ## Runnable local fixture
 
@@ -44,11 +44,11 @@ node scripts/paired-run.mjs run assets/paired-fixture.json > run.json
 node scripts/paired-run.mjs verify assets/paired-fixture.json run.json
 ```
 
-Use a new output filename for every attempt. The bundled script uses only a local synthetic fixture and writes its receipt to standard output. The receipt binds the input and runner digests to a paired difference calculation; the verify mode recomputes and compares the full receipt. It does not run external commands or perform inference. See [the fixture protocol](assets/protocol.md) for the exact calculation and intended checks.
+Use a new output filename for every attempt. The bundled script uses only a local synthetic fixture and writes its receipt to standard output. The receipt binds the input and runner digests to a paired difference calculation; the verify mode recomputes and compares the full receipt. It does not run external commands or perform inference. See [the fixture protocol](references.md#protocol) for the exact calculation and intended checks.
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

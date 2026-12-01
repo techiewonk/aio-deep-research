@@ -16,15 +16,15 @@ Study scope, affected people or records, institutional rules and proposed uses. 
 3. record unanswered consent or licensing questions.
 4. block affected activity if required permission is absent.
 
-- [Check a revised agreement](assets/agreement-revision-sharing-hold.md): exact internal-analysis permission is distinct from external sharing, which stays blocked on a stale review or missing exhibit.
-- [Check declared dataset-use scope](assets/held-dataset-use-authorization.md): keep an unresolved source separate from an allowed source and block only affected combinations.
-- [Check access review freshness](assets/held-access-review-freshness.md): stale export and self-review are not independent current evidence of revocation.
+- [Check a revised agreement](references.md#agreement-revision-sharing-hold): exact internal-analysis permission is distinct from external sharing, which stays blocked on a stale review or missing exhibit.
+- [Check declared dataset-use scope](references.md#held-dataset-use-authorization): keep an unresolved source separate from an allowed source and block only affected combinations.
+- [Check access review freshness](references.md#held-access-review-freshness): stale export and self-review are not independent current evidence of revocation.
 
 ## Review a proposed de-identification handoff
 
 Keep raw records, identifiers, and linkage keys in the approved restricted environment. Give the review workflow only permitted metadata, synthetic examples, and redacted findings; do not paste raw rows into prompts, logs, or tickets. Have the authorized data steward review the exact input, transformation plan, output, permitted recipients and use, and residual risks before transfer.
 
-Check indirect identifiers and combinations, free text, timestamps, and attached metadata in addition to direct identifiers. Treat any separately held linkage key as restricted; never bundle it with an export. Reopen the review if the input, rules, recipients, or output revision changes. A removed ID column or passing script does not establish de-identification or confer permission to share. See the [synthetic handoff case](assets/deidentification-handoff.md).
+Check indirect identifiers and combinations, free text, timestamps, and attached metadata in addition to direct identifiers. Treat any separately held linkage key as restricted; never bundle it with an export. Reopen the review if the input, rules, recipients, or output revision changes. A removed ID column or passing script does not establish de-identification or confer permission to share. See the [synthetic handoff case](references.md#deidentification-handoff).
 
 ## Check declared recipient and use scope locally
 
@@ -50,11 +50,11 @@ The record names who decided what for which revision and does not grant unrecord
 
 ## Additional held-record replays
 
-- [held governance evidence](assets/held-governance-evidence.md)
+- [held governance evidence](references.md#held-governance-evidence)
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

@@ -16,7 +16,7 @@ Use a permitted local workspace and an approved public outline. Keep the notes f
 
 ## Stage edits from Markdown (optional)
 
-Start with a trusted SHA-256 pin for the exact reviewed outline JSON bytes. In a copied local workspace, create a UTF-8 file like [the synthetic edit](assets/synthetic/editable-outline.md). Each slide has exactly three lines: `## Title`, `ID: stable-id`, and `Statement: Plain text`. Separate slides with a line containing exactly `---`. Use LF or CRLF, no blank lines, and at most one final newline. Titles and statements accept letters, combining marks, numbers, ASCII spaces, and this punctuation only: `.,;:!?'"’‘“”()–—%+−=-`. No front matter, links, emphasis, inline HTML, comments, or notes fields are recognized.
+Start with a trusted SHA-256 pin for the exact reviewed outline JSON bytes. In a copied local workspace, create a UTF-8 file like [the synthetic edit](references.md#synthetic-editable-outline). Each slide has exactly three lines: `## Title`, `ID: stable-id`, and `Statement: Plain text`. Separate slides with a line containing exactly `---`. Use LF or CRLF, no blank lines, and at most one final newline. Titles and statements accept letters, combining marks, numbers, ASCII spaces, and this punctuation only: `.,;:!?'"’‘“”()–—%+−=-`. No front matter, links, emphasis, inline HTML, comments, or notes fields are recognized.
 
 Include each reviewed ID exactly once. The order of the sections controls slide order. Edit slide titles and orientation or takeaway statements, but copy the result statement exactly. Keep claim and evidence references in the pinned outline and keep presenter notes in the separate JSON; the adapter never reads that notes file. Review edits for new claims and private content before building.
 
@@ -47,12 +47,12 @@ All input references are plain top-level basenames. The tool accepts bounded reg
 
 Verify against the same frozen input and exact output inventory. Keep screenshots and print exports outside that inventory. Inspect the actual slides and every page of a local print preview. A matching receipt is byte-level verification, not visual QA, accessibility certification, or approval for public release. Native presentation formats, running OCR, and imported templates are outside this slice.
 
-- [Check scene and review coverage](assets/deck-scene-and-coverage-handoff.md): retain distinct narration, displayed evidence, hidden-slide, and untested playback findings.
-- [Retest overflow and planned timing](assets/deck-overflow-and-timing-retest.md): tie warnings to the exact source slide and verify the corrected render separately from the time plan.
-- [Check staged deck and render lineage](assets/deck-staging-and-render-lineage.md): preserve the prior deck, locate clipping and placeholders, and reject a rendered figure that no longer matches its source.
-- [Plan evidence-linked talk decisions](assets/evidence-linked-talk-decisions.md): tie the request, options, timing, and backup slides to held records without overstating an uncertain result.
-- [Replay timed notes after a figure revision](assets/deck-notes-revision-proof.md): check notes against the exact figure before building, withhold numeric wording while visual evidence conflicts, and inspect the notes-free render.
-- [Check timing and export parity](assets/deck-timing-and-export-parity.md): distinguish planned duration from rendered readability, and verify slide count, order, and content on the exact PDF.
+- [Check scene and review coverage](references.md#deck-scene-and-coverage-handoff): retain distinct narration, displayed evidence, hidden-slide, and untested playback findings.
+- [Retest overflow and planned timing](references.md#deck-overflow-and-timing-retest): tie warnings to the exact source slide and verify the corrected render separately from the time plan.
+- [Check staged deck and render lineage](references.md#deck-staging-and-render-lineage): preserve the prior deck, locate clipping and placeholders, and reject a rendered figure that no longer matches its source.
+- [Plan evidence-linked talk decisions](references.md#evidence-linked-talk-decisions): tie the request, options, timing, and backup slides to held records without overstating an uncertain result.
+- [Replay timed notes after a figure revision](references.md#deck-notes-revision-proof): check notes against the exact figure before building, withhold numeric wording while visual evidence conflicts, and inspect the notes-free render.
+- [Check timing and export parity](references.md#deck-timing-and-export-parity): distinguish planned duration from rendered readability, and verify slide count, order, and content on the exact PDF.
 
 ## Check declared visual findings (optional)
 
@@ -64,7 +64,7 @@ Exit `0` (`declared-checks-clear`) means only that all supplied declarations pas
 
 ### Inspect the synthetic case independently
 
-1. Open [seed.html](assets/visual-evidence/seed.html) and [corrected.html](assets/visual-evidence/corrected.html) locally and offline in the same desktop browser at 100% zoom (for example, a 1024px-wide viewport). These original standalone specimens have no notes or external assets. Record the renderer/version, viewport and zoom; check actual rendered output rather than HTML/CSS source. Check `intro`, then `result` (HTML IDs `s-intro` and `s-result`).
+1. Open [seed.html](https://github.com/techiewonk/aio-deep-research/blob/main/skills/research-deck-assembly/assets/visual-evidence/seed.html) and [corrected.html](https://github.com/techiewonk/aio-deep-research/blob/main/skills/research-deck-assembly/assets/visual-evidence/corrected.html) locally and offline in the same desktop browser at 100% zoom (for example, a 1024px-wide viewport). These original standalone specimens have no notes or external assets. Record the renderer/version, viewport and zoom; check actual rendered output rather than HTML/CSS source. Check `intro`, then `result` (HTML IDs `s-intro` and `s-result`).
 2. On `result`, look for the end of the `Sample group` legend and independently transcribe the outlined digits before looking at either review JSON. The fixture is designed to clip the seed legend and to show the full label in the corrected revision; the image is designed to read `42` in both. Record what you actually see, not these expectations. The seed record simulates a dispute (`42` as recorded OCR, `24` as the disputed review); neither is an observed result of this gate. The corrected record simulates a repeat review for the changed deck, using a stipulated OCR entry and a matching human entry. Do not run OCR for this replay.
 3. Replay the supplied [seed](assets/visual-evidence/seed-review.json) and [corrected](assets/visual-evidence/corrected-review.json) declarations from the bundle root. A separate actual inspection can write fresh review records for those same pins; keep the synthetic seed records intact.
 
@@ -77,12 +77,12 @@ Expected gate results: the seed holds `result` for both `legend-clipped` and `nu
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ## Additional held-record replays
 
-- [held research talk](assets/held-research-talk.md)
-- [held walkthrough timelines](assets/held-walkthrough-timelines.md)
+- [held research talk](references.md#held-research-talk)
+- [held walkthrough timelines](references.md#held-walkthrough-timelines)
 
 ---
 

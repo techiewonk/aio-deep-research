@@ -36,16 +36,16 @@ Use `node scripts/check-bounded-review-rounds.mjs FINAL-CANDIDATE LEDGER` from t
 
 Only the last round counts toward closure, even when the candidate bytes are unchanged. Exit 0 (`required-closures-recorded`) means all current required findings have matching declarations; it does not authenticate anyone, inspect evidence bytes, or authorize release. Exit 1 is `pending` below the cap or `budget-exhausted` at the cap, with remaining required IDs and per-round results. Exit 2 means invalid or unreadable input, including duplicate JSON keys or a final-candidate mismatch. Preserve the pinned ledger and earlier records; never report budget exhaustion as success.
 
-- [Replay query and claim revisions](assets/query-iteration-and-claim-replay.md): keep failed retrieval and unresolved claims visible and reject stale report clearance.
-- [Replay deferred blockers](assets/deferred-review-blocker-replay.md): keep the prior receipt, the current owner, and any unrun comparator check visible. Closing an advisory item does not clear a required blocker.
-- [Replay an exhausted review cap](assets/review-cap-evidence-replay.md): keep unavailable, partial, timed-out, and provisional records distinct; a pass from another run does not transfer even if the candidate bytes match.
-- [Check context and delivery separately](assets/review-context-and-delivery.md): late responses belong to the revision they reviewed, and an on-revision check does not establish that a handback arrived.
+- [Replay query and claim revisions](references.md#query-iteration-and-claim-replay): keep failed retrieval and unresolved claims visible and reject stale report clearance.
+- [Replay deferred blockers](references.md#deferred-review-blocker-replay): keep the prior receipt, the current owner, and any unrun comparator check visible. Closing an advisory item does not clear a required blocker.
+- [Replay an exhausted review cap](references.md#review-cap-evidence-replay): keep unavailable, partial, timed-out, and provisional records distinct; a pass from another run does not transfer even if the candidate bytes match.
+- [Check context and delivery separately](references.md#review-context-and-delivery): late responses belong to the revision they reviewed, and an on-revision check does not establish that a handback arrived.
 
-- [Keep review stop reasons separate](assets/review-stop-reasons.md): a blocked transfer, pending local review, stale evidence, and exhausted round budget are distinct. A restart record does not authorize another attempt.
-- [Retain independent review dissent](assets/retained-review-dissent.md): preserve first-look declarations and unresolved disagreement after repair, and keep any closure declaration tied to the exact revised evidence.
+- [Keep review stop reasons separate](references.md#review-stop-reasons): a blocked transfer, pending local review, stale evidence, and exhausted round budget are distinct. A restart record does not authorize another attempt.
+- [Retain independent review dissent](references.md#retained-review-dissent): preserve first-look declarations and unresolved disagreement after repair, and keep any closure declaration tied to the exact revised evidence.
 
-- [Track a finding across revisions](assets/review-stable-finding-coverage.md): preserve its stable ID, record unread material and early exposure separately, and do not promote a higher-scoring revision with an unresolved regression.
-- [Review scoped lenses with incomplete coverage](assets/scoped-lens-coverage-fixtures.md): missing, stale, and explicitly skipped batches are different. Keep dissent and speculative concerns separate from observed regressions.
+- [Track a finding across revisions](references.md#review-stable-finding-coverage): preserve its stable ID, record unread material and early exposure separately, and do not promote a higher-scoring revision with an unresolved regression.
+- [Review scoped lenses with incomplete coverage](references.md#scoped-lens-coverage-fixtures): missing, stale, and explicitly skipped batches are different. Keep dissent and speculative concerns separate from observed regressions.
 
 ## Recheck scoped review evidence after an artifact change
 
@@ -57,9 +57,9 @@ Run `node scripts/check-scoped-review-evidence.mjs ARTIFACT-DIRECTORY REVIEW-REC
 
 Exit 0 (`clean`) means all recorded checks passed against their current scoped bytes or were explicitly skipped as optional. Exit 1 (`blocked`) reports the outstanding batches; incomplete or stale checks never produce a clean handoff. Exit 2 means invalid input or a read error. Freshness does not establish reviewer identity or independence, adequacy of the worklist, or correctness of the recorded verdicts.
 
-For a [partial batch replay](assets/partial-review-batch-accounting.md), keep producer results, missing required batches, competing severity judgments, and unchecked work separate. An unreadable required input blocks; grouping duplicate reports does not clear it.
+For a [partial batch replay](references.md#partial-review-batch-accounting), keep producer results, missing required batches, competing severity judgments, and unchecked work separate. An unreadable required input blocks; grouping duplicate reports does not clear it.
 
-Use the [review blocker and tally check](assets/review-batch-blocker-and-tally.md) to keep an unreadable required input in the blocked result while counting duplicate current findings once. Optional absence and stale findings stay separate.
+Use the [review blocker and tally check](references.md#review-batch-blocker-and-tally) to keep an unreadable required input in the blocked result while counting duplicate current findings once. Optional absence and stale findings stay separate.
 
 ## Check independent review of the exact post-fix diff
 
@@ -81,7 +81,7 @@ An edited passage does not close a finding unless its closure criterion was chec
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

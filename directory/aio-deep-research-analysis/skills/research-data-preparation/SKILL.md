@@ -17,7 +17,7 @@ Raw input revision, data dictionary, transformation code and approved exclusions
 4. check row counts and joins.
 5. bind prepared outputs to raw input digests.
 
-Use the [pinned vocabulary replay](assets/pinned-vocabulary-candidates.md) to distinguish no match, one match, and ambiguous candidates while retaining the original value and source revision. Do not replace an obsolete term silently.
+Use the [pinned vocabulary replay](references.md#pinned-vocabulary-candidates) to distinguish no match, one match, and ambiguous candidates while retaining the original value and source revision. Do not replace an obsolete term silently.
 
 ## Handoff
 
@@ -37,11 +37,11 @@ This example checks one fixed transformation and a descriptive denominator. The 
 
 ## Additional local fixture replays
 
-See the [synthetic data preparation fixture index](assets/synthetic-fixture-index.md) for workflow-specific checks and known gaps.
+See the [synthetic data preparation fixture index](references.md#synthetic-fixture-index) for workflow-specific checks and known gaps.
 
 ## Additional held-record replays
 
-- [held event window](assets/held-event-window.md)
+- [held event window](references.md#held-event-window)
 
 ---
 

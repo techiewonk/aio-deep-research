@@ -34,7 +34,7 @@ Unverified access or a successful process exit alone cannot establish reproducti
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

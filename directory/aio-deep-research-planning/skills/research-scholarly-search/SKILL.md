@@ -20,24 +20,24 @@ Approved question, search scope, indexed sources and known relevant papers. If a
 
 Record why each seed was selected and pin its publication version. Decide which indexes, directions, rounds, and limits to use before expanding. Store each edge in the same orientation, `citing → cited`, even when discovered by searching forward. Attach the seed or frontier item, provider, capture date, and saved export locator. A citation edge is a discovery lead, not evidence that one work supports another.
 
-Keep a separate attempt record for each seed, direction, and provider. Distinguish a completed expansion with no edges from access failure, partial pagination, or a branch you did not search. Reconcile repeated leads by exact identity using bibliography management, keeping all edge sources and unresolved version distinctions. Count a new lead once for screening, not once per edge. Record why each branch stopped; a round or budget limit is not exhaustive coverage. See the [synthetic edge handoff](assets/citation-chain.md).
+Keep a separate attempt record for each seed, direction, and provider. Distinguish a completed expansion with no edges from access failure, partial pagination, or a branch you did not search. Reconcile repeated leads by exact identity using bibliography management, keeping all edge sources and unresolved version distinctions. Count a new lead once for screening, not once per edge. Record why each branch stopped; a round or budget limit is not exhaustive coverage. See the [synthetic edge handoff](references.md#citation-chain).
 
-Use the [held citation-lead check](assets/held-citation-leads.md) to reconcile multiple recorded routes to one held candidate with the exact reviewed bibliography, export, and receipt. A missing key or wrong revision blocks the handoff; a match is not evidence of scientific support.
+Use the [held citation-lead check](references.md#held-citation-leads) to reconcile multiple recorded routes to one held candidate with the exact reviewed bibliography, export, and receipt. A missing key or wrong revision blocks the handoff; a match is not evidence of scientific support.
 
-The [held output-relationship handoff](assets/held-output-relationship-handoff.md) retains distinct paper revisions, the published counterpart, and associated data when an authorized recorded fallback supplies metadata. A completed fallback does not close a gap in the primary index.
+The [held output-relationship handoff](references.md#held-output-relationship-handoff) retains distinct paper revisions, the published counterpart, and associated data when an authorized recorded fallback supplies metadata. A completed fallback does not close a gap in the primary index.
 
-- [Replay a typed citation network](assets/typed-citation-network-replay.md): keep citation direction, coupling, co-citation, and similarity distinct, and do not imply an unqueried frontier is empty.
-- [Trace a two-round query expansion](assets/two-round-query-lineage-replay.md): retain parent query and expansion reason, and keep unrun branches separate from observed zeroes.
-- [Replay held harvest batches](assets/held-harvest-tombstone-replay.md): preserve an expired cursor and prevent an overlapping batch from resurrecting a deleted record.
-- [Replay a cross-index concept grid](assets/cross-index-concept-grid-replay.md): bind two reviewed query translations to their held exports, reconcile duplicates, and distinguish an unavailable index from zero results.
-- [Check held search scope and expansion](assets/held-search-scope-expansion.md): preserve both origins for an exact duplicate and keep uncovered scenarios explicit until expansion is approved.
-- [Replay a saved discovery cursor](assets/resumable-discovery-replay.md): apply a held continuation only to the pinned incomplete feed, keep prior digest entries out of the new results, and reject relevance from another run.
-- [Compare dated discovery captures](assets/dated-discovery-delta.md): separate new and revised works, retain observed revision history, and expose incomplete feeds and denied enrichment.
-- [Hand off a reviewed discovery note](assets/discovery-enrichment-handoff.md): attach an exact-version excerpt and a supplied reviewed line only for the held work; keep a denied metadata-only hit visible without inferring a summary.
-- [Reconcile fielded search intake](assets/fielded-search-intake.md): keep exact query and version provenance, report duplicates and exclusions, and name a shortfall instead of adding filler.
+- [Replay a typed citation network](references-2.md#typed-citation-network-replay): keep citation direction, coupling, co-citation, and similarity distinct, and do not imply an unqueried frontier is empty.
+- [Trace a two-round query expansion](references-2.md#two-round-query-lineage-replay): retain parent query and expansion reason, and keep unrun branches separate from observed zeroes.
+- [Replay held harvest batches](references.md#held-harvest-tombstone-replay): preserve an expired cursor and prevent an overlapping batch from resurrecting a deleted record.
+- [Replay a cross-index concept grid](references.md#cross-index-concept-grid-replay): bind two reviewed query translations to their held exports, reconcile duplicates, and distinguish an unavailable index from zero results.
+- [Check held search scope and expansion](references.md#held-search-scope-expansion): preserve both origins for an exact duplicate and keep uncovered scenarios explicit until expansion is approved.
+- [Replay a saved discovery cursor](references-2.md#resumable-discovery-replay): apply a held continuation only to the pinned incomplete feed, keep prior digest entries out of the new results, and reject relevance from another run.
+- [Compare dated discovery captures](references.md#dated-discovery-delta): separate new and revised works, retain observed revision history, and expose incomplete feeds and denied enrichment.
+- [Hand off a reviewed discovery note](references.md#discovery-enrichment-handoff): attach an exact-version excerpt and a supplied reviewed line only for the held work; keep a denied metadata-only hit visible without inferring a summary.
+- [Reconcile fielded search intake](references.md#fielded-search-intake): keep exact query and version provenance, report duplicates and exclusions, and name a shortfall instead of adding filler.
 
-- [Check a date-window export against a held paper](assets/date-window-held-paper-replay.md): a successful direct lookup does not clear partial paging, and a saved PDF belongs only to its declared revision.
-- [Reconcile a PMID search replay](assets/pmid-branch-completeness.md): check abstract links and which branch found the unindexed sentinel; distinguish terminal zero from provider failure.
+- [Check a date-window export against a held paper](references.md#date-window-held-paper-replay): a successful direct lookup does not clear partial paging, and a saved PDF belongs only to its declared revision.
+- [Reconcile a PMID search replay](references-2.md#pmid-branch-completeness): check abstract links and which branch found the unindexed sentinel; distinguish terminal zero from provider failure.
 
 ## Handoff
 
@@ -57,11 +57,11 @@ A claimed complete export needs sequential page numbers, a verified terminal pag
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references-2.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ## Additional held-record replays
 
-- [held citation projection](assets/held-citation-projection.md)
+- [held citation projection](references.md#held-citation-projection)
 
 ---
 

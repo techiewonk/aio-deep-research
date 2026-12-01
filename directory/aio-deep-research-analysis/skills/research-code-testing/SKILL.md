@@ -16,18 +16,18 @@ For the paired pilot, keep these checks separate:
 | Missing or nonnumeric measurement | A failed input check with a reason; no compared estimate. |
 | Same values, different fixture bytes | A previous verification does not silently apply to the new input digest. |
 
-Use the [owned test-gate replay](assets/owned-test-gate-coverage.md) to verify schema rejection and independent recomputation separately from unit tests. Keep skipped checks, unowned rules, and unverified dependencies visible.
+Use the [owned test-gate replay](references.md#owned-test-gate-coverage) to verify schema rejection and independent recomputation separately from unit tests. Keep skipped checks, unowned rules, and unverified dependencies visible.
 
-- [Check the mobile empty-state fixture](assets/mobile-empty-state-and-caution.md): keep empty-state explanation, hidden uncertainty, and recovery distinct from chart keyboard checks. The fixture models visibility and focus; browser behavior still needs verification.
-- [Replay weighted batch state](assets/weighted-batch-state-replay.md): retain merge membership and exclusions. Matching aggregate numbers do not establish that the samples match.
-- [Check revision-bound test history](assets/revision-bound-test-gate-history.md): keep filtered and planned checks out of current coverage, and compare timing only across matching cache states.
-- [Check test boundary substitutions](assets/test-boundary-substitution-coverage.md): credit only the exercised calculation or unit behavior. A mock output does not verify persistence, delivery, CLI entry, or a host dialog.
+- [Check the mobile empty-state fixture](references.md#mobile-empty-state-and-caution): keep empty-state explanation, hidden uncertainty, and recovery distinct from chart keyboard checks. The fixture models visibility and focus; browser behavior still needs verification.
+- [Replay weighted batch state](references.md#weighted-batch-state-replay): retain merge membership and exclusions. Matching aggregate numbers do not establish that the samples match.
+- [Check revision-bound test history](references.md#revision-bound-test-gate-history): keep filtered and planned checks out of current coverage, and compare timing only across matching cache states.
+- [Check test boundary substitutions](references.md#test-boundary-substitution-coverage): credit only the exercised calculation or unit behavior. A mock output does not verify persistence, delivery, CLI entry, or a host dialog.
 
 Record the test command, fixture and code revisions, assertion, observed status, and any checks not run. An environment error is not evidence that the assertion detected its intended defect. If a tolerance or method must change, log why and run both the prior and revised checks where relevant.
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

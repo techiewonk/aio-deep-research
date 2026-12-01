@@ -1,3 +1,0 @@
-# Exposure on a frozen panel
-
-`auditRankPanel(eligible, observed, target, k)` takes unique query/time keys and fetched `{ key, items }` records in rank order. No fetched record means unfetched; an empty fetched list means observed absence. A target below `k` is observed but not exposed in the top `k`. Return coverage as fetched/eligible and exposure as top-k hits/fetched, both as count pairs. For four eligible lists, one hit, one observed absence, one below cutoff, and one unfetched, report coverage `3/4` and exposure `1/3`, not `1/4`. A zero denominator is undefined, not zero exposure. Define panel eligibility and list completeness before interpreting either count. Do not pool ranks across lists; count each fetched list once against the same cutoff.

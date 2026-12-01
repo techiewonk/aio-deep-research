@@ -7,7 +7,7 @@ description: Index reviewed local evidence links by project and revision. Use fo
 
 ## Required inputs
 
-Use a held snapshot with an independently retained SHA-256, one project, an explicit as-of date, and either an exact subject ID and revision or an explicitly reviewed alias. An update needs its own held bytes and pin. Use the [local replay](assets/snapshot-replay.md) to confirm the record contract.
+Use a held snapshot with an independently retained SHA-256, one project, an explicit as-of date, and either an exact subject ID and revision or an explicitly reviewed alias. An update needs its own held bytes and pin. Use the [local replay](references.md#snapshot-replay) to confirm the record contract.
 
 ## Method
 

@@ -16,7 +16,7 @@ Question, relevant theories, assumptions and known counterexamples. If a require
 3. If both accounts predict the observed result, mark that result **non-discriminating** between them. Do not select a winner or call either theory validated. Record the source revision, exact locator, and what the evidence cannot establish.
 4. Propose a contrast under which the accounts predict different outcomes for a shared observable. State what would count against each account under its assumptions. If no contrast can be specified, mark the accounts as not yet distinguishable rather than inventing a prediction.
 
-Use the [necessity and sufficiency toy contrast](assets/necessity-sufficiency-contrast.md) to separate removal from isolated addition. If a comparison changes another factor, leave the conclusion unknown.
+Use the [necessity and sufficiency toy contrast](references.md#necessity-sufficiency-contrast) to separate removal from isolated addition. If a comparison changes another factor, leave the conclusion unknown.
 
 ## Handoff to R13 (`research-hypothesis-formulation`)
 
@@ -38,7 +38,7 @@ Each rival is linked to its prediction and assumptions; a shared observed outcom
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

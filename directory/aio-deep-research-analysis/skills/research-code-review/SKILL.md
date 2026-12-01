@@ -16,7 +16,7 @@ Code diff or exact revision, study assumptions, tests and run handoff. If a requ
 3. cite concrete failure cases.
 4. route changes back to tests or method.
 
-The [change-summary evidence replay](assets/change-summary-evidence-scope.md) checks that a summary describes only changes supported by the exact diff. It keeps an unperformed manual check out of completed coverage.
+The [change-summary evidence replay](references.md#change-summary-evidence-scope) checks that a summary describes only changes supported by the exact diff. It keeps an unperformed manual check out of completed coverage.
 
 ## Handoff
 
@@ -36,7 +36,7 @@ A changed artifact, unfinished required check, or unresolved blocking finding re
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

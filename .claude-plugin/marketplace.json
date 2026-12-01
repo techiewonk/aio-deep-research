@@ -8,7 +8,7 @@
     {
       "name": "aio-deep-research",
       "source": "./claude/aio-deep-research",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "description": "Installable skills and workflows for reproducible research, research software, and publication.",
       "category": "research"
     }

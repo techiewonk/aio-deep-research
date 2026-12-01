@@ -17,9 +17,9 @@ Reviewed procedure, feasibility constraints and declared pilot criteria. If a re
 4. compare observed criteria with the planned threshold.
 5. require applicable approvals for live work.
 
-Use the [duplicate-triage pilot exercise](assets/duplicate-triage-pilot-contract.md) to distinguish a confirmed duplicate from a similar nonduplicate. Keep merge proposals under review; a passing fixture does not authorize unattended merges or a live pilot.
+Use the [duplicate-triage pilot exercise](references.md#duplicate-triage-pilot-contract) to distinguish a confirmed duplicate from a similar nonduplicate. Keep merge proposals under review; a passing fixture does not authorize unattended merges or a live pilot.
 
-The [interface observation replay](assets/interface-observation-revision-delta.md) distinguishes persistent findings, newly observed findings, and findings no longer seen but not verified fixed. A missing scanner report remains unknown.
+The [interface observation replay](references.md#interface-observation-revision-delta) distinguishes persistent findings, newly observed findings, and findings no longer seen but not verified fixed. A missing scanner report remains unknown.
 
 ## Local dry-run readiness receipt
 
@@ -46,7 +46,7 @@ A failed setup or missing approval cannot be relabeled as ready. If the check fa
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

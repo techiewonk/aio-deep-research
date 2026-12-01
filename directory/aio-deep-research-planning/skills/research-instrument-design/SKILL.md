@@ -16,7 +16,7 @@ Constructs, intended users, data requirements and scoring purpose. If a required
 3. Audit ambiguity, skip logic or benchmark invariants. Test distinct paths against the planned score before proposing a pilot.
 4. Pilot only with authorized cases.
 
-Use the [held factor mismatch proof](assets/held-factor-mismatch-proof.md) to verify reverse scoring and distinguish internal consistency from held-out dimensionality. A high reliability estimate does not clear a failed single-score interpretation.
+Use the [held factor mismatch proof](references.md#held-factor-mismatch-proof) to verify reverse scoring and distinguish internal consistency from held-out dimensionality. A high reliability estimate does not clear a failed single-score interpretation.
 
 ## Local synthetic measurement check
 
@@ -42,7 +42,7 @@ Each scored item has a purpose and can be tested; changes name affected analyses
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

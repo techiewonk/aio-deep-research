@@ -60,27 +60,27 @@ output <output SHA-256> <recorded page count>
 
 A `recorded-build-checks-current` result (exit 0) means the supplied bytes and declarations reconcile. A failed or unavailable build, unresolved diagnostics, stale or missing evidence, an over-limit recorded count, or an unreviewed warning blocks the handoff (exit 1 for well-formed blocked evidence; exit 2 for invalid evidence). This cannot establish the authenticity or completeness of a supplied transcript, PDF format or contents, actual venue compliance, or release authorization. Run `node --test test/research-submission-packaging/scripts/check-manuscript-build.test.mjs` from the checkout for the compiler-free synthetic exercise.
 
-Use the [stale-build replay](assets/stale-manuscript-build-chain.md) to check that a changed figure reopens outline and packaging reviews, a missing asset cannot replace the last verified manifest, and a current claim receipt cannot clear a stale PDF.
+Use the [stale-build replay](references-2.md#stale-manuscript-build-chain) to check that a changed figure reopens outline and packaging reviews, a missing asset cannot replace the last verified manifest, and a current claim receipt cannot clear a stale PDF.
 
-- [Check scientific edit scope separately from build status](assets/scientific-edit-build-boundary.md): a successful compile does not clear an unauthorized premise or formula change.
-- [Reconcile two render rounds](assets/two-round-render-review.md): retain both logs and PDFs, tie clipping findings to the affected bytes, and reject a substituted prior render.
+- [Check scientific edit scope separately from build status](references-2.md#scientific-edit-build-boundary): a successful compile does not clear an unauthorized premise or formula change.
+- [Reconcile two render rounds](references-2.md#two-round-render-review): retain both logs and PDFs, tie clipping findings to the affected bytes, and reject a substituted prior render.
 
-- [Check a scoped edit and author metadata separately](assets/anonymous-scoped-build.md): a successful compile does not clear a changed coefficient or an identifying PDF metadata field.
+- [Check a scoped edit and author metadata separately](references.md#anonymous-scoped-build): a successful compile does not clear a changed coefficient or an identifying PDF metadata field.
 
-- [Recheck a restyle after competing heads](assets/restyle-citation-and-head-conflict.md): keep the handoff blocked until the owner chooses a revision, then verify the citation keys and build for that exact candidate.
-- [Check a local Beamer proof](assets/beamer-clipped-equation-proof.md): convergence and compiler exit are separate from visible clipping, and a prior clean PDF cannot clear the current slide.
+- [Recheck a restyle after competing heads](references.md#restyle-citation-and-head-conflict): keep the handoff blocked until the owner chooses a revision, then verify the citation keys and build for that exact candidate.
+- [Check a local Beamer proof](references.md#beamer-clipped-equation-proof): convergence and compiler exit are separate from visible clipping, and a prior clean PDF cannot clear the current slide.
 
-- [Replay a multilingual build](assets/multilingual-build-glyph-and-citation.md): locate a missing glyph and unresolved citation independently, and reject a PDF from a different build even when that PDF is clean.
-- [Review held cover-letter evidence](assets/held-cover-letter-evidence.md): link result and fit statements to exact records, and keep missing declarations and author approval pending.
-- [Check contribution and declaration records](assets/contribution-declaration-bounds.md): preserve disputes, reject stale signatures, and never attest on someone else’s behalf.
-- [Replay venue-specific evidence gates](assets/venue-submission-evidence-gates.md): check for indirect identifying details, exact citation keys, and conflicting portal metadata. A required render check that did not run still blocks readiness.
-- [Verify bilingual document render fidelity](assets/bilingual-document-render-fidelity.md): compare a pinned editable report and local DOCX/PDF outputs. Keep missing asset and visible output defects distinct from a successful build.
+- [Replay a multilingual build](references.md#multilingual-build-glyph-and-citation): locate a missing glyph and unresolved citation independently, and reject a PDF from a different build even when that PDF is clean.
+- [Review held cover-letter evidence](references.md#held-cover-letter-evidence): link result and fit statements to exact records, and keep missing declarations and author approval pending.
+- [Check contribution and declaration records](references.md#contribution-declaration-bounds): preserve disputes, reject stale signatures, and never attest on someone else’s behalf.
+- [Replay venue-specific evidence gates](references-2.md#venue-submission-evidence-gates): check for indirect identifying details, exact citation keys, and conflicting portal metadata. A required render check that did not run still blocks readiness.
+- [Verify bilingual document render fidelity](references.md#bilingual-document-render-fidelity): compare a pinned editable report and local DOCX/PDF outputs. Keep missing asset and visible output defects distinct from a successful build.
 
 ## Review the delivered PDF when required
 
 Audit the exact released candidate, not only the manuscript source. Check whether the PDF contains the expected semantic tags; inspect reading order, headings, table-header associations and figure descriptions. Test representative tasks such as finding a section and reading a table with its units. Record the tool, artifact digest, location, observed result, and whether the check was automated, manual, or not run.
 
-A structural pass does not establish usable reading order. Keep material findings open until a revised PDF is retested, and tie the accessibility receipt to the final candidate. See the [synthetic PDF check](assets/pdf-accessibility-review.md). This is review guidance, not a compliance certification.
+A structural pass does not establish usable reading order. Keep material findings open until a revised PDF is retested, and tie the accessibility receipt to the final candidate. See the [synthetic PDF check](references.md#pdf-accessibility-review). This is review guidance, not a compliance certification.
 
 ## Reconcile final-document findings and retests (R37)
 
@@ -92,12 +92,12 @@ Run `node scripts/check-document-accessibility-retest.mjs CANDIDATE BASELINE PLA
 
 The report keeps both builds' receipt details and counts passed/failed checks separately from not-run checks and scanner errors. It groups manual and automated findings only at the same criterion and locator, retaining both check IDs and their notes. An open finding closes only when all declared checks at that location and criterion pass on different, current bytes. A stale binding, failure, required check not run, or open finding blocks (`blocked`, exit 1); malformed, unpinned or unreadable evidence is `invalid-evidence` (exit 2). `recorded-retest-reconciled` (exit 0) only means the scoped declarations and byte bindings reconcile. It does not inspect the document structure, run a scanner or viewer, validate evidence or reviewer identity, make legal/conformance claims, or authorize submission. Report any known barrier and untested scope explicitly in the handoff. Run `node --test test/research-submission-packaging/scripts/check-document-accessibility-retest.test.mjs` from the checkout for the synthetic exercise.
 
-- [Replay source-level accessibility observations](assets/synthetic-document-accessibility-observations.md): check simple heading, label, alternative-text, and contrast cases in a fixed HTML fixture, without claiming an accessibility-tree or screen-reader result.
-- [Compare scoped accessibility retests](assets/scoped-accessibility-retest-cases.md): keep fixed, still-failing, and untested items distinct, and do not treat modeled interaction as observed.
+- [Replay source-level accessibility observations](references-2.md#synthetic-document-accessibility-observations): check simple heading, label, alternative-text, and contrast cases in a fixed HTML fixture, without claiming an accessibility-tree or screen-reader result.
+- [Compare scoped accessibility retests](references-2.md#scoped-accessibility-retest-cases): keep fixed, still-failing, and untested items distinct, and do not treat modeled interaction as observed.
 
-- [Observe keyboard and recovery tasks](assets/observed-keyboard-and-recovery-retest.md): replay exact synthetic builds in an opt-in local browser and keep observed outcomes separate from untested assistive-technology tasks.
-- [Choose checks and count scoped findings](assets/accessibility-artifact-scope-and-counts.md): route each artifact format explicitly and keep distinct blockers and untested checks visible.
-- [Trace remediation evidence](assets/accessibility-provenance-and-remediation.md): match findings by revision and locator, and do not carry results to a changed, unscanned candidate.
+- [Observe keyboard and recovery tasks](references.md#observed-keyboard-and-recovery-retest): replay exact synthetic builds in an opt-in local browser and keep observed outcomes separate from untested assistive-technology tasks.
+- [Choose checks and count scoped findings](references.md#accessibility-artifact-scope-and-counts): route each artifact format explicitly and keep distinct blockers and untested checks visible.
+- [Trace remediation evidence](references.md#accessibility-provenance-and-remediation): match findings by revision and locator, and do not carry results to a changed, unscanned candidate.
 
 ## Draft a local accessibility statement from pinned review evidence (R37)
 
@@ -117,7 +117,7 @@ Package references resolve and no pending decision is mistaken for actual submis
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references-2.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

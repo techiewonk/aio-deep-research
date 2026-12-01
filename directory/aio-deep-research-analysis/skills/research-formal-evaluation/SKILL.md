@@ -16,7 +16,7 @@ Definitions, assumptions, proof or model, and obligations. If a required input, 
 3. distinguish checked cases from a proof.
 4. state solver and version if used.
 
-Use the [assumption and counterexample replay](assets/assumption-counterexample-trace.md) to carry a counterexample through its dependent argument while keeping unrelated conclusions unchanged.
+Use the [assumption and counterexample replay](references.md#assumption-counterexample-trace) to carry a counterexample through its dependent argument while keeping unrelated conclusions unchanged.
 
 ## Handoff
 
@@ -28,7 +28,7 @@ Each conclusion names its assumptions and unproved steps remain visible. If the 
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/synthetic-fixture-index.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#synthetic-fixture-index) for scope-specific checks and known gaps.
 
 ---
 

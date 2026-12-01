@@ -16,7 +16,7 @@ Topic, intended contribution, target population or system and plausible evidence
 3. Classify the intended claim as descriptive, causal, interpretive, or formal. Read the wording as well as the label: asking whether something caused an outcome is causal even if the record says otherwise.
 4. Check whether the proposed evidence can answer the question. If the only recorded design is descriptive, hold an explicitly causal question at R04. Either record a genuinely descriptive question as a new revision or return to study design for a separate assessment; do not clear the hold by changing the label alone.
 
-Between the source-linked shortlist and the frozen question, use the [R04 framing decision worksheet](assets/framing-decision-worksheet.md) to compare formulations, document what would change the decision, and prepare the local framing record.
+Between the source-linked shortlist and the frozen question, use the [R04 framing decision worksheet](references.md#framing-decision-worksheet) to compare formulations, document what would change the decision, and prepare the local framing record.
 
 ## Handoff
 
@@ -42,7 +42,7 @@ A reader can tell which claims are outside scope and what would make the questio
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

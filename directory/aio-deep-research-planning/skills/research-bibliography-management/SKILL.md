@@ -24,9 +24,9 @@ Versioned bibliography and identity exception log. Identify exact sources or rev
 
 An unresolved or conflicting identifier is not silently accepted. If the check fails, return to the stage that owns the source artifact and keep the finding open.
 
-Use the [edition-specific page replay](assets/edition-specific-page-evidence.md) to preserve a page locator on the checked edition only. A record of a physical holding is not full-text retrieval.
+Use the [edition-specific page replay](references.md#edition-specific-page-evidence) to preserve a page locator on the checked edition only. A record of a physical holding is not full-text retrieval.
 
-Use the [same-name author replay](assets/same-name-author-work-binding.md) to keep distinct person identifiers and allow export of only exact reviewed work-to-person links.
+Use the [same-name author replay](references.md#same-name-author-work-binding) to keep distinct person identifiers and allow export of only exact reviewed work-to-person links.
 
 ## Reconcile a local worklist
 
@@ -38,37 +38,37 @@ This is local reconciliation only. It does not resolve IDs externally, establish
 
 ## Reconcile held collection keys
 
-Use the [held collection key check](assets/held-collection-keys.md) to compare pinned local selection and normalized export snapshots. Keep each collection membership even when several refer to one work. A stale key, a reported export failure, and an omitted item are distinct outcomes. The helper does not read a native exporter directly or sync with a provider.
+Use the [held collection key check](references.md#held-collection-keys) to compare pinned local selection and normalized export snapshots. Keep each collection membership even when several refer to one work. A stale key, a reported export failure, and an omitted item are distinct outcomes. The helper does not read a native exporter directly or sync with a provider.
 
 ## Preview additions and bilingual metadata
 
-- [Export an explicitly reviewed selection](assets/reviewed-bibliography-selection.md): audit the full pinned batch, retain diagnostics for excluded entries, and replay only the selected eligible rows without silently merging identities.
-- [Preview bibliography additions](assets/bibliography-append-preview.md): keep existing entries unchanged, skip exact same-version duplicates, and propose an unused key without resolving a version conflict.
-- [Preview bilingual bibliography records](assets/bilingual-bibliography-preview.md): retain original-script names, byline order, and supplied translations; never use transliteration alone to merge identities.
+- [Export an explicitly reviewed selection](references.md#reviewed-bibliography-selection): audit the full pinned batch, retain diagnostics for excluded entries, and replay only the selected eligible rows without silently merging identities.
+- [Preview bibliography additions](references.md#bibliography-append-preview): keep existing entries unchanged, skip exact same-version duplicates, and propose an unused key without resolving a version conflict.
+- [Preview bilingual bibliography records](references.md#bilingual-bibliography-preview): retain original-script names, byline order, and supplied translations; never use transliteration alone to merge identities.
 
 ## Replay held bibliography exchanges
 
-- [Map and replay a held bibliography export](assets/held-provider-bibliography.md): retain exact field lineage and literal title braces; withhold export when DOI versions conflict.
-- [Report partial collection retrieval](assets/held-collection-retrieval.md): separate retrieved, failed, and omitted items; keep failed items pending.
-- [Check a held note round trip](assets/held-note-round-trip.md): preserve note-level locators and distinct revisions even when they share a DOI.
+- [Map and replay a held bibliography export](references.md#held-provider-bibliography): retain exact field lineage and literal title braces; withhold export when DOI versions conflict.
+- [Report partial collection retrieval](references.md#held-collection-retrieval): separate retrieved, failed, and omitted items; keep failed items pending.
+- [Check a held note round trip](references.md#held-note-round-trip): preserve note-level locators and distinct revisions even when they share a DOI.
 
-- [Preview a tagged collection export](assets/tagged-collection-preview.md): preserve literal item IDs and observed memberships; detect malformed rows before reconciling expected keys.
-- [Preview duplicate collection memberships](assets/duplicate-membership-preview.md): propose a union for exact DOI/version matches, flag missing attachment evidence, and keep both originals unchanged.
-- [Export a selected held identifier match](assets/held-identifier-export.md): round-trip the reviewed match with exact field provenance while withholding unresolved records.
+- [Preview a tagged collection export](references-2.md#tagged-collection-preview): preserve literal item IDs and observed memberships; detect malformed rows before reconciling expected keys.
+- [Preview duplicate collection memberships](references.md#duplicate-membership-preview): propose a union for exact DOI/version matches, flag missing attachment evidence, and keep both originals unchanged.
+- [Export a selected held identifier match](references.md#held-identifier-export): round-trip the reviewed match with exact field provenance while withholding unresolved records.
 
 These checks use saved local records. They do not contact a provider, run a native adapter, or establish completeness beyond the supplied inputs.
 
-Use the [partial output link register](assets/partial-output-link-register.md) to retain directed, evidenced relationships without merging versions or promoting an unresolved title match. Missing pages, withheld files, and unknown landing links remain explicit.
+Use the [partial output link register](references.md#partial-output-link-register) to retain directed, evidenced relationships without merging versions or promoting an unresolved title match. Missing pages, withheld files, and unknown landing links remain explicit.
 
-Use the [patent lifecycle crosswalk](assets/held-patent-lifecycle.md) to retain explicit application, publication, and grant links without conflating a same-number trademark.
+Use the [patent lifecycle crosswalk](references.md#held-patent-lifecycle) to retain explicit application, publication, and grant links without conflating a same-number trademark.
 
 ## Check held identifier replies
 
-Use the [held identifier intake check](assets/held-identifier-intake.md) to compare pinned local DOI, PMID, and arXiv fixture requests and replies. Keep exact source-field pointers, distinguish missing replies from key collisions, and leave conflicting versions unresolved. An optional pinned BibTeX draft can be diagnosed without rewriting it. The checker does not contact a resolver or assess scientific support.
+Use the [held identifier intake check](references.md#held-identifier-intake) to compare pinned local DOI, PMID, and arXiv fixture requests and replies. Keep exact source-field pointers, distinguish missing replies from key collisions, and leave conflicting versions unresolved. An optional pinned BibTeX draft can be diagnosed without rewriting it. The checker does not contact a resolver or assess scientific support.
 
 ## Diagnose a held BibTeX draft
 
-Use the [read-only BibTeX diagnostic](assets/bibtex-repair.md) to locate malformed braces and duplicate keys in the reviewed export format. It does not rewrite the draft or resolve a DOI-version conflict. Keep the originals and reconcile identity separately before attempting a new export.
+Use the [read-only BibTeX diagnostic](references.md#bibtex-repair) to locate malformed braces and duplicate keys in the reviewed export format. It does not rewrite the draft or resolve a DOI-version conflict. Keep the originals and reconcile identity separately before attempting a new export.
 
 ## Export a checked BibTeX draft
 
@@ -153,7 +153,7 @@ A missing citation record is a bibliography discrepancy, not a verdict about the
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references-2.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

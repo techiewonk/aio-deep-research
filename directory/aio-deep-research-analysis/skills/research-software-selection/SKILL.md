@@ -16,20 +16,20 @@ Create a decision record before adopting a library, adapter or baseline. Name th
 
 Compare the current implementation with at least one credible alternative when the decision is consequential. Keep observed fixture output separate from supplier claims. Do not install or run unreviewed candidates just to fill a row. If no candidate meets a required constraint, record a blocked decision rather than weakening the constraint after seeing the result.
 
-Use the [synthetic option scorecard](assets/option-scorecard-sensitivity.md) to disclose weights, test rank reversals, and apply required vetoes before ranking. Unknown costs and missing measurements remain unknown; the toy results are not tool recommendations.
+Use the [synthetic option scorecard](references.md#option-scorecard-sensitivity) to disclose weights, test rank reversals, and apply required vetoes before ranking. Unknown costs and missing measurements remain unknown; the toy results are not tool recommendations.
 
-The [scorecard gates and preferences replay](assets/scorecard-gates-and-preferences.md) checks mixed units, missing measurements, retention constraints, and conflicting preference judgments before releasing a ranking.
+The [scorecard gates and preferences replay](references.md#scorecard-gates-and-preferences) checks mixed units, missing measurements, retention constraints, and conflicting preference judgments before releasing a ranking.
 
-Use the [synthetic migration parity check](assets/migration-metadata-parity-hold.md) to hold cutover when result numbers match but required metadata differs. Retain the active-study pin and proposed rollback owner without executing a rollback.
+Use the [synthetic migration parity check](references.md#migration-metadata-parity-hold) to hold cutover when result numbers match but required metadata differs. Retain the active-study pin and proposed rollback owner without executing a rollback.
 
-- [Check version-matched debugging evidence](assets/version-matched-debug-evidence.md): a plausible workaround is not current evidence if its version or fixture binding differs.
-- [Replay compute cost crossover](assets/compute-cost-crossover-fixture.md): compare fixed workload levels and apply a nonnegotiable quality floor before ranking.
+- [Check version-matched debugging evidence](references.md#version-matched-debug-evidence): a plausible workaround is not current evidence if its version or fixture binding differs.
+- [Replay compute cost crossover](references.md#compute-cost-crossover-fixture): compare fixed workload levels and apply a nonnegotiable quality floor before ranking.
 
 For the paired synthetic pilot, a candidate must produce a signed candidate-minus-baseline difference, not the absolute difference. A fixture with a negative pair distinguishes the two even when both return numeric output. Hand off the chosen implementation, pinned fixture and reason for rejection of the closest alternative.
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

@@ -18,9 +18,9 @@ Actual program rules, project dependencies and supervisor decisions. If a requir
 
 When resuming after a recorded change of rule, bind each affected milestone to its checkpointed requirement file. The package-root `node memory/checkpoint.mjs resume WORKSPACE CHECKPOINT WORKLIST` reports which milestones need revalidation without rewriting earlier decisions. Verify the changed rule and applicable authority separately.
 
-- [Replan within a review capacity](assets/capacity-replan-evidence.md): retain the deferred package, its blocker, and the condition for reconsidering it.
-- [Draft a decision brief for a blocked transfer](assets/blocked-transfer-decision-brief.md): retain the hold and compare local alternatives without disclosing restricted material.
-- [Check rebaselined outcome commitments](assets/rebaselined-outcome-commitments.md): preserve the original and revised targets, and check the observed outcome independently of delivery status.
+- [Replan within a review capacity](references.md#capacity-replan-evidence): retain the deferred package, its blocker, and the condition for reconsidering it.
+- [Draft a decision brief for a blocked transfer](references.md#blocked-transfer-decision-brief): retain the hold and compare local alternatives without disclosing restricted material.
+- [Check rebaselined outcome commitments](references.md#rebaselined-outcome-commitments): preserve the original and revised targets, and check the observed outcome independently of delivery status.
 
 ## Handoff
 
@@ -32,7 +32,7 @@ Every required milestone cites a dated source; a changed requirement reopens onl
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

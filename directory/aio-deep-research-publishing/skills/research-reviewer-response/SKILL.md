@@ -33,7 +33,7 @@ Keep the ledger, response matrix (including declined requests), exact revisions,
 
 ## Additional local fixture replays
 
-See [revision intake and venue packet replays](assets/revision-intake-and-venue-packet-replays.md) for the base lifecycle checks, the separate two-round packet, and their limits.
+See [revision intake and venue packet replays](references.md#revision-intake-and-venue-packet-replays) for the base lifecycle checks, the separate two-round packet, and their limits.
 
 ---
 

@@ -21,15 +21,15 @@ node scripts/collect-local.mjs dataset.csv acquisition-input.json collected.csv 
 
 The metadata input contains `source`, `revision`, `accessTerms`, `split`, and `sha256` as nonempty strings. Use `unsplit` when a split has not yet been assigned. This helper supports regular files up to 10 MiB. It does not fetch from the network, establish legal rights, validate the dataset's semantics, or check leakage. Hand the receipt and copied file to data quality review; a mismatch stops acquisition before writing the destination.
 
-Use the [archived-extract uncertainty check](assets/archived-extract-uncertainty.md) to retain competing locators without choosing a value, distinguish zero from missing and estimated months, and avoid treating absence from a truncated ranking as a rank loss.
+Use the [archived-extract uncertainty check](references.md#archived-extract-uncertainty) to retain competing locators without choosing a value, distinguish zero from missing and estimated months, and avoid treating absence from a truncated ranking as a rank loss.
 
-Use the [extract evidence-class check](assets/extract-evidence-class-parity.md) to keep observations, separate estimates, omissions, and failed page attempts visible. Partial coverage does not support a pooled share.
+Use the [extract evidence-class check](references.md#extract-evidence-class-parity) to keep observations, separate estimates, omissions, and failed page attempts visible. Partial coverage does not support a pooled share.
 
-- [Compare a held registry and scope](assets/held-registry-and-scope-comparison.md): pin nested source locators and distinguish a verified field change from an entity absent from a partial page.
-- [Trace forecasts and observed values](assets/forecast-and-observation-lineage.md): keep observations, forecasts, assumptions, and unknowns separate across revisions, page failures, and both date axes.
+- [Compare a held registry and scope](references.md#held-registry-and-scope-comparison): pin nested source locators and distinguish a verified field change from an entity absent from a partial page.
+- [Trace forecasts and observed values](references.md#forecast-and-observation-lineage): keep observations, forecasts, assumptions, and unknowns separate across revisions, page failures, and both date axes.
 
-- [Check held economic-series pages](assets/held-economic-series-pages.md): retain as-of vintages, distinguish aggregate codes and nulls, and reject a frequency-mismatched fallback.
-- [Check partial archive links](assets/partial-archive-link-evidence.md): preserve the parent-to-child direction and verify exact feature locators; an unseen page does not imply no link or no match.
+- [Check held economic-series pages](references.md#held-economic-series-pages): retain as-of vintages, distinguish aggregate codes and nulls, and reject a frequency-mismatched fallback.
+- [Check partial archive links](references.md#partial-archive-link-evidence): preserve the parent-to-child direction and verify exact feature locators; an unseen page does not imply no link or no match.
 
 ## Reconcile a recorded numeric extract
 
@@ -98,7 +98,7 @@ Run `node --test test/research-dataset-collection/scripts/check-recorded-extract
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

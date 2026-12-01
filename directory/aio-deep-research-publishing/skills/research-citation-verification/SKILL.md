@@ -24,7 +24,7 @@ Pipe a local UTF-8 JSON worklist into `node scripts/check-editorial-notices.mjs`
 
 `recorded-checks-clear` only means the required declared checks are current and report no notice. Review recorded notices and unresolved lookups before clearing affected citations. This helper does not search providers, prove notice absence, or verify passage support.
 
-The [held jurisdiction replay](assets/held-jurisdiction-identity.md) keeps similarly cited fictional opinions separate by jurisdiction and binds the related docket to its exact held evidence. It does not provide legal advice.
+The [held jurisdiction replay](references.md#held-jurisdiction-identity) keeps similarly cited fictional opinions separate by jurisdiction and binds the related docket to its exact held evidence. It does not provide legal advice.
 
 ## Handoff
 
@@ -36,7 +36,7 @@ A real identifier cannot pass if the cited passage does not support the claim. I
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

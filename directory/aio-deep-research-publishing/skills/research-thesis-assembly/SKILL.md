@@ -28,8 +28,8 @@ Cross-chapter conclusions agree with reviewed evidence and open questions remain
 
 | Chapter and locator | Role | Stated count |
 | --- | --- | --- |
-| [Chapter 1](assets/synthetic-inventory-chapter.md#L5), line 5 | Describes the inventory | 12 |
-| [Chapter 2](assets/synthetic-synthesis-chapter.md#L5), line 5 | Reuses the inventory in the synthesis | 14 |
+| [Chapter 1](references.md#L5), line 5 | Describes the inventory | 12 |
+| [Chapter 2](references.md#L5), line 5 | Reuses the inventory in the synthesis | 14 |
 
 The [shared result ledger](assets/synthetic-result-ledger.json) records 12 at `/results/inventory-count/count`. Chapter 1's declared count matches. Return Chapter 2 to its author with the exact discrepancy (`14` versus `12`). The [synthetic committee record](assets/synthetic-committee-record.json) records `contradicts` against Chapter 2's count on the submitted snapshot. The draft revision hashes the JSON-encoded ordered pairs of chapter filename and SHA-256 of raw chapter bytes; the source revision hashes the raw ledger bytes. A change to either revision makes the original review stale, not resolved.
 
@@ -37,7 +37,7 @@ From the repository root, run `node --test test/research-thesis-assembly/thesis-
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

@@ -18,9 +18,9 @@ Frozen implementations, input workloads, metrics, hardware or runtime and budget
 
 Before attributing a difference to one factor, compare the two exact condition manifests field by field. Name the intended change and verify that the recorded workload, split, preprocessing, evaluator, and other controlled factors remain the same. If a field is missing or another material factor changed, report the delta descriptively and withhold single-factor attribution. A successful run or compatible metric does not establish that only one factor changed.
 
-Use the [published benchmark comparability replay](assets/published-benchmark-comparability.md) to retain exact source locators and test whether scores are comparable after a version, split, or target-label-access change.
+Use the [published benchmark comparability replay](references.md#published-benchmark-comparability) to retain exact source locators and test whether scores are comparable after a version, split, or target-label-access change.
 
-Use the [completed-work timing replay](assets/completed-work-performance-evidence.md) to compare cold and warm runs at the same completion boundary. Enqueue time alone cannot establish speedup.
+Use the [completed-work timing replay](references.md#completed-work-performance-evidence) to compare cold and warm runs at the same completion boundary. Enqueue time alone cannot establish speedup.
 
 ## Handoff
 
@@ -34,11 +34,11 @@ If runs are already recorded and the immediate question is a baseline-versus-can
 
 ## Additional held-record replays
 
-- [held digraph benchmark](assets/held-digraph-benchmark.md)
+- [held digraph benchmark](references.md#held-digraph-benchmark)
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

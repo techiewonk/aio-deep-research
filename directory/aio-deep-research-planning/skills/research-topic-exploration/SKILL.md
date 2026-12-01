@@ -27,9 +27,9 @@ node scripts/check-shortlist.mjs < assets/synthetic-shortlist.json
 
 The checker reads one UTF-8 JSON draft (no BOM; at most 32 KiB), with 2–5 options, up to 16 snapshots and 1–8 links per option. It rejects malformed records, duplicate keys (including escaped aliases), repeated option IDs or questions, mismatched source digests, and unresolved links. A valid draft produces a JSON shortlist with the original options and links, and any asserted gap marked `provisional` with its missing check. Invalid input exits with status 1 and no shortlist. The checker confirms only structural distinctions and local references. It does not verify permission, source relevance, currency, repository provenance, literature coverage, novelty or findings.
 
-Use the [frozen ideation pool replay](assets/frozen-ideation-pool-and-dissent.md) to retain candidate lineage, distinguish renamed duplicates from untestable ideas, and preserve dissent. A discussion hold is not a pilot selection or authorization.
+Use the [frozen ideation pool replay](references.md#frozen-ideation-pool-and-dissent) to retain candidate lineage, distinguish renamed duplicates from untestable ideas, and preserve dissent. A discussion hold is not a pilot selection or authorization.
 
-The [selected pilot direction replay](assets/selected-pilot-direction-trace.md) checks a separately declared toy choice against the exact surviving variant. It retains dissent and does not schedule or authorize a pilot.
+The [selected pilot direction replay](references.md#selected-pilot-direction-trace) checks a separately declared toy choice against the exact surviving variant. It retains dissent and does not schedule or authorize a pilot.
 
 ## Handoff to R03
 
@@ -41,9 +41,9 @@ Each option offers a distinct direction, links to exact source revisions, and sa
 
 ## Additional local fixture replays
 
-Use the [bounded exploration dossier](assets/bounded-exploration-dossier.md) when a shortlist needs a record of which fields were compared, where evidence is missing, or which questions are confirmed. Its replay section documents the inputs to the local checker.
+Use the [bounded exploration dossier](references.md#bounded-exploration-dossier) when a shortlist needs a record of which fields were compared, where evidence is missing, or which questions are confirmed. Its replay section documents the inputs to the local checker.
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

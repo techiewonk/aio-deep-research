@@ -16,13 +16,13 @@ Call or program requirements, study design, resources and milestones. If a requi
 3. Record assumptions, contingencies and blockers. For each blocker, identify the exact call requirement and proposal revision, what was observed and what must change. Keep it open until the revised proposal and crosswalk agree with the current call.
 4. Label the proposal as a draft. Do not contact funders, handle money or submit anything in this handoff.
 
-Use the [amended application preflight](assets/amended-application-preflight.md) to identify changed page caps and declarations without carrying forward an outdated review or submitting the draft.
+Use the [amended application preflight](references.md#amended-application-preflight) to identify changed page caps and declarations without carrying forward an outdated review or submitting the draft.
 
 ## Fictional handoff exercise
 
-The paper wayfinding call requires a draft map and a readability review. [Proposal v1](assets/missing-budget.jsonl) includes both milestones but has no budget line for the review. The checker reports `missing-budget-line` for `r-review` (clause `2.2`) against proposal `paper-map-proposal` v1. [Proposal and crosswalk v2](assets/reconciled-budget.jsonl) clear it by allocating six fictional exercise units to the review and linking that exact milestone, line and amount. Updating the crosswalk alone is not enough.
+The paper wayfinding call requires a draft map and a readability review. [Proposal v1](https://github.com/techiewonk/aio-deep-research/blob/main/skills/research-proposal-and-funding/assets/missing-budget.jsonl) includes both milestones but has no budget line for the review. The checker reports `missing-budget-line` for `r-review` (clause `2.2`) against proposal `paper-map-proposal` v1. [Proposal and crosswalk v2](https://github.com/techiewonk/aio-deep-research/blob/main/skills/research-proposal-and-funding/assets/reconciled-budget.jsonl) clear it by allocating six fictional exercise units to the review and linking that exact milestone, line and amount. Updating the crosswalk alone is not enough.
 
-With Node.js 22+, run the [local checker](scripts/check-proposal-handoff.mjs) from this skill directory in a POSIX shell (or use `cmd /c` with the same command and redirection on Windows):
+With Node.js 22+, run the [local checker](https://github.com/techiewonk/aio-deep-research/blob/main/skills/research-proposal-and-funding/scripts/check-proposal-handoff.mjs) from this skill directory in a POSIX shell (or use `cmd /c` with the same command and redirection on Windows):
 
 ```sh
 node scripts/check-proposal-handoff.mjs < assets/missing-budget.jsonl
@@ -43,7 +43,7 @@ Each requirement maps to a specific artifact or open gap; sources, claims and co
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

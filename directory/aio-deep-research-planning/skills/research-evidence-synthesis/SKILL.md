@@ -48,7 +48,7 @@ A reviewer can retrace key statements to studies and see why pooling was accepte
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references-2.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

@@ -16,17 +16,17 @@ Permitted transcripts or records, analytic question, method and reflexivity note
 3. Look for negative cases and competing interpretations.
 4. Distinguish an interpretation from a direct observation.
 
-Use the [feedback and follow-up replay](assets/feedback-scope-and-followup-evidence.md) to keep mentions, confirmed reporters, and sampling strata separate. Incomplete exposure or missing comparable follow-up cannot verify a proposed fix.
+Use the [feedback and follow-up replay](references.md#feedback-scope-and-followup-evidence) to keep mentions, confirmed reporters, and sampling strata separate. Incomplete exposure or missing comparable follow-up cannot verify a proposed fix.
 
-- [Trace a consented pilot interview](assets/consented-pilot-interview-handoff.md): keep the guide revision, quote locator, memo, and contrary case together, and make missing consent ineligible.
-- [Check feedback by version](assets/feedback-version-and-remedy.md): do not merge concerns with different causes, and leave the proposed remedy open until a comparable retest.
+- [Trace a consented pilot interview](references.md#consented-pilot-interview-handoff): keep the guide revision, quote locator, memo, and contrary case together, and make missing consent ineligible.
+- [Check feedback by version](references.md#feedback-version-and-remedy): do not merge concerns with different causes, and leave the proposed remedy open until a comparable retest.
 
 ### Choose checks that fit the approach
 
 - **Agreement-oriented codebook coding:** Freeze the codebook revision, coding unit, overlap sample, and agreement measure before review. Report how many units were eligible, independently double-coded, missing, and adjudicated. If you report a coefficient, state the unit, treatment of missing or multilabel codes, and uncertainty method; use paired pre-adjudication ratings. Show adjudication separately. If reliability could not be estimated, report why rather than substituting agreement after reconciliation.
 - **Reflexive thematic analysis:** Record the researchers’ positions, competing readings, memo revisions, and how themes changed. Use interpretive differences to examine the analysis, not as errors to average away. Do not require an agreement coefficient as an acceptance gate for this approach.
 
-For a mixed design, describe which units and outputs use each approach. Do not apply the reliability check from one branch to the other. See [synthetic case cards](assets/approach-checks.md) for the two expected handoffs.
+For a mixed design, describe which units and outputs use each approach. Do not apply the reliability check from one branch to the other. See [synthetic case cards](references.md#approach-checks) for the two expected handoffs.
 
 ## Handoff
 
@@ -62,7 +62,7 @@ Every material interpretation traces to source evidence and records alternatives
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

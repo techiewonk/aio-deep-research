@@ -16,7 +16,7 @@ Capability boundary, target artifacts, permissions, fixtures and expected trigge
 3. separate optional commands and dependencies.
 4. include a negative case and an observable acceptance check.
 
-Use the [bibliography near-miss exercise](assets/bibliography-acceptance-near-miss.md) to score activation independently from output correctness and verify the exact reference behind an exception.
+Use the [bibliography near-miss exercise](references.md#bibliography-acceptance-near-miss) to score activation independently from output correctness and verify the exact reference behind an exception.
 
 ## Handoff
 
@@ -28,7 +28,7 @@ The skill is useful independently and does not activate unnecessarily on neighbo
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

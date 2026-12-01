@@ -24,9 +24,9 @@ Pipe a permitted local UTF-8 JSON worklist into `node scripts/check-defense-brie
 
 A passing receipt checks the supplied links and budget, not what the notes actually say or whether the slides render correctly. Rehearse with the exact deck, record fixes or time overruns, and rerun against changed revisions.
 
-Use the [timed Beamer backup exercise](assets/timed-beamer-backup-evidence.md) to keep Q&A slides outside the speaking budget and bind result frames to exact thesis passages. The PDF replay checks extracted text, not visual layout or rehearsal.
+Use the [timed Beamer backup exercise](references.md#timed-beamer-backup-evidence) to keep Q&A slides outside the speaking budget and bind result frames to exact thesis passages. The PDF replay checks extracted text, not visual layout or rehearsal.
 
-Use the [sourced slide footer proof](assets/sourced-slide-footer-proof.md) to check figure revision and footer clipping separately in the exact local render.
+Use the [sourced slide footer proof](references.md#sourced-slide-footer-proof) to check figure revision and footer clipping separately in the exact local render.
 
 ## Handoff
 
@@ -38,7 +38,7 @@ Answers point to the correct thesis versions and do not make stronger claims und
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

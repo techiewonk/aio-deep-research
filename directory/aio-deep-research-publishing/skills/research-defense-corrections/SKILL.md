@@ -22,13 +22,13 @@ Return a correction ledger and the exact corrected version. Identify exact sourc
 
 ## Local synthetic check
 
-The [checker](scripts/check-defense-correction-handoff.mjs) consumes one synthetic request from UTF-8 JSON on stdin (up to 64 KiB). From the repository root, run in a POSIX shell:
+The [checker](https://github.com/techiewonk/aio-deep-research/blob/main/skills/research-defense-corrections/scripts/check-defense-correction-handoff.mjs) consumes one synthetic request from UTF-8 JSON on stdin (up to 64 KiB). From the repository root, run in a POSIX shell:
 
 ```sh
 node skills/research-defense-corrections/scripts/check-defense-correction-handoff.mjs < skills/research-defense-corrections/assets/synthetic-stale-recheck.json
 ```
 
-The [seeded fixture](assets/synthetic-stale-recheck.json) changes a toy Chapter 2 retained count from 6 to 7. The current thesis and source values agree, but the recheck and decision cite the earlier revision and evidence. Expect `open`, exit 1, with `recheck-stale`, `decision-stale`, and the synthetic source owner named for recheck. The checker derives the values and SHA-256 digests from the embedded text bytes and runs the existing [reported-values check](../research-claim-audit/scripts/check-reported-values.mjs) locally. It does not accept a supplied pass report.
+The [seeded fixture](assets/synthetic-stale-recheck.json) changes a toy Chapter 2 retained count from 6 to 7. The current thesis and source values agree, but the recheck and decision cite the earlier revision and evidence. Expect `open`, exit 1, with `recheck-stale`, `decision-stale`, and the synthetic source owner named for recheck. The checker derives the values and SHA-256 digests from the embedded text bytes and runs the existing [reported-values check](https://github.com/techiewonk/aio-deep-research/blob/main/skills/research-claim-audit/scripts/check-reported-values.mjs) locally. It does not accept a supplied pass report.
 
 The report exposes the current `requestSha256`, `thesisSha256`, and `evidenceSha256` bindings. The request digest hashes the UTF-8 JSON array `[id, text, owner, locator, ruleId, priorEvidenceSha256]`; the other two hash the exact UTF-8 thesis and evidence strings. To exercise closure, supply new source evidence that matches the observed thesis value, a current `checked` recheck, and a current `accepted` decision citing the request's `ruleId`. Both records must independently bind all three current digests. The dedicated test exercises this transition and checks that neither update alone closes the request.
 
@@ -38,7 +38,7 @@ The report exposes the current `requestSha256`, `thesisSha256`, and `evidenceSha
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

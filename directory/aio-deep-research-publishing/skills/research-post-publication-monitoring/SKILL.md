@@ -25,7 +25,7 @@ node skills/research-post-publication-monitoring/scripts/check-correction-handof
 
 Use the [bundled ledger](assets/synthetic-monitoring-ledger.json) as the input contract. The two embedded evidence strings are the exact UTF-8 snapshots; hash the strings without parsing and reserializing them. The ledger pins the prior digest, the current snapshot names the prior digest it replaces, and a confirmation names the current digest and exact source locator. Locators name positions in the synthetic claim and source records; the checker matches them against the snapshots rather than resolving a live document. This exercise accepts canonical decimal strings for nonnegative integer counts of up to 15 digits; it does not compare rates, rounded decimals or changed metrics or units.
 
-The [local checker](scripts/check-correction-handoff.mjs) sends comparable counts from confirmed reports to the existing `research-claim-audit` reported-values checker. In this fixture `C1` changes from 40 to 38 and yields one proposed-only correction. `C2` also has different counts but lacks a recorded confirmation, so it stays open and yields no correction. Save the ledger with the handoff: the handoff records the ledger digest and both revision pointers, while the ledger retains the exact evidence bytes. Exit zero means a handoff was generated, not that its open reports were cleared; invalid inputs yield no handoff.
+The [local checker](https://github.com/techiewonk/aio-deep-research/blob/main/skills/research-post-publication-monitoring/scripts/check-correction-handoff.mjs) sends comparable counts from confirmed reports to the existing `research-claim-audit` reported-values checker. In this fixture `C1` changes from 40 to 38 and yields one proposed-only correction. `C2` also has different counts but lacks a recorded confirmation, so it stays open and yields no correction. Save the ledger with the handoff: the handoff records the ledger digest and both revision pointers, while the ledger retains the exact evidence bytes. Exit zero means a handoff was generated, not that its open reports were cleared; invalid inputs yield no handoff.
 
 ## Acceptance and limits
 
@@ -33,7 +33,7 @@ Verify that each proposal resolves to one exact published claim and both evidenc
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

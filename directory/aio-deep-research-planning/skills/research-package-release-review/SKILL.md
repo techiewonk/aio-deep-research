@@ -16,9 +16,9 @@ Candidate tarball, source revision, CI evidence, notices and release authority. 
 3. check notice and data exclusions.
 4. require explicit owner authorization for any public release.
 
-- [Review offline configuration precedence](assets/redacted-config-precedence-replay.md): report located findings without capturing setting values or claiming activation.
-- [Check workflow-document stewardship](assets/workflow-document-stewardship.md): retain outdated links and missing owners as review findings, not reasons to archive silently.
-- [Rehearse local recovery and waiver checks](assets/local-recovery-waiver-evidence.md): hold an unowned step or unapproved waiver; a rehearsal does not perform a rollback.
+- [Review offline configuration precedence](references.md#redacted-config-precedence-replay): report located findings without capturing setting values or claiming activation.
+- [Check workflow-document stewardship](references.md#workflow-document-stewardship): retain outdated links and missing owners as review findings, not reasons to archive silently.
+- [Rehearse local recovery and waiver checks](references.md#local-recovery-waiver-evidence): hold an unowned step or unapproved waiver; a rehearsal does not perform a rollback.
 
 ## Handoff
 
@@ -30,7 +30,7 @@ A successful local build cannot authorize publishing, change Git history or stan
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

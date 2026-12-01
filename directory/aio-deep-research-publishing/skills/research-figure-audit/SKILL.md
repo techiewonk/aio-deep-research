@@ -19,31 +19,31 @@ Save a separate JSON receipt with `schemaVersion: 1`, `requestSha256` (SHA-256 o
 
 Run `node scripts/check-final-size-review.mjs WORKSPACE REQUEST RECEIPT` (`-` reads the receipt from stdin). Exit `0` with `exact-pass` means the supplied receipt matches the current export bytes and the independently supplied reading contexts, every required view declares a pass, and no supplied finding remains open. A stale hash, different size or context, missing or extra view, untested or failed view, or open finding blocks with exit `1`. Invalid or unreadable inputs, including duplicate JSON keys, produce no receipt result and exit `2`. The result pins the request, receipt, and actual export hashes. Keep those files alongside it. The helper does not render, measure, authenticate a reviewer, discover omitted findings, prove accessibility, or approve submission.
 
-Use the [synthetic grayscale series preview](assets/grayscale-series-preview.md) to check whether line styles remain distinct when two inks render at the same luminance. The [placed synthetic proof](assets/placed-grayscale-proof.md) measures both panels on the same PDF page at the declared placement size. Grayscale is not a color-vision-deficiency simulation, and a raster measurement is not a human review or publisher approval.
+Use the [synthetic grayscale series preview](references.md#grayscale-series-preview) to check whether line styles remain distinct when two inks render at the same luminance. The [placed synthetic proof](references.md#placed-grayscale-proof) measures both panels on the same PDF page at the declared placement size. Grayscale is not a color-vision-deficiency simulation, and a raster measurement is not a human review or publisher approval.
 
-The [two-panel proof exercise](assets/paired-panel-proof.md) traces intervals and a distribution to one ledger, then tests legend units and effective raster resolution separately at the declared placement.
+The [two-panel proof exercise](references.md#paired-panel-proof) traces intervals and a distribution to one ledger, then tests legend units and effective raster resolution separately at the declared placement.
 
-The [clipping replay](assets/clipped-two-panel-proof.md) shows why extracted PDF text is not proof of visibility: the seeded label remains extractable but part of it disappears in the raster. Unit and resolution checks stay separate.
+The [clipping replay](references.md#clipped-two-panel-proof) shows why extracted PDF text is not proof of visibility: the seeded label remains extractable but part of it disappears in the raster. Unit and resolution checks stay separate.
 
-- [Measure labels and contrast in a placed proof](assets/sized-label-and-contrast-proof.md): locate an undersized label and clipped legend, then bind the corrected measurements to the new bytes.
-- [Review the full-size export for missing marks](assets/full-size-missing-mark-proof.md): match a missing mark and clipped label to source and export locators, and keep crop and effective-resolution evidence separate.
+- [Measure labels and contrast in a placed proof](references.md#sized-label-and-contrast-proof): locate an undersized label and clipped legend, then bind the corrected measurements to the new bytes.
+- [Review the full-size export for missing marks](references.md#full-size-missing-mark-proof): match a missing mark and clipped label to source and export locators, and keep crop and effective-resolution evidence separate.
 
-- [Check glyphs, fonts, and placement size](assets/font-and-physical-size-proof.md): compare PDF and raster evidence at the intended dimensions, not just extracted text or page-export DPI.
-- [Retest visual hierarchy at the same size](assets/figure-hierarchy-retest.md): distinguish caption assignment and focal-point observations from pixel measurements.
-- [Prioritize and reconcile figure findings](assets/figure-finding-priority-and-coverage.md): retain multiple locators for one issue and keep coverage, overlap, and spacing distinct.
+- [Check glyphs, fonts, and placement size](references.md#font-and-physical-size-proof): compare PDF and raster evidence at the intended dimensions, not just extracted text or page-export DPI.
+- [Retest visual hierarchy at the same size](references.md#figure-hierarchy-retest): distinguish caption assignment and focal-point observations from pixel measurements.
+- [Prioritize and reconcile figure findings](references.md#figure-finding-priority-and-coverage): retain multiple locators for one issue and keep coverage, overlap, and spacing distinct.
 
-Use the [shared plot-population proof](assets/shared-plot-population-proof.md) to compare contributing row IDs across views. Equal counts or identical rendered pixels can hide selection drift.
+Use the [shared plot-population proof](references.md#shared-plot-population-proof) to compare contributing row IDs across views. Equal counts or identical rendered pixels can hide selection drift.
 
-The [zero-versus-missing plot proof](assets/zero-missing-plot-parity.md) checks the same ledger across distributions, time series, and a matrix. Observed zero stays visible; missing observations do not produce invented values, intervals, or continuous lines.
+The [zero-versus-missing plot proof](references-2.md#zero-missing-plot-parity) checks the same ledger across distributions, time series, and a matrix. Observed zero stays visible; missing observations do not produce invented values, intervals, or continuous lines.
 
-- [Check matrix and interval display parity](assets/matrix-and-interval-display-parity.md): bind reordered annotations to row and column IDs, and verify supplied intervals, aggregation labels, and placement width.
-- [Check plot thresholds and set totals](assets/plot-threshold-and-set-accounting.md): keep raw and adjusted values distinct, anchor labels by ID, and verify exclusive set counts and parent shares without letting display filters change the source totals.
+- [Check matrix and interval display parity](references.md#matrix-and-interval-display-parity): bind reordered annotations to row and column IDs, and verify supplied intervals, aggregation labels, and placement width.
+- [Check plot thresholds and set totals](references.md#plot-threshold-and-set-accounting): keep raw and adjusted values distinct, anchor labels by ID, and verify exclusive set counts and parent shares without letting display filters change the source totals.
 
-The [two-tone signal proof](assets/two-tone-signal-proof.md) uses one sampled interval for both time and frequency panels. Identical trace geometry does not clear a stale interval label.
+The [two-tone signal proof](references-2.md#two-tone-signal-proof) uses one sampled interval for both time and frequency panels. Identical trace geometry does not clear a stale interval label.
 
-Use the [paired panel width proof](assets/paired-panel-composition-width.md) to verify measured placement and effective resolution. A change to one panel stales its review and the composite review, without invalidating an unchanged panel’s evidence.
+Use the [paired panel width proof](references.md#paired-panel-composition-width) to verify measured placement and effective resolution. A change to one panel stales its review and the composite review, without invalidating an unchanged panel’s evidence.
 
-Use the [empty versus unavailable figure proof](assets/empty-unavailable-display-parity.md) to check distinct rendered states and their keyboard recovery actions. Neither state represents an observed zero.
+Use the [empty versus unavailable figure proof](references.md#empty-unavailable-display-parity) to check distinct rendered states and their keyboard recovery actions. Neither state represents an observed zero.
 
 ## Review an interactive figure
 
@@ -53,7 +53,7 @@ Pin the delivered HTML, scripts, styles, and data in a manifest. Record browser,
 - **Screen reader:** Check control names, roles and values, announce meaningful updates, and confirm that the caption or equivalent data view conveys the result and units.
 - **Visual:** Check zoom and narrow screens, contrast, and whether the figure remains understandable without color or hover. Verify that the alternative view follows the same filters and uses the same values.
 
-For each check, retain the task, criterion, observed result, and a reproduction note. Mark unperformed checks as `not-tested`; a valid file hash or automated scan is not a substitute. Retest fixes against the new build manifest, and keep unresolved blockers visible. See the [synthetic retest case](assets/interactive-accessibility.md). Do not infer accessibility conformance from these checks alone.
+For each check, retain the task, criterion, observed result, and a reproduction note. Mark unperformed checks as `not-tested`; a valid file hash or automated scan is not a substitute. Retest fixes against the new build manifest, and keep unresolved blockers visible. See the [synthetic retest case](references.md#interactive-accessibility). Do not infer accessibility conformance from these checks alone.
 
 ## Check exact component rights records
 
@@ -65,7 +65,7 @@ The checker does not interpret licenses, authenticate a reviewer or source, comp
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/synthetic-fixture-index.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#synthetic-fixture-index) for scope-specific checks and known gaps.
 
 ---
 

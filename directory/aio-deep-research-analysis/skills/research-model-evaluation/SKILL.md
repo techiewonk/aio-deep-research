@@ -16,7 +16,7 @@ Model revision, approved evaluation splits, metric definitions and baseline. If 
 3. record uncertainty and errors.
 4. separate exploratory subgroup results.
 
-The [frozen retrieval ranking replay](assets/frozen-retrieval-ranking-replay.md) uses equal cutoffs, known relevance, and exact result IDs to distinguish a missed result from a rank inversion.
+The [frozen retrieval ranking replay](references.md#frozen-retrieval-ranking-replay) uses equal cutoffs, known relevance, and exact result IDs to distinguish a missed result from a rank inversion.
 
 ## Handoff
 
@@ -28,7 +28,7 @@ Metrics can be recomputed from exact predictions and split records; evaluation d
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

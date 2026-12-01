@@ -26,7 +26,7 @@ Expected behavior is demonstrated by fixtures independent of preferred research 
 
 ## Additional local fixture replays
 
-See the [synthetic algorithm fixture index](assets/synthetic-fixture-index.md) for bounded derivation, ordered replay, and known gaps.
+See the [synthetic algorithm fixture index](references.md#synthetic-fixture-index) for bounded derivation, ordered replay, and known gaps.
 
 ---
 

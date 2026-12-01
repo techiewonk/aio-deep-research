@@ -19,8 +19,8 @@ Exact draft, target criteria, analysis evidence, and review scope. If a required
 
 For a scoped recorded-value review, bind each finding to the affected draft passage, results row, and exact checker receipt. Capture the author's disposition separately from the review. The repository fixture `node --test test/research-revision-verification/manuscript-review-closure.test.mjs` demonstrates a denominator discrepancy and a usable closure criterion. It does not judge the manuscript's scientific contribution or authenticate the participants.
 
-- [Check review applicability and critical findings](assets/applicability-and-critical-review-gate.md): exclude genuinely inapplicable criteria without letting a high score override an open critical issue.
-- [Replay objections ground by ground](assets/per-ground-objection-replay.md): a response to one objection does not answer a different one.
+- [Check review applicability and critical findings](references.md#applicability-and-critical-review-gate): exclude genuinely inapplicable criteria without letting a high score override an open critical issue.
+- [Replay objections ground by ground](references.md#per-ground-objection-replay): a response to one objection does not answer a different one.
 
 ## Handoff
 
@@ -32,7 +32,7 @@ Each material concern cites an affected passage or artifact and an observable cl
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

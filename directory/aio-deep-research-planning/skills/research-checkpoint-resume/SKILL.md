@@ -27,7 +27,7 @@ Unchanged bytes alone do not authorize actions, and stale artifacts cannot be si
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/synthetic-fixture-index.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#synthetic-fixture-index) for scope-specific checks and known gaps.
 
 ---
 

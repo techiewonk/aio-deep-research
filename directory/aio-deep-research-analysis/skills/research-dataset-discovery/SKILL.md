@@ -16,7 +16,7 @@ Study question, needed units and coverage, permitted registries and budget. If a
 3. reject unusable candidates.
 4. do not acquire until authorized.
 
-The [held integer-sequence example](assets/held-number-sequence-identity.md) keeps distinct candidates for a common prefix and resolves one only with its exact confirmed accession and offset.
+The [held integer-sequence example](references.md#held-number-sequence-identity) keeps distinct candidates for a common prefix and resolves one only with its exact confirmed accession and offset.
 
 ## Handoff
 
@@ -28,7 +28,7 @@ The selected version, expected file identity and restrictions can be checked bef
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

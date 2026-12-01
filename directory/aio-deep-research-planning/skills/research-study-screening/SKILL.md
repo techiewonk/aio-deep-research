@@ -19,7 +19,7 @@ On disagreement, the result remains pending and includes a `pairSha256` in `audi
 
 Pass `decisions.json` to `screening-ledger.mjs` to reconcile counts. A missing, stale, or unresolved judgment remains pending and prevents the helper from producing a final flow ledger.
 
-The [criterion-linked screening replay](assets/criterion-linked-screening-replay.md) keeps abstract triage separate from full-text decisions supported by exact criterion locators. Metadata-only records stay pending.
+The [criterion-linked screening replay](references.md#criterion-linked-screening-replay) keeps abstract triage separate from full-text decisions supported by exact criterion locators. Metadata-only records stay pending.
 
 ## Link exports, reports, and underlying studies
 
@@ -50,7 +50,7 @@ The verifier replays the local checkers, checks the exact input digests, and wit
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

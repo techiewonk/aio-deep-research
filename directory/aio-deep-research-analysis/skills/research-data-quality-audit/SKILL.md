@@ -32,8 +32,8 @@ A seeded duplicate, bad unit or leaked row is detected without claiming absent d
 
 ## Review ambiguous values without coercion
 
-- [Profile a held delimited file](assets/delimited-dialect.md): check delimiter and numeric/date evidence, preserve padded IDs as text, and keep unresolved sentinel tokens separate from blanks.
-- [Check a declared numeric review interval](assets/dataset-review-bounds.md): flag aggregate out-of-range counts without printing or removing row values. A flag prompts review, not a causal conclusion.
+- [Profile a held delimited file](references.md#delimited-dialect): check delimiter and numeric/date evidence, preserve padded IDs as text, and keep unresolved sentinel tokens separate from blanks.
+- [Check a declared numeric review interval](references.md#dataset-review-bounds): flag aggregate out-of-range counts without printing or removing row values. A flag prompts review, not a causal conclusion.
 
 ## Probe a bounded local file first
 
@@ -45,7 +45,7 @@ Use the recorded input digest to bind this first check to its exact file. The pr
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

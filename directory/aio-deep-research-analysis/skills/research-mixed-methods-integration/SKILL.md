@@ -26,7 +26,7 @@ Combined claims preserve each strand's limits and do not imply alignment of inco
 
 ## Additional local fixture replays
 
-Use the [integration design and joint-display guide](assets/integration-design-and-joint-display-replays.md) for the design memo, prospective sampling, and ways to document disagreement at review. See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+Use the [integration design and joint-display guide](references.md#integration-design-and-joint-display-replays) for the design memo, prospective sampling, and ways to document disagreement at review. See the [synthetic fixture index](references.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 

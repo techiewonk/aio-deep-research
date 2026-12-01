@@ -22,18 +22,18 @@ When the intended claim is causal, record the estimand, target population, obser
 
 For each check, record what would challenge identification, what was observed, and what wording is still defensible. A quiet diagnostic does not prove an assumption. When a material rival remains unresolved (for example, a concurrent change confined to the adopting unit), do not relabel it as a control or isolate the intended exposure by assertion. Block the causal handoff for that claim and record the exact design and limitation revisions and what would have to change before reconsidering it. Preserve the observed comparison separately; release it as descriptive only if the measurements support that comparison.
 
-- [Review comparison eligibility and uncertainty](assets/eligible-comparison-and-uncertainty.md): keep causal wording blocked when no eligible comparator exists at the target time.
-- [Check fractional factorial aliasing](assets/fractional-factorial-alias-map.md): record the run fraction and blocks, and withhold a separate effect when two columns are aliased.
-- [Check clustered assignment and assent](assets/clustered-assignment-and-assent.md): retain the assignment unit and keep collection blocked when required assent is missing.
-- [Review clustered survey spillover](assets/clustered-survey-spillover-proof.md): retain cluster-level comparison and attrition while withholding individual-unit inference under spillover.
-- [Compare cost-capped pilot choices](assets/cost-capped-pilot-choice.md): cost does not override inadequate independent units or an unbounded exposure plan.
-- [Check adjustment and overlap](assets/adjustment-and-overlap-replay.md): distinguish confounders from colliders and keep no-overlap subgroups unidentified.
-- [Replay repository-mining units](assets/repository-mining-units-replay.md): pin refs and windows, distinguish repositories from commits, and do not interpret counts as productivity.
-- [Check a prospective decision gate](assets/prospective-experiment-decision-gate.md): freeze the effect threshold, interim schedule, and downstream guardrail. Defer imprecise results and keep post-access follow-up exploratory.
-- [Review competing Methods revisions](assets/proposal-method-revision-handoff.md): preserve the approved problem and require current review before moving forward with a changed procedure.
-- [Bind a pilot to falsifiers and stop rules](assets/pilot-falsifier-and-stop-plan.md): retain the output and stop rationale for both the feasible pilot and any deferred successor. Do not treat the successor as authorized.
-- [Check prospective ablation eligibility](assets/prospective-ablation-eligibility.md): pin the baseline and split, exclude confounded or unaffordable runs, and separate tuning from held-out confirmation.
-- [Check pilot scope and outcome rules](assets/pilot-scope-and-outcome-plan.md): freeze denominators and prospective outcomes, record why a comparator is unavailable, and keep a full run blocked under pilot-only permission.
+- [Review comparison eligibility and uncertainty](references.md#eligible-comparison-and-uncertainty): keep causal wording blocked when no eligible comparator exists at the target time.
+- [Check fractional factorial aliasing](references.md#fractional-factorial-alias-map): record the run fraction and blocks, and withhold a separate effect when two columns are aliased.
+- [Check clustered assignment and assent](references.md#clustered-assignment-and-assent): retain the assignment unit and keep collection blocked when required assent is missing.
+- [Review clustered survey spillover](references.md#clustered-survey-spillover-proof): retain cluster-level comparison and attrition while withholding individual-unit inference under spillover.
+- [Compare cost-capped pilot choices](references.md#cost-capped-pilot-choice): cost does not override inadequate independent units or an unbounded exposure plan.
+- [Check adjustment and overlap](references.md#adjustment-and-overlap-replay): distinguish confounders from colliders and keep no-overlap subgroups unidentified.
+- [Replay repository-mining units](references-2.md#repository-mining-units-replay): pin refs and windows, distinguish repositories from commits, and do not interpret counts as productivity.
+- [Check a prospective decision gate](references.md#prospective-experiment-decision-gate): freeze the effect threshold, interim schedule, and downstream guardrail. Defer imprecise results and keep post-access follow-up exploratory.
+- [Review competing Methods revisions](references.md#proposal-method-revision-handoff): preserve the approved problem and require current review before moving forward with a changed procedure.
+- [Bind a pilot to falsifiers and stop rules](references.md#pilot-falsifier-and-stop-plan): retain the output and stop rationale for both the feasible pilot and any deferred successor. Do not treat the successor as authorized.
+- [Check prospective ablation eligibility](references.md#prospective-ablation-eligibility): pin the baseline and split, exclude confounded or unaffordable runs, and separate tuning from held-out confirmation.
+- [Check pilot scope and outcome rules](references.md#pilot-scope-and-outcome-plan): freeze denominators and prospective outcomes, record why a comparator is unavailable, and keep a full run blocked under pilot-only permission.
 
 ## Handoff
 
@@ -41,7 +41,7 @@ Study design and validity register. Identify exact sources or revisions, observe
 
 ### Check the synthetic staffing handoff
 
-The [synthetic identification memo](assets/identification-memo.md) records the adopting and comparison desk before/after means, a measurement check, and a concurrent staffing increase that remains an unresolved rival. From this skill directory, pass the reviewed memo's lowercase SHA-256 and pipe the exact bytes to the [bounded checker](scripts/check-identification-handoff.mjs):
+The [synthetic identification memo](references.md#identification-memo) records the adopting and comparison desk before/after means, a measurement check, and a concurrent staffing increase that remains an unresolved rival. From this skill directory, pass the reviewed memo's lowercase SHA-256 and pipe the exact bytes to the [bounded checker](https://github.com/techiewonk/aio-deep-research/blob/main/skills/research-study-design/scripts/check-identification-handoff.mjs):
 
 ```sh
 node scripts/check-identification-handoff.mjs "$expected" < assets/identification-memo.md
@@ -57,7 +57,7 @@ The proposed evidence supports the intended type of inference without assuming a
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](references-2.md#verified-fragment-fixtures) for scope-specific checks and known gaps.
 
 ---
 
