@@ -1,6 +1,6 @@
 # AIO Deep Research: Analysis
 
-25 research skills for Claude covering running experiments, collecting and preparing data, statistics, qualitative and mixed methods, and verifying research code. Each skill is a written method with worked examples. Version 1.0.0.
+25 research skills for Claude covering running experiments, collecting and preparing data, statistics, qualitative and mixed methods, and verifying research code. Each skill is a written method with worked examples. Version 1.0.1.
 
 Part of AIO Deep Research. The companion plugins **AIO Deep Research: Planning** (`aio-deep-research-planning`) and **AIO Deep Research: Publishing** (`aio-deep-research-publishing`) cover the rest of the research lifecycle; install the ones you need.
 
