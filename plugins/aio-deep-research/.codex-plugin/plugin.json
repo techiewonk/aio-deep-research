@@ -1,6 +1,6 @@
 {
   "name": "aio-deep-research",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Versioned workflows for reproducible research.",
   "skills": "./skills/",
   "author": {
@@ -29,6 +29,7 @@
     ],
     "websiteURL": "https://github.com/techiewonk/aio-deep-research#readme",
     "privacyPolicyURL": "https://github.com/techiewonk/aio-deep-research/blob/main/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/techiewonk/aio-deep-research/blob/main/TERMS.md",
     "supportURL": "https://github.com/techiewonk/aio-deep-research/issues",
     "defaultPrompt": [
       "Screen these abstracts against my inclusion criteria and give me reconciled flow counts.",

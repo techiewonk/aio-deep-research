@@ -1,7 +1,7 @@
 {
   "name": "aio-deep-research-publishing",
   "displayName": "AIO Deep Research: Publishing",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Research skills for figures, tables, claim checks, manuscripts, submissions, theses, releases, and post-publication corrections. Guides-only edition: written methods and worked examples for 24 skills.",
   "author": {
     "name": "aio-deep-research contributors"
@@ -11,6 +11,7 @@
   "documentationUrl": "https://github.com/techiewonk/aio-deep-research#readme",
   "supportUrl": "https://github.com/techiewonk/aio-deep-research/issues",
   "privacyPolicyUrl": "https://github.com/techiewonk/aio-deep-research/blob/main/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/techiewonk/aio-deep-research/blob/main/TERMS.md",
   "keywords": [
     "research",
     "academic writing",
