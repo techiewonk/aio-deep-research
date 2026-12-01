@@ -1,6 +1,6 @@
 # AIO Deep Research: Planning
 
-33 research skills for Claude covering scoping a project, framing questions, searching and screening literature, extracting evidence, and designing studies. Each skill is a written method with worked examples. Version 1.1.0.
+33 research skills for Claude covering scoping a project, framing questions, searching and screening literature, extracting evidence, and designing studies. Each skill is a written method with worked examples. Version 1.2.0.
 
 Part of AIO Deep Research. The companion plugins **AIO Deep Research: Analysis** (`aio-deep-research-analysis`) and **AIO Deep Research: Publishing** (`aio-deep-research-publishing`) cover the rest of the research lifecycle; install the ones you need.
 

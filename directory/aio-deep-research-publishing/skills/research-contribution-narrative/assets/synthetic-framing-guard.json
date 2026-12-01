@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "kind": "honest-framing-guard",
+  "draft": { "id": "on-device-embeddings", "beforeRevision": "d2", "afterRevision": "d3" },
+  "headline": {
+    "before": "A faster sentence-embedding model.",
+    "after": "Sentence embeddings on the phone itself, with short-text accuracy equal to the standard model."
+  },
+  "evidenceItems": [
+    {
+      "id": "L1", "type": "limitation", "summary": "Long-document accuracy is 6 points lower.",
+      "before": "Discussion, last paragraph", "after": "Abstract scope sentence; Table 4; Limitations paragraph 1",
+      "consequenceStated": true, "affectsHeadline": true, "headlineNarrowed": true
+    },
+    {
+      "id": "F1", "type": "failed-analysis", "summary": "An earlier pruning approach lost 9 points of accuracy.",
+      "before": "Method 3.2 (chronological account)", "after": "Appendix B, reported as a negative result",
+      "consequenceStated": true, "affectsHeadline": false, "headlineNarrowed": false
+    },
+    {
+      "id": "P1", "type": "planned-analysis", "summary": "Planned multilingual benchmark.",
+      "before": "Experiments 4.3", "after": "Experiments 4.3",
+      "consequenceStated": true, "affectsHeadline": false, "headlineNarrowed": false
+    }
+  ],
+  "requiredSections": [
+    { "name": "Limitations", "complete": true },
+    { "name": "Reproducibility checklist", "complete": true }
+  ]
+}

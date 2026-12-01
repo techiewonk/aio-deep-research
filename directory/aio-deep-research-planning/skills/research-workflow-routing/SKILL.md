@@ -32,6 +32,10 @@ A recorded approval names the current `workflowRevision`, `unitRevision`, and `d
 
 This helper proposes one next unit. It never executes work, marks steps complete, authenticates evidence, or authorizes any action.
 
+## Run an iterative experiment loop
+
+For change-run-compare loops, set the target, frozen development evaluation, noise floor, keep rule, budget, and stop rules before the first iteration, log every iteration, and promote a result only through the gate in the [iteration loop guide](references.md#iteration-loop-gates): reproduced from a clean checkout, evaluated once on held-out data, and reported with the number of iterations tried.
+
 ## Additional local fixture replays
 
 See the [synthetic fixture index](references.md#synthetic-fixture-index) for scope-specific checks and known gaps.

@@ -23,6 +23,16 @@ A paper persuades when it states clearly what it achieves and lines its evidence
 6. **Place every limitation, deviation, and null result where it belongs**, stated plainly with its consequence for the claims: in the limitations or discussion section, the results tables, or the deviations record. Use the [integrity guard](references.md#honest-framing-guard) before handoff. A limitation that changes the headline claim must narrow the claim, not just appear in the discussion.
 7. **Check claim strength against evidence.** Every reframed claim must still match the approved claims. Strengthened wording goes back to `research-claim-interpretation` for calibration.
 
+## Local example and guard check
+
+The [synthetic guard record](assets/synthetic-framing-guard.json) lists the evidence items from the worked example and where each appears after revision. From the skill directory, run:
+
+```sh
+node scripts/check-honest-framing-guard.mjs < assets/synthetic-framing-guard.json
+```
+
+The checker reads one version-1 record (up to 64 KiB) and applies the guard rules: nothing disappears, consequences stay attached, a limitation that affects the headline narrows it, planned analyses are not dropped, and required sections stay complete. Exit 0 means the guard passes; exit 2 lists violations; exit 1 means malformed input. It checks the recorded inventory only; it cannot tell whether the inventory itself is complete.
+
 ## Handoff
 
 Return the revised draft at a new revision with: the chosen headline contribution and the evidence behind it, the winning comparison stated with its conditions, a wording-change log, and the integrity-guard table showing where every limitation, deviation, and null result now appears. `research-manuscript-drafting` owns the full draft; `research-claim-audit` rechecks claims.

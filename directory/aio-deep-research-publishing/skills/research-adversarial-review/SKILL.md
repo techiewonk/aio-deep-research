@@ -31,6 +31,16 @@ The adversarial reviewer's job is to find the strongest honest reason the argume
 5. **Bind each finding to text**: section and quoted span or table cell, the challenge it came from, why it matters, and the evidence or analysis that would resolve it. A finding without a locator is not reported.
 6. **Self-check before handoff.** Remove findings that only restate the authors' own limitations without adding a new consequence. Check that findings about wording are not graded as substantive. Confirm every pre-committed fatal condition was tested.
 
+## Local example and completeness check
+
+The [synthetic review record](assets/synthetic-review.json) is the worked example in JSON. From the skill directory, run:
+
+```sh
+node scripts/check-adversarial-review.mjs < assets/synthetic-review.json
+```
+
+The checker reads one version-1 record (up to 64 KiB) from standard input and prints a receipt with findings counted by severity. It checks that the pre-commitment names the same revision and is dated before the findings, that all eight challenges have an outcome (a finding, nothing found with a note, or blocked with a note), that every finding has a valid severity, locator, text, and resolution path and is listed under its challenge, that the counter-argument is present, and that every pre-committed fatal condition was tested. Exit 0 means complete; exit 2 lists failed checks; exit 1 means malformed input. It does not judge whether a finding is correct or fairly graded.
+
 ## Handoff
 
 Return a review record with: the artifact revision, the pre-commitment, one row per challenge (finding or "run, nothing found"), severity-ranked findings with locators and resolution paths, the strongest counter-argument, and any blocked challenges. Send it to the internal peer-review owner (`research-manuscript-peer-review`), who reconciles it with other reviewers without deleting dissent. The adversarial review does not accept or reject the work and does not edit the artifact.

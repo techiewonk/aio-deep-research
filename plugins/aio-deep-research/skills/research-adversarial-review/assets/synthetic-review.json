@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "adversarial-review",
+  "artifact": { "id": "reminder-study", "revision": "r3" },
+  "preCommitment": {
+    "writtenAt": "2026-11-02T09:00Z",
+    "artifactRevision": "r3",
+    "criteria": [
+      "A between-group difference in weekly sessions measured the same way in both groups",
+      "A follow-up long enough to separate novelty from habit"
+    ],
+    "fatalConditions": [
+      "A comparison group that received no reminders",
+      "Attrition reported by group"
+    ],
+    "severityNorm": "Behavioral-health journal: unreported differential attrition is critical"
+  },
+  "challenges": {
+    "core-thesis": { "outcome": "finding", "findingIds": ["A1"], "note": "" },
+    "evidence-selection": { "outcome": "finding", "findingIds": ["A2"], "note": "" },
+    "confirmation-bias": { "outcome": "none", "findingIds": [], "note": "Two outcomes that did not improve are reported." },
+    "logic-chain": { "outcome": "finding", "findingIds": ["A3"], "note": "" },
+    "overgeneralization": { "outcome": "finding", "findingIds": ["A4"], "note": "" },
+    "alternative-explanations": { "outcome": "none", "findingIds": [], "note": "The rival explanation is recorded under A3." },
+    "blind-spots": { "outcome": "none", "findingIds": [], "note": "Run; nothing beyond A4." },
+    "so-what": { "outcome": "none", "findingIds": [], "note": "Effect size and cost comparison answer it." }
+  },
+  "findings": [
+    { "id": "A1", "challenge": "core-thesis", "severity": "major", "locator": "Abstract, sentence 2", "finding": "The claim covers weekly exercise, but only weeks 1-4 are reported; the 12-week follow-up is missing.", "resolution": "Report weeks 5-12 or narrow the claim to the first month." },
+    { "id": "A2", "challenge": "evidence-selection", "severity": "critical", "locator": "Method 2.3; Table 2", "finding": "Attrition is 41/120 in control and 12/118 with reminders, and only completers are analyzed.", "resolution": "Intention-to-treat analysis or a sensitivity analysis for missing outcomes." },
+    { "id": "A3", "challenge": "logic-chain", "severity": "major", "locator": "Results 3.1 to Discussion paragraph 2", "finding": "Reminders may increase reporting rather than exercise; the device-recorded subset is not compared between groups.", "resolution": "Compare device-recorded sessions between groups." },
+    { "id": "A4", "challenge": "overgeneralization", "severity": "minor", "locator": "Title; Discussion paragraph 4", "finding": "One employer's office workers; the title implies adults generally.", "resolution": "Name the setting in the title or scope sentence." }
+  ],
+  "counterArgument": "The effect may come from who stayed in the study and how exercise was counted, not from the reminders: attrition differs threefold by group, only completers are analyzed, and the outcome is self-reported.",
+  "fatalConditionsTested": [
+    { "condition": "A comparison group that received no reminders", "tested": true, "result": "Present: 120 participants without reminders." },
+    { "condition": "Attrition reported by group", "tested": true, "result": "Found in Table 2; differs by group (finding A2)." }
+  ],
+  "findingsWrittenAt": "2026-11-02T15:30Z"
+}
