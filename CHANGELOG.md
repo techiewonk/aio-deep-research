@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+- The guides-only directory edition is now three plugins split by research area, so each stays within the public directory's file screen: **AIO Deep Research: Planning** (orientation, direction, evidence and design), **AIO Deep Research: Analysis** (execution and analysis), and **AIO Deep Research: Publishing** (publication, doctoral completion, release and after publication). Together they cover all 82 skills once.
+- Each directory edition's manifest lists its support, privacy and documentation links, keywords, and icon.
+- npm releases publish through trusted publishing from the release workflow.
+
 ## 1.0.0
 
 **aio-research is now aio-deep-research.** The project, npm package, command, plugins, and GitHub repository all use the new name. Skills, skill IDs, packs, and behavior are unchanged.
