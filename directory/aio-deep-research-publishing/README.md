@@ -1,6 +1,6 @@
 # AIO Deep Research: Publishing
 
-24 research skills for Claude covering figures, tables, claim checks, manuscripts, submissions, theses, releases, and post-publication corrections. Each skill is a written method with worked examples. Version 1.0.3.
+24 research skills for Claude covering figures, tables, claim checks, manuscripts, submissions, theses, releases, and post-publication corrections. Each skill is a written method with worked examples. Version 1.0.4.
 
 Part of AIO Deep Research. The companion plugins **AIO Deep Research: Planning** (`aio-deep-research-planning`) and **AIO Deep Research: Analysis** (`aio-deep-research-analysis`) cover the rest of the research lifecycle; install the ones you need.
 
