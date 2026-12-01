@@ -13,8 +13,16 @@ const ownRoot = fileURLToPath(new URL("../", import.meta.url));
 export const marketplaceName = "aio-deep-research";
 export const repository = "techiewonk/aio-deep-research";
 export const branch = "codex-marketplace";
-// Guides-only edition for public plugin directories that accept no scripts from unverified publishers.
-export const directoryEdition = { name: "aio-deep-research", displayName: "AIO Deep Research" };
+// Guides-only editions for public plugin directories that accept no scripts from unverified publishers.
+// Split by research area so each stays under the directory's 512-file content screen.
+export const directoryEditions = [
+  { name: "aio-deep-research-planning", displayName: "AIO Deep Research: Planning", focus: "scoping a project, framing questions, searching and screening literature, extracting evidence, and designing studies",
+    areas: ["Orientation", "Direction", "Evidence", "Design", "Across all phases"] },
+  { name: "aio-deep-research-analysis", displayName: "AIO Deep Research: Analysis", focus: "running experiments, collecting and preparing data, statistics, qualitative and mixed methods, and verifying research code",
+    areas: ["Execution", "Analysis"] },
+  { name: "aio-deep-research-publishing", displayName: "AIO Deep Research: Publishing", focus: "figures, tables, claim checks, manuscripts, submissions, theses, releases, and post-publication corrections",
+    areas: ["Publication", "Doctoral completion", "Release", "After publication"] },
+];
 export const directoryAllowed = /\.(?:md|markdown|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$/i;
 
 const fail = message => { throw new Error(message); };
@@ -75,13 +83,16 @@ async function skillAreas(root) {
   return groups;
 }
 
-function directoryReadme({ version, groups }) {
+function directoryReadme(edition, { version, groups }) {
   const total = [...groups.values()].reduce((n, list) => n + list.length, 0);
   const sections = [...groups].map(([name, list]) =>
     `### ${name}\n\n${list.map(skill => `- \`${skill.id}\`: ${skill.summary}`).join("\n")}`).join("\n\n");
-  return `# ${directoryEdition.displayName}
+  const siblings = directoryEditions.filter(other => other !== edition).map(other => `**${other.displayName}** (\`${other.name}\`)`).join(" and ");
+  return `# ${edition.displayName}
 
-${total} research skills for Claude: scoping a project, searching and screening literature, extracting evidence, designing studies, analysing data, planning figures, checking claims against evidence, and preparing submissions. Each skill is a written method with worked examples. Version ${version}.
+${total} research skills for Claude covering ${edition.focus}. Each skill is a written method with worked examples. Version ${version}.
+
+Part of AIO Deep Research. The companion plugins ${siblings} cover the rest of the research lifecycle; install the ones you need.
 
 ## What it does
 
@@ -105,12 +116,15 @@ Open an issue at https://github.com/techiewonk/aio-deep-research/issues. License
 `;
 }
 
-// Build the guides-only edition from the Claude Code plugin build: allowed file types only, no scripts.
-async function buildDirectoryEdition(root, claudeBuild, destination, { version, description }) {
-  const target = join(destination, "directory", directoryEdition.name);
+// Build one guides-only edition from the Claude Code plugin build: its areas' skills, allowed file types only, no scripts.
+async function buildDirectoryEdition(edition, root, claudeBuild, destination, { version, areas }) {
+  const target = join(destination, "directory", edition.name);
   const skills = join(claudeBuild, "skills");
+  const groups = new Map(edition.areas.filter(area => areas.has(area)).map(area => [area, areas.get(area)]));
+  const ids = new Set([...groups.values()].flat().map(skill => skill.id));
   let kept = 0;
   for (const file of await walkFiles(skills)) {
+    if (!ids.has(relative(skills, file).split(/[\\/]/)[0])) continue;
     if (!directoryAllowed.test(file)) continue;
     const bytes = await readFile(file);
     if (bytes.subarray(0, 2).toString() === "#!") continue;
@@ -120,16 +134,16 @@ async function buildDirectoryEdition(root, claudeBuild, destination, { version, 
     kept += 1;
   }
   for (const skill of await readdir(join(target, "skills"))) {
-    await appendFile(join(target, "skills", skill, "SKILL.md"), `\n---\n\n*${directoryEdition.displayName} is the guides-only edition. Scripts named in this guide ship in the full aio-deep-research plugin; see https://github.com/techiewonk/aio-deep-research#readme.*\n`);
+    await appendFile(join(target, "skills", skill, "SKILL.md"), `\n---\n\n*${edition.displayName} is a guides-only edition. Scripts named in this guide ship in the full aio-deep-research plugin; see https://github.com/techiewonk/aio-deep-research#readme.*\n`);
   }
   const icon = [root, ownRoot].map(base => join(base, "docs", "media", "icon.png")).find(path => existsSync(path)) ?? fail("Missing docs/media/icon.png.");
   await mkdir(join(target, ".claude-plugin"), { recursive: true });
   await copyFile(icon, join(target, ".claude-plugin", "icon.png"));
   await writeJson(join(target, ".claude-plugin", "plugin.json"), {
-    name: directoryEdition.name,
-    displayName: directoryEdition.displayName,
+    name: edition.name,
+    displayName: edition.displayName,
     version,
-    description: `${description} Guides-only edition with written methods and worked examples for 82 research skills.`,
+    description: `Research skills for ${edition.focus}. Guides-only edition: written methods and worked examples for ${ids.size} skills.`,
     author: { name: "aio-deep-research contributors" },
     homepage: "https://github.com/techiewonk/aio-deep-research#readme",
     repository: "https://github.com/techiewonk/aio-deep-research",
@@ -137,8 +151,8 @@ async function buildDirectoryEdition(root, claudeBuild, destination, { version, 
     icon: ".claude-plugin/icon.png",
   });
   await copyFile(join(root, "LICENSE"), join(target, "LICENSE"));
-  await writeFile(join(target, "README.md"), directoryReadme({ version, groups: await skillAreas(root) }));
-  return { path: relative(destination, target).replaceAll("\\", "/"), files: kept };
+  await writeFile(join(target, "README.md"), directoryReadme(edition, { version, groups }));
+  return { path: relative(destination, target).replaceAll("\\", "/"), files: kept, skills: ids.size };
 }
 
 export async function buildMarketplace(output, { commit = "", root = ownRoot } = {}) {
@@ -168,7 +182,12 @@ export async function buildMarketplace(output, { commit = "", root = ownRoot } =
       plugins: [{ name: marketplaceName, source: `./claude/${marketplaceName}`, version, description, category: "research" }],
     });
     await writeFile(join(destination, "README.md"), readme({ version, commit }));
-    const directory = await buildDirectoryEdition(root, join(work, "claude"), destination, { version, description });
+    const areas = await skillAreas(root);
+    const covered = directoryEditions.flatMap(edition => edition.areas);
+    const missing = [...areas.keys()].filter(area => !covered.includes(area));
+    if (missing.length) fail(`Directory editions do not cover: ${missing.join(", ")}.`);
+    const directory = [];
+    for (const edition of directoryEditions) directory.push(await buildDirectoryEdition(edition, root, join(work, "claude"), destination, { version, areas }));
     return { output: destination, version, commit: commit || null, directory };
   } finally {
     await rm(work, { recursive: true, force: true });

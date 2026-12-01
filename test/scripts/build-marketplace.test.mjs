@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, sep } from "node:path";
 import { test } from "node:test";
-import { branch, buildMarketplace, directoryAllowed, directoryEdition, marketplaceName } from "../../scripts/build-marketplace.mjs";
+import { branch, buildMarketplace, directoryAllowed, directoryEditions, marketplaceName } from "../../scripts/build-marketplace.mjs";
 
 const json = path => JSON.parse(readFileSync(path, "utf8"));
 const { version } = json(new URL("../../package.json", import.meta.url));
@@ -15,7 +15,7 @@ test("marketplace build serves Codex and Claude Code from one layout", async t =
   const commit = "0123456789abcdef0123456789abcdef01234567";
   const result = await buildMarketplace(output, { commit });
   assert.deepEqual({ ...result, directory: undefined }, { output, version, commit, directory: undefined });
-  assert.equal(result.directory.path, `directory/${directoryEdition.name}`);
+  assert.deepEqual(result.directory.map(edition => edition.path), directoryEditions.map(edition => `directory/${edition.name}`));
 
   const codex = json(join(output, ".agents", "plugins", "marketplace.json"));
   assert.equal(codex.name, marketplaceName);
@@ -39,22 +39,25 @@ test("marketplace build serves Codex and Claude Code from one layout", async t =
   assert.match(readme, new RegExp(`--ref ${branch}`));
   assert.match(readme, new RegExp(commit.slice(0, 12)));
 
-  // Guides-only directory edition: allowed file types only, no scripts, within directory size limits.
-  const edition = join(output, "directory", directoryEdition.name);
-  const manifest = json(join(edition, ".claude-plugin", "plugin.json"));
-  assert.equal(manifest.name, directoryEdition.name);
-  assert.equal(manifest.displayName, directoryEdition.displayName);
-  assert.equal(manifest.version, version);
-  assert.equal(manifest.license, "Apache-2.0");
-  assert.equal(manifest.icon, ".claude-plugin/icon.png");
+  // Guides-only directory editions: allowed file types only, no scripts, under the 512-file content screen,
+  // and together every skill exactly once.
   const walk = dir => readdirSync(dir, { withFileTypes: true })
     .flatMap(entry => entry.isDirectory() ? [join(dir, entry.name), ...walk(join(dir, entry.name))] : [join(dir, entry.name)]);
-  const entries = walk(edition);
-  const files = entries.filter(path => directoryAllowed.test(path) || path.endsWith(`${sep}LICENSE`));
-  assert.ok(entries.length < 2000, `${entries.length} entries`);
-  assert.deepEqual(entries.filter(path => !readdirSafe(path) && !files.includes(path)), []);
-  assert.equal(skills(join(edition, "skills")), 82);
-  assert.match(readFileSync(join(edition, "README.md"), "utf8"), /## Data it sends/);
+  const seen = [];
+  for (const { name, displayName } of directoryEditions) {
+    const edition = join(output, "directory", name);
+    const manifest = json(join(edition, ".claude-plugin", "plugin.json"));
+    assert.deepEqual([manifest.name, manifest.displayName, manifest.version, manifest.license, manifest.icon],
+      [name, displayName, version, "Apache-2.0", ".claude-plugin/icon.png"]);
+    const entries = walk(edition);
+    const files = entries.filter(path => !readdirSafe(path));
+    assert.ok(files.length < 512, `${name}: ${files.length} files`);
+    assert.deepEqual(files.filter(path => !directoryAllowed.test(path) && !path.endsWith(`${sep}LICENSE`)), []);
+    assert.match(readFileSync(join(edition, "README.md"), "utf8"), /## Data it sends/);
+    seen.push(...readdirSync(join(edition, "skills")));
+  }
+  assert.equal(seen.length, 82);
+  assert.equal(new Set(seen).size, 82);
 });
 
 function readdirSafe(path) {
