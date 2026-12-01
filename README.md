@@ -1,126 +1,164 @@
-<h1 align="center">aio-research</h1>
+<a id="top"></a>
 
-<p align="center"><strong>From research question to a result someone else can check.</strong></p>
+<h1 align="center">🔬 aio-research</h1>
+
+<p align="center"><strong>From research question to a result someone else can check.</strong><br />
+82 research skills for Claude Code, Codex, and any agent that reads skill folders.</p>
 
 <p align="center">
-  <a href="https://github.com/techiewonk/aio-research/releases/latest">Latest release</a> ·
-  <a href="#use-it-with-claude-code">Claude Code</a> ·
-  <a href="#use-it-with-codex">Codex</a> ·
-  <a href="docs/research-phases.md">The 45 phases</a> ·
-  <a href="examples/synthetic-experiment/README.md">Run the pilot</a>
+  <a href="https://www.npmjs.com/package/aio-research"><img alt="npm version" src="https://img.shields.io/npm/v/aio-research?color=cb3837&logo=npm" /></a>
+  <a href="https://github.com/techiewonk/aio-research/actions/workflows/ci.yml"><img alt="Package checks" src="https://github.com/techiewonk/aio-research/actions/workflows/ci.yml/badge.svg" /></a>
+  <a href="https://github.com/techiewonk/aio-research/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/techiewonk/aio-research?color=2ea44f" /></a>
+  <img alt="Node.js 22+" src="https://img.shields.io/badge/node-%E2%89%A522-339933?logo=nodedotjs&logoColor=white" />
+  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue" /></a>
 </p>
 
-**45 research phases · 82 skill bundles · 21 portable roles · Node.js 22+**
-
-`aio-research` is a library of research skills for AI coding assistants. Each skill teaches the assistant one research method — finding papers, screening studies, running statistics, planning figures, checking claims against evidence — and many include small local scripts that check the result. Load the skills into **Claude Code** or **Codex**, or copy them into a project, and ask for research tasks in plain language.
-
-Skills help you plan work, keep evidence, and verify what you produce. Installing a skill is not a claim that an experiment ran or a conclusion was verified; those come from running the work and its checks.
-
-**Run the study → Trace the result → Check the claim**
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#claude-code">Claude Code</a> ·
+  <a href="#codex">Codex</a> ·
+  <a href="#whats-inside">What's inside</a> ·
+  <a href="#faq">FAQ</a> ·
+  <a href="docs/research-phases.md">45 phases</a>
+</p>
 
 <p align="center">
   <img src="docs/media/research-pilot.gif" width="920" alt="Four scenes show which skill scripts run the study, produce statistics and visuals, check the claim, and verify all five artifacts." />
 </p>
 
-The demo labels each output with the skill script that produced it. It uses a synthetic fixture and does not call an AI model.
+<p align="center"><sub>The demo labels each output with the skill script that produced it. It uses a synthetic fixture and calls no AI model.</sub></p>
 
-## Quick start
+---
 
-You need [Node.js 22 or later](https://nodejs.org/). Nothing else is installed globally.
+## ✨ Why aio-research
+
+Each skill teaches your AI assistant one research method, such as finding papers, screening studies, running statistics, planning figures, or checking a claim against its evidence. Many skills also ship small local scripts that **check the result**, so the work leaves a trail another person can follow.
+
+- 🧭 **Covers the whole arc.** 45 phases, from choosing a topic to a correction after publication.
+- 🧩 **Use only what you need.** One skill, a three-skill pack, or all 82.
+- 🔁 **Checks you can rerun.** Bundled scripts verify outputs offline and fail on drift instead of guessing.
+- 🧾 **Evidence stays attached.** Claims point back to exact sources, rows, and revisions.
+- 🔌 **Works in your host.** Plugins for Claude Code and Codex, or plain skill folders for anything else.
+- 🛡️ **Stays inside its scope.** It changes no settings, grants no permissions, and calls no model on its own.
+
+> [!NOTE]
+> Installing a skill is not proof that an experiment ran or a conclusion holds. That comes from doing the work and running its checks.
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+<a id="quick-start"></a>
+
+## 🚀 Quick start
+
+You only need **[Node.js 22 or later](https://nodejs.org/)**. Nothing is installed globally.
 
 ```sh
 npx --yes aio-research@latest list --packs     # see the skill packs
-npx --yes aio-research@latest list             # see every skill
+npx --yes aio-research@latest list             # see all 82 skills
 ```
 
-Then pick how you want to use the skills:
+Then choose where to use the skills:
 
-| You use… | Do this |
+| You use… | Go to |
 |---|---|
-| **Claude Code** | [Build and load the Claude Code plugin](#use-it-with-claude-code) |
-| **Codex** | [Build and install the Codex plugin](#use-it-with-codex) |
-| Any other agent, or no agent | [Copy skills into your project](#copy-skills-into-a-project) |
+| <img src="https://img.shields.io/badge/-Claude%20Code-d97757" alt="" /> **Claude Code** | [Build and load the plugin](#claude-code) |
+| <img src="https://img.shields.io/badge/-Codex-10a37f" alt="" /> **Codex** | [Build and install the plugin](#codex) |
+| Any other agent, or no agent | [Copy skills into a project](#copy-skills) |
 
 ### Choose a pack
 
-Every command below accepts the same selector. Without one, you get the starter pack.
+Every setup accepts the same selector. Leave it out to get the starter pack.
 
 | Selector | What you get |
 |---|---|
 | *(none)* or `--pack starter` | Paper retrieval, statistical analysis, and figure planning |
 | `--pack research-engineering` | Software selection, code testing, and independent verification |
-| `--all` *(plugins only)* | All 82 skills; add `--with-roles` for the 21 review roles |
-| One or more skill IDs *(project install only)* | Just those skills, for example `research-experiment-execution` |
+| `--all` *(plugins)* | All 82 skills; add `--with-roles` for the 21 review roles |
+| Skill IDs *(project install)* | Only those skills, such as `research-experiment-execution` |
 
-## Use it with Claude Code
+<p align="right"><a href="#top">↑ back to top</a></p>
 
-**1. Build the plugin** into a new folder:
+<a id="claude-code"></a>
+
+## 🟠 Use it with Claude Code
 
 ```sh
+# 1. Build the plugin into a new folder
 npx --yes aio-research@latest plugin --target claude-code --output ./aio-claude
-```
 
-Add `--all --with-roles` for every skill plus the review roles as native Claude Code agents. Add `--with-hook` if you want a `SessionStart` hook that adds short static guidance at the start of each session; it does not read project data or approve actions.
-
-**2. Check it** (optional):
-
-```sh
+# 2. Optional: check it
 claude plugin validate ./aio-claude --strict
-```
 
-**3. Start Claude Code with the plugin:**
-
-```sh
+# 3. Start Claude Code with it
 claude --plugin-dir ./aio-claude
 ```
 
-**4. Use the skills.** Ask in plain language — *"find recent papers on sleep and memory consolidation and keep the search log"* — or call a skill directly:
+Then ask in plain language, for example *"find recent papers on sleep and memory consolidation and keep the search log"*, or call a skill directly:
 
 ```text
 /aio-research:research-paper-retrieval
 /aio-research:research-statistical-analysis
 ```
 
-Skills that need external tools or network access still ask for permission as usual. Nothing is registered globally; rebuild the folder to change packs or update.
+<details>
+<summary><b>Options for the Claude Code build</b></summary>
 
-## Use it with Codex
+- `--all --with-roles` includes every skill plus the review roles as native Claude Code agents.
+- `--pack research-engineering` builds that pack instead of the starter pack.
+- `--with-hook` adds a `SessionStart` hook with short, static guidance. It does not read project data or approve actions.
+- Nothing is registered globally. Rebuild the folder to change packs or to update.
+- Skills that need external tools or network access still ask for permission as usual.
 
-**1. Build the plugin** into a new folder:
+</details>
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+<a id="codex"></a>
+
+## 🟢 Use it with Codex
 
 ```sh
+# 1. Build the plugin (a local marketplace plus the plugin)
 npx --yes aio-research@latest plugin --target codex --output ./aio-codex
-```
 
-The folder holds a local marketplace index and the plugin. Add `--all --with-roles` for every skill plus the review roles as portable role documents. (`--with-hook` is Claude Code only.)
-
-**2. Register and install it:**
-
-```sh
+# 2. Register and install it
 codex plugin marketplace add ./aio-codex
 codex plugin add aio-research@aio-research-local
+
+# 3. Confirm: it should show "installed, enabled"
 codex plugin list --marketplace aio-research-local
 ```
 
-The last command should show `aio-research@aio-research-local` as `installed, enabled`.
+Start a **new Codex session**, then ask for a research task in plain language or name the skill you want, such as `research-paper-retrieval`.
 
-**3. Start a new Codex session** and ask for a research task in plain language, or name the skill you want, such as `research-paper-retrieval`.
+<details>
+<summary><b>Options and testing tips for Codex</b></summary>
 
-To try it without touching your normal Codex setup, set `CODEX_HOME` to a new empty folder before step 2.
+- `--all --with-roles` includes every skill plus the review roles as portable role documents.
+- To try it without touching your normal setup, point `CODEX_HOME` at a new empty folder before step 2.
+- `--with-hook` is for Claude Code only; Codex builds reject it.
 
-## Copy skills into a project
+</details>
 
-Use this with any agent that reads skill folders, or to keep a project's skills under version control:
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+<a id="copy-skills"></a>
+
+## 📁 Copy skills into a project
+
+Use this for any agent that reads skill folders, or to keep a project's skills under version control.
 
 ```sh
-npx --yes aio-research@latest install --project . --dry-run
-npx --yes aio-research@latest install --project .
+npx --yes aio-research@latest install --project . --dry-run                       # preview
+npx --yes aio-research@latest install --project .                                 # starter pack
 npx --yes aio-research@latest install --project . --pack research-engineering
-npx --yes aio-research@latest install --project . research-experiment-execution
+npx --yes aio-research@latest install --project . research-experiment-execution   # one skill
 ```
 
-Skills are copied into the project's `.agents/skills/` folder. The installer refuses to overwrite an existing skill folder and does not configure tools, enable hooks, or grant permissions. Whether an agent finds skills there depends on that agent.
+Skills are copied into `.agents/skills/`. The installer never overwrites an existing skill folder and does not configure tools, enable hooks, or grant permissions. Whether an agent finds skills there depends on the agent.
 
-### Install from the GitHub release instead of npm
+<details>
+<summary><b>Install from the GitHub release instead of npm</b></summary>
 
 Download the tarball and its `.sha256` file from the [Releases page](https://github.com/techiewonk/aio-research/releases), verify the checksum, and run from the download folder (replace `VERSION`):
 
@@ -129,18 +167,58 @@ npx --offline --yes --package ./aio-research-VERSION.tgz -- aio-research list --
 npx --offline --yes --package ./aio-research-VERSION.tgz -- aio-research plugin --target claude-code --output ./aio-claude
 ```
 
-## Plan your work
+</details>
 
-`plan` suggests where to start for a phase and route (create, review, revise, or resume):
+<p align="right"><a href="#top">↑ back to top</a></p>
 
-```sh
-npx --yes aio-research@latest plan --phase R33 --route review
-npx --yes aio-research@latest list --agents
+## 🗺️ How it works
+
+```mermaid
+flowchart LR
+    Q([Research question]) --> P[Pick skills<br/>pack or single skill]
+    P --> H{Host}
+    H -->|plugin| C[Claude Code]
+    H -->|plugin| X[Codex]
+    H -->|.agents/skills| A[Other agents]
+    C & X & A --> W[Assistant follows<br/>the skill's method]
+    W --> S[Bundled scripts<br/>check the output]
+    S --> E[(Evidence with<br/>exact sources)]
+    E --> K{{Claim check}}
+    K -->|pass| R([Result others can rerun])
+    K -->|drift or gap| W
 ```
 
-A review starts from the exact artifact and evidence; a resumption starts from the last verified checkpoint. See the [phase map](docs/research-phases.md) and [phase routing](workflows/phase-routing.md).
+Each skill is a folder with one `SKILL.md` (the method), `assets/` (worked examples and fixtures), and `scripts/` (local checks). The `plan` command suggests where to start for a phase and route:
 
-## Follow one result through the pipeline
+```sh
+npx --yes aio-research@latest plan --phase R33 --route review   # create | review | revise | resume
+```
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+<a id="whats-inside"></a>
+
+## 📚 What's inside
+
+| Area | Skills | Examples |
+|---|---:|---|
+| 🧭 Orientation | 3 | intake, supervision milestones, task contracts |
+| 🎯 Direction | 4 | topic exploration and feasibility, question framing, novelty challenge |
+| 🔎 Evidence | 8 | paper retrieval, scholarly search, study screening, evidence extraction, bibliography |
+| 📐 Design | 9 | theory mapping, hypotheses, study design, sample size, ethics, preregistration |
+| ⚙️ Execution | 8 | software selection, experiment execution, dataset collection, data preparation |
+| 📊 Analysis | 17 | statistics, qualitative and mixed methods, code testing and verification, reproduction |
+| 📝 Publication | 18 | figures, tables, plots, claim audit, schematics, submission packaging |
+| 🎓 Doctoral completion | 3 | thesis assembly, viva preparation, defense corrections |
+| 📦 Release | 1 | artifact deposit |
+| 🔔 After publication | 2 | post-publication monitoring, correction assessment |
+| 🔁 Across all phases | 9 | workflow routing, checkpoints and resume, decision memory, skill evaluation |
+
+Run `npx --yes aio-research@latest list` for every skill with its phase, or browse the [skill roadmap](docs/skill-roadmap.md). The 21 review roles are listed with `list --agents`.
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## 🧪 Follow one result through the pipeline
 
 From a checkout, pick a fresh output folder. The pilot uses synthetic data and calls no provider.
 
@@ -157,9 +235,47 @@ node examples/synthetic-experiment/pilot.mjs verify ../aio-pilot-output
 | Render the plot | `plot.svg` | `research-statistical-plots` |
 | Write and check the claim | `claim.json` | `research-claim-audit` |
 
-`verify` reruns the same scripts and rejects any of the five files that differ. It is a reproducibility check for the fixture, not scientific approval. The [pilot workflow cards](workflows/pilot-workflows.md) cover failure and return paths.
+`verify` reruns the same scripts and rejects any of the five files that differ. It checks reproducibility of the fixture; it is not scientific approval. The [pilot workflow cards](workflows/pilot-workflows.md) cover failure and return paths.
 
-## Find the right guide
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+<a id="faq"></a>
+
+## ❓ FAQ
+
+<details>
+<summary><b>Does aio-research call an AI model or send my data anywhere?</b></summary>
+
+It never calls an AI model; it gives skills (methods plus local scripts) to the assistant you already use. The CLI, plugin builds, and bundled checks run offline. One optional adapter, used by the paper-retrieval and dataset-collection skills, downloads a single pinned public file (such as an arXiv PDF) only when it is run, through your assistant's usual permission prompts.
+</details>
+
+<details>
+<summary><b>Will it change my Claude Code or Codex settings?</b></summary>
+
+Building a plugin only writes a new folder. Claude Code loads it for a session with `--plugin-dir`; Codex installs it only when you run `codex plugin add`. Nothing is registered globally, and no permissions are granted.
+</details>
+
+<details>
+<summary><b>Can I use just one skill?</b></summary>
+
+Yes. Pass a skill ID to `install`, for example `install --project . research-study-screening`, or build a plugin with a pack. Each skill works on its own.
+</details>
+
+<details>
+<summary><b>Do the checks prove my results are correct?</b></summary>
+
+They prove narrower things: that outputs match their declared inputs, that sources and revisions line up, and that nothing drifted since the last check. Scientific judgment stays with you and your reviewers.
+</details>
+
+<details>
+<summary><b>I upgraded from 0.2.0 and an import path broke.</b></summary>
+
+0.3.0 renamed every numbered or hash-suffixed file to a descriptive name (for example, `scripts/check-bundle-<hash>.mjs` became a name describing what the check does). Skill IDs, packs, and the CLI are unchanged. See the [changelog](CHANGELOG.md).
+</details>
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## 🧭 Find the right guide
 
 | If you want to… | Start with… |
 |---|---|
@@ -171,19 +287,9 @@ node examples/synthetic-experiment/pilot.mjs verify ../aio-pilot-output
 | See what runs today and what is planned | [Delivery plan](docs/delivery-plan.md) · [Repository design](docs/repository-design.md) |
 | Review release procedures | [GitHub releases](docs/github-release.md) · [npm releases](docs/npm-release.md) |
 
-## What's new in 0.3.0
-
-- Every bundled guide, checker and fixture is named for what it does, and forwarding duplicates were removed.
-- **If you import skill files directly:** numbered paths such as `scripts/check-bundle-<hash>.mjs` no longer exist; use the descriptive name. Skill IDs, packs and the CLI are unchanged.
-- One new optional skill: evidence index.
-
-See the [changelog](CHANGELOG.md) for details.
-
-## Contribute and verify
+## 🤝 Contribute
 
 Keep changes scoped to one research phase, skill, or helper. Include the exact input, the expected result, and a failure case when changing behavior. Tests mirror the skill layout: a checker at `skills/<skill>/scripts/<name>.mjs` is tested in `test/<skill>/scripts/<name>.test.mjs`.
-
-Run these checks before sharing a change:
 
 ```sh
 npm test
@@ -192,10 +298,19 @@ node scripts/check-repo-links.mjs
 npm pack --dry-run --ignore-scripts --json | node scripts/check-package.mjs
 ```
 
-CI runs them on Windows, macOS, and Ubuntu with Node 22 and 24.
+CI runs these on Windows, macOS, and Ubuntu with Node 22 and 24.
 
-### Regenerate the demo
+<details>
+<summary><b>Regenerate the demo GIF</b></summary>
 
 With Node.js and Python with Pillow, run `python -I scripts/render-pilot-demo.py --scratch <temporary-directory>` from the checkout, using an existing disposable folder. It runs the synthetic fixture, checks the reported skill runs against the catalog, and renders `docs/media/research-pilot.gif`. It downloads nothing.
+</details>
 
-[Apache-2.0](LICENSE) · [Distribution notice](NOTICE)
+---
+
+<p align="center">
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="LICENSE">Apache-2.0</a> ·
+  <a href="NOTICE">Notice</a>
+  <br /><a href="#top">↑ back to top</a>
+</p>
