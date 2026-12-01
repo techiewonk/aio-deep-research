@@ -36,8 +36,8 @@ test("marketplace build serves Codex and Claude Code from one layout", async t =
   assert.equal(json(join(output, "claude", marketplaceName, ".claude-plugin", "plugin.json")).version, version);
 
   const skills = dir => readdirSync(dir).filter(name => name.startsWith("research-")).length;
-  assert.equal(skills(join(output, "plugins", marketplaceName, "skills")), 82);
-  assert.equal(skills(join(output, "claude", marketplaceName, "skills")), 82);
+  assert.equal(skills(join(output, "plugins", marketplaceName, "skills")), 85);
+  assert.equal(skills(join(output, "claude", marketplaceName, "skills")), 85);
   assert.equal(readdirSync(join(output, "claude", marketplaceName, "agents")).length, 21);
 
   const readme = readFileSync(join(output, "README.md"), "utf8");
@@ -75,8 +75,8 @@ test("marketplace build serves Codex and Claude Code from one layout", async t =
     }
     seen.push(...readdirSync(join(edition, "skills")));
   }
-  assert.equal(seen.length, 82);
-  assert.equal(new Set(seen).size, 82);
+  assert.equal(seen.length, 85);
+  assert.equal(new Set(seen).size, 85);
 });
 
 function readdirSafe(path) {

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0
+
+- **Three new skills (85 in total):**
+  - `research-adversarial-review` (R35): a devil's-advocate review that commits to its criteria before reading, runs eight challenges (core thesis, evidence selection, confirmation bias, logic chain, overgeneralization, alternative explanations, blind spots, and significance), and returns severity-ranked findings bound to exact text plus the strongest counter-argument.
+  - `research-section-writing` (R32): what each manuscript section must do, a paragraph clarity check, and a worked introduction rewrite. Claims still come from the verified evidence set.
+  - `research-contribution-narrative` (R32): build the story around the strongest supported contribution and remove defensive or diary-style wording, with an integrity guard that keeps every limitation, deviation, and null result in the draft.
+- **New guides in existing skills:** a multi-role review panel and a referee report with numerical consistency checks (`research-manuscript-peer-review`); Socratic question framing (`research-question-framing`); causal design diagnostics for difference-in-differences, event studies, regression discontinuity, instrumental variables, synthetic control, matching, debiased machine learning, and panel fixed effects (`research-statistical-analysis`); citation style conversion (`research-bibliography-management`); a LaTeX source build check (`research-submission-packaging`); and open-access routes with version tracking (`research-paper-retrieval`).
+- The Peer Review Adjudicator role now draws on the adversarial review, and the Manuscript Venue Reviewer on section writing and contribution narrative.
+
 ## 1.0.5
 
 - The guides-only Claude directory editions now combine each skill's guides into one or two `references.md` files, each under about 96 KB, with an anchor per guide. Planning drops from 384 to 92 files, Analysis from 350 to 63, and Publishing from 301 to 77, so the directory's policy review can read every file. No guide is removed. Links between guides point to the combined files, and links to scripts that these editions do not ship now open the full project on GitHub.

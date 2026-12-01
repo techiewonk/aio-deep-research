@@ -104,7 +104,9 @@
       "skills": [
         "research-venue-selection",
         "research-manuscript-drafting",
-        "research-manuscript-peer-review"
+        "research-manuscript-peer-review",
+        "research-section-writing",
+        "research-contribution-narrative"
       ]
     },
     {
@@ -112,7 +114,8 @@
       "skills": [
         "research-manuscript-peer-review",
         "research-revision-verification",
-        "research-reviewer-response"
+        "research-reviewer-response",
+        "research-adversarial-review"
       ]
     },
     {

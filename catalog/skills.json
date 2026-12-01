@@ -292,6 +292,16 @@
       "summary": "Draft a manuscript from a verified evidence set."
     },
     {
+      "id": "research-section-writing",
+      "phase": "R32",
+      "summary": "Write a manuscript section that does its job, one point per paragraph."
+    },
+    {
+      "id": "research-contribution-narrative",
+      "phase": "R32",
+      "summary": "Frame a manuscript around its strongest supported contribution without hiding limitations."
+    },
+    {
       "id": "research-citation-verification",
       "phase": "R34",
       "summary": "Check citation identity and passage support."
@@ -300,6 +310,11 @@
       "id": "research-manuscript-peer-review",
       "phase": "R35",
       "summary": "Conduct a structured internal manuscript review."
+    },
+    {
+      "id": "research-adversarial-review",
+      "phase": "R35",
+      "summary": "Challenge a research argument as a devil's advocate."
     },
     {
       "id": "research-revision-verification",
