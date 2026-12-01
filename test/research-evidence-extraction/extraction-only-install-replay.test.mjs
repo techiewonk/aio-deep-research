@@ -156,7 +156,8 @@ function replay(assert, createHash, a, b) {
 test('explicit extraction-only install preserves tagged exports and canonical fixture replays offline', t => {
   const workspace = mkdtempSync(join(process.env.AIO_TEST_TMPDIR || tmpdir(), 'aio-evidence-extraction-'));
   t.after(() => rmSync(workspace, { recursive: true, force: true }));
-  const project = realpathSync(workspace);
+  // native resolves Windows 8.3 short names, matching the long path the CLI prints.
+  const project = realpathSync.native(workspace);
   const run = (...args) => {
     const result = spawnSync(process.execPath, ['--import', offline, ...args], {
       cwd: project, encoding: 'utf8', timeout: 30000, input: 'unused fixture stdin\n',

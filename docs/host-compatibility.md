@@ -2,6 +2,8 @@
 
 The same canonical skills can be built into two local plugin formats. Building creates a new folder. It does not register a marketplace, change global settings, grant permissions or invoke a model. By default it selects the three-skill starter pack. Use `--pack research-engineering` for that pack or `--all` to explicitly include every skill. Role definitions are omitted by default. Use `--all --with-roles` to include all 21. With a smaller pack, only roles whose mapped skills are all present are included. Claude Code receives native `agents/` definitions; Codex receives portable `roles/` documents, not automatically registered subagents.
 
+The commands below run from a checkout. Without one, replace `node bin/aio-research.mjs` with `npx --yes aio-research@latest`; the README has the same steps in that form.
+
 ## Claude Code
 
 From the repository root, with a new output path:
