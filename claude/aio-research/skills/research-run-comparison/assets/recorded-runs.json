@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "metric": {"id": "development-checks-passed", "revision": "metric-v1", "role": "proxy", "unit": "checks"},
+  "axis": "update-step",
+  "step": 20,
+  "baseline": {
+    "id": "run-a", "evaluationRevision": "fixture-v1", "metricId": "development-checks-passed",
+    "metricRevision": "metric-v1", "metricRole": "proxy", "unit": "checks", "axis": "update-step",
+    "points": [{"step": 10, "value": 70}, {"step": 20, "value": 78}, {"step": 30, "value": 79}]
+  },
+  "candidate": {
+    "id": "run-b", "evaluationRevision": "fixture-v1", "metricId": "development-checks-passed",
+    "metricRevision": "metric-v1", "metricRole": "proxy", "unit": "checks", "axis": "update-step",
+    "points": [{"step": 20, "value": 82}, {"step": 40, "value": 86}]
+  }
+}

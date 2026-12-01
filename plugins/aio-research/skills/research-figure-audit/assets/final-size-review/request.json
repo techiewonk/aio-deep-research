@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "figure": "export.txt",
+  "views": [
+    {"id": "print", "context": {"placement": "Proof page 3, single column", "width": 85, "height": 52, "unit": "mm"}},
+    {"id": "screen", "context": {"placement": "Proof page 3 at normal screen zoom", "width": 320, "height": 196, "unit": "px"}}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "kind": "r11-novelty-worklist",
+  "claim": {
+    "text": "This is the first study to test whether plain-language exhibit labels help visitors find a target gallery, using a randomized label comparison and time to reach the correct gallery.",
+    "revisionSha256": "ac18d340fa100b0ef285cbb9f8f332fdb582a4120f2761d0475d3e71d6aec700"
+  },
+  "counterexample": {
+    "id": "synthetic-step-free-label-study",
+    "text": "Visitors were randomly assigned to a plain-language or standard exhibit-label set. The study asked whether plain-language labels help visitors find a target gallery and measured time to reach the correct gallery. All routes were step-free.",
+    "revisionSha256": "a8382bb96624437ab50be6e07cba03888e9c75d031df2dba2ec6ce0fa7028b21"
+  },
+  "comparison": {
+    "objective": { "relation": "match", "basis": "Both ask whether plain-language exhibit labels help visitors find a target gallery." },
+    "method": { "relation": "match", "basis": "The excerpt assigns visitors randomly across label sets, as in the claimed randomized label comparison." },
+    "evaluation": { "relation": "match", "basis": "Both use time to reach the correct gallery, not time to first attempt or a label preference rating." }
+  },
+  "disposition": {
+    "action": "rescope",
+    "claimRevisionSha256": "ac18d340fa100b0ef285cbb9f8f332fdb582a4120f2761d0475d3e71d6aec700",
+    "counterexampleId": "synthetic-step-free-label-study",
+    "counterexampleRevisionSha256": "a8382bb96624437ab50be6e07cba03888e9c75d031df2dba2ec6ce0fa7028b21",
+    "proposedScope": "Ask whether the difference in wayfinding time between label sets varies by route type (step-free versus stairs-only), without asserting priority.",
+    "rationale": "The counterexample already covers the broader question with the same method and measure. Its excerpt describes only step-free routes, so use it as the baseline comparison and review other local evidence before claiming any gap about route type."
+  }
+}

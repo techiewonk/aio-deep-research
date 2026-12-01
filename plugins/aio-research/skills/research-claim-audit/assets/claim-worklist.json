@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "kind": "claim-worklist",
+  "manuscriptRevision": "synthetic-draft-v1",
+  "claims": [
+    { "id": "claim-a", "kind": "measured", "text": "In the synthetic fixture, the recorded total was three." },
+    { "id": "claim-b", "kind": "literature", "text": "The synthetic source proposes a separate check of uncertain records." }
+  ],
+  "evidence": [
+    { "id": "result-a", "kind": "measured-result", "sourceRevision": "synthetic-run-v1", "locator": "result.total", "access": "available", "contentSha256": "e8684b768584349d6ee32a5ed2cc8a7b4dd5dd737ce893b8105ec7721b611ec2" },
+    { "id": "source-b", "kind": "source-passage", "sourceRevision": "synthetic-text-v1", "locator": "section 2, example passage", "access": "metadata-only" }
+  ],
+  "reviews": []
+}

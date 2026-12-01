@@ -1,0 +1,67 @@
+{
+  "kind": "r03-feasibility-declaration",
+  "schemaVersion": 1,
+  "shortlistRevision": "synthetic-shortlist-v1",
+  "decisionOwner": "synthetic project reviewer",
+  "criteria": "Compare coverage of toy catalog fields, then estimated effort; require access, time, budget, and skills.",
+  "limits": {
+    "days": 10,
+    "budgetUnits": 5,
+    "availableSkills": ["spreadsheet-review"]
+  },
+  "options": [
+    {
+      "id": "toy-catalog",
+      "revision": "toy-catalog-v1",
+      "rank": 3,
+      "rankRationale": "Reviewer ranked this last because it covers fewer toy fields.",
+      "days": 2,
+      "budgetUnits": 0,
+      "requiredSkills": [],
+      "requirements": [],
+      "r04Review": "Define the question for the smallest toy catalog and list the excluded fields."
+    },
+    {
+      "id": "full-catalog",
+      "revision": "full-catalog-v2",
+      "rank": 1,
+      "rankRationale": "Reviewer ranked this first because it covers all proposed toy fields.",
+      "days": 8,
+      "budgetUnits": 4,
+      "requiredSkills": ["spreadsheet-review"],
+      "requirements": [
+        {
+          "id": "full-catalog-read-access",
+          "access": "denied",
+          "reason": "The synthetic custodian denied access to the full catalog for this purpose.",
+          "declaredEvidence": { "source": "synthetic-custodian-note", "revision": "denial-v2" }
+        },
+        {
+          "id": "full-catalog-field-guide",
+          "access": "unknown",
+          "reason": "The synthetic custodian did not confirm whether the field guide could be used.",
+          "declaredEvidence": null
+        }
+      ],
+      "r04Review": "If access is resolved, check whether the full catalog supports the intended unit of analysis."
+    },
+    {
+      "id": "sample-catalog",
+      "revision": "sample-catalog-v3",
+      "rank": 2,
+      "rankRationale": "Reviewer ranked this second because some proposed toy fields are excluded.",
+      "days": 5,
+      "budgetUnits": 2,
+      "requiredSkills": ["spreadsheet-review"],
+      "requirements": [
+        {
+          "id": "sample-catalog-read-access",
+          "access": "granted",
+          "reason": "The declaration cites a synthetic note allowing review of the toy sample only.",
+          "declaredEvidence": { "source": "synthetic-sample-scope-note", "revision": "scope-v3" }
+        }
+      ],
+      "r04Review": "Narrow the question to the sample fields and check that one catalog entry is the intended unit."
+    }
+  ]
+}

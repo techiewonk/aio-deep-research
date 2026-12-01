@@ -1,0 +1,4 @@
+record,amount,eligible
+synthetic-a,12,true
+synthetic-b,,false
+synthetic-c,14,true

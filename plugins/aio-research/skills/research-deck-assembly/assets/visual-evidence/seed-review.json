@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "kind": "human-declared-deck-visual-review",
+  "deckSha256": "b4d09d3304ae41116c038a313ffdfe5ef088c52e4fa4d308afa982c9fdfe5062",
+  "findings": [
+    { "slideId": "intro", "legend": "clear", "numeric": null },
+    { "slideId": "result", "legend": "clipped", "numeric": { "status": "conflict", "ocrText": "42", "reviewedText": "24" } }
+  ]
+}

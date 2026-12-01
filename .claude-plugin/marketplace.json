@@ -1,0 +1,16 @@
+{
+  "name": "aio-research",
+  "description": "Research skills and review roles for planning, evidence, analysis, and publication work.",
+  "owner": {
+    "name": "aio-research contributors"
+  },
+  "plugins": [
+    {
+      "name": "aio-research",
+      "source": "./claude/aio-research",
+      "version": "0.3.0",
+      "description": "Installable skills and workflows for reproducible research, research software, and publication.",
+      "category": "research"
+    }
+  ]
+}

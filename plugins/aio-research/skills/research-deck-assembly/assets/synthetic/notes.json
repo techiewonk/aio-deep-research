@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "kind": "research-deck-notes",
+  "notes": [
+    {
+      "slideId": "intro",
+      "text": "Set expectations for the synthetic example."
+    },
+    {
+      "slideId": "result",
+      "text": "SYNTHETIC-PRIVATE-NOTE-41: not part of the viewing deck."
+    },
+    {
+      "slideId": "close",
+      "text": "Leave time for questions."
+    }
+  ]
+}

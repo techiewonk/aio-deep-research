@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "kind": "synthetic-claim-interpretation",
+  "sourceSha256": "eccf0c88c69c416d172024c80af69c92f5ed9810b0db11060f182b7b1f0af963",
+  "links": {
+    "question": "/question",
+    "design": "/design",
+    "result": "/result",
+    "limitations": "/limitations"
+  },
+  "result": {
+    "contrast": "layout B minus layout A",
+    "estimate": "-4.2",
+    "unit": "seconds",
+    "pairCount": 12,
+    "uncertainty": "No interval was estimated for this descriptive summary."
+  },
+  "claim": {
+    "scope": "descriptive-only",
+    "text": "Across the 12 synthetic pairs, mean completion time was 4.2 seconds lower with layout B (always measured second) than with layout A. No uncertainty interval was estimated."
+  },
+  "rivalDispositions": [
+    {
+      "id": "measurement-order",
+      "link": "/rivals/0",
+      "status": "unresolved",
+      "rationale": "This comparison cannot separate layout from attempt position because there are no B-first sessions. Retain the observed difference without attributing it to layout."
+    }
+  ],
+  "limitations": [
+    "Fixed layout order prevents separating layout from attempt position in this fixture.",
+    "These synthetic sessions do not establish a population effect."
+  ]
+}

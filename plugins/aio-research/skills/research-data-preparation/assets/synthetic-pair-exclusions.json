@@ -1,0 +1,7 @@
+{
+  "kind": "synthetic-pair-exclusion-decision",
+  "schemaVersion": 1,
+  "exclusions": [
+    { "id": "pair-03", "reason": "missing-candidate" }
+  ]
+}

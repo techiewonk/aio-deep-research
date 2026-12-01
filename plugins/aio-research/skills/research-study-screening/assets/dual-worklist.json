@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "kind": "dual-screening-worklist",
+  "protocolRevision": "protocol-v1",
+  "stage": "title-abstract",
+  "records": [
+    {
+      "id": "synthetic-a",
+      "sourceRevision": "abstract-v1",
+      "first": { "reviewerId": "reviewer-a", "protocolRevision": "protocol-v1", "stage": "title-abstract", "sourceRevision": "abstract-v1", "decision": "include", "reason": "Fits the declared population." },
+      "second": { "reviewerId": "reviewer-b", "protocolRevision": "protocol-v1", "stage": "title-abstract", "sourceRevision": "abstract-v1", "decision": "include", "reason": "Population is eligible for full-text review." }
+    },
+    {
+      "id": "synthetic-b",
+      "sourceRevision": "abstract-v1",
+      "first": { "reviewerId": "reviewer-a", "protocolRevision": "protocol-v1", "stage": "title-abstract", "sourceRevision": "abstract-v1", "decision": "exclude", "reason": "The population appears outside the scope." },
+      "second": { "reviewerId": "reviewer-b", "protocolRevision": "protocol-v1", "stage": "title-abstract", "sourceRevision": "abstract-v1", "decision": "include", "reason": "The population description needs full-text review." }
+    }
+  ]
+}

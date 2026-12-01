@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "kind": "synthetic-interpretation-source",
+  "question": "In these 12 fixture sessions, how did mean puzzle completion time differ between the two instruction layouts?",
+  "design": {
+    "scope": "12 paired synthetic puzzle sessions with one timed attempt per layout per session",
+    "measurementOrder": "Every session used layout A first and layout B second. Order was not counterbalanced."
+  },
+  "result": {
+    "contrast": "layout B minus layout A",
+    "estimate": "-4.2",
+    "unit": "seconds",
+    "pairCount": 12,
+    "uncertainty": "No interval was estimated for this descriptive summary."
+  },
+  "rivals": [
+    {
+      "id": "measurement-order",
+      "reason": "Practice on the first attempt could shorten the second attempt; layout and attempt position never varied independently."
+    }
+  ],
+  "limitations": [
+    "Fixed layout order prevents separating layout from attempt position in this fixture.",
+    "These synthetic sessions do not establish a population effect."
+  ]
+}

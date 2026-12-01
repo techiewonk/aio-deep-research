@@ -1,0 +1,17 @@
+{
+  "name": "aio-research",
+  "plugins": [
+    {
+      "name": "aio-research",
+      "source": {
+        "source": "local",
+        "path": "./plugins/aio-research"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Research"
+    }
+  ]
+}

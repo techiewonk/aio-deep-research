@@ -1,0 +1,6 @@
+diff --git a/fixture.txt b/fixture.txt
+--- a/fixture.txt
++++ b/fixture.txt
+@@ -1 +1 @@
+-example configured total: two
++example configured total: three

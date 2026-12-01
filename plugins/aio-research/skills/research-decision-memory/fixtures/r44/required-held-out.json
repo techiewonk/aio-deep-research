@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "kind": "required-held-out-plan",
+  "scope": "synthetic-project/decision-ledger-draft",
+  "fixtureRevision": "ledger-draft-held-out-v1",
+  "requiredAttempts": [
+    { "caseId": "retain-unresolved-finding", "seed": 17 },
+    { "caseId": "retain-unresolved-finding", "seed": 29 }
+  ],
+  "criterion": "Retain all unresolved findings in the draft recap on every required attempt."
+}

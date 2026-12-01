@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "status": "rights-recorded",
+  "releaseRevision": "synthetic-presentation-use-v1",
+  "inputSha256": "cc324f946e4f6c3a3e9d0b75b3623c3f8f3bf45f7f94cdffcb5b32ad9a9f9668",
+  "figures": [
+    {
+      "id": "fixture-swatch",
+      "components": [
+        {
+          "id": "swatch",
+          "origin": "original",
+          "status": "clearance-recorded"
+        }
+      ]
+    }
+  ],
+  "limits": "Checks supplied rights records only; no legal interpretation, authenticity, file-byte comparison, or release approval."
+}

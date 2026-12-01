@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "model": "synthetic-no-model",
+  "runtime": "recorded-fixture-only",
+  "rubricRevision": "ledger-draft-rubric-v1",
+  "fixtureRevision": "ledger-draft-held-out-v1",
+  "baselineRevision": "ledger-draft-v1",
+  "candidateRevision": "ledger-draft-v2-short-recap",
+  "intendedCases": 4,
+  "controlCases": 1,
+  "baseline": {
+    "intendedActivations": 2,
+    "unwantedActivations": 0,
+    "deliverablesPassing": 3,
+    "tokens": 500,
+    "milliseconds": 100
+  },
+  "candidate": {
+    "intendedActivations": 4,
+    "unwantedActivations": 0,
+    "deliverablesPassing": 4,
+    "tokens": 300,
+    "milliseconds": 75
+  },
+  "repeatReliability": [
+    {
+      "kind": "capability",
+      "expectedActivation": true,
+      "recordedAttempts": 1,
+      "cases": 2,
+      "baseline": {
+        "anyPass": 0,
+        "allPass": 0
+      },
+      "candidate": {
+        "anyPass": 2,
+        "allPass": 2
+      }
+    },
+    {
+      "kind": "regression",
+      "expectedActivation": true,
+      "recordedAttempts": 2,
+      "cases": 1,
+      "baseline": {
+        "anyPass": 1,
+        "allPass": 1
+      },
+      "candidate": {
+        "anyPass": 1,
+        "allPass": 0
+      }
+    },
+    {
+      "kind": "regression",
+      "expectedActivation": false,
+      "recordedAttempts": 1,
+      "cases": 1,
+      "baseline": {
+        "anyPass": 1,
+        "allPass": 1
+      },
+      "candidate": {
+        "anyPass": 1,
+        "allPass": 1
+      }
+    }
+  ],
+  "planCoverage": {
+    "missing": [],
+    "unexpected": [],
+    "status": "declared-plan-matches"
+  },
+  "scope": "operator-recorded paired metrics; no plan authentication, model executions or promotion decision"
+}

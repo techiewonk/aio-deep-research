@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "manuscriptRevision": "synthetic-results-draft-v1",
+  "inputSha256": "55d35e8c74eeea0be9e2301dfc51089f21fc36f790346d20bd1facfd084cd3a9",
+  "status": "coverage-recorded",
+  "claims": [
+    {
+      "id": "paired-mean",
+      "claimSha256": "f08bd5386d18987c13d935f150a5444a390989347bf74c0d52cb7aeae39de2e4",
+      "kind": "measured",
+      "status": "recorded-support",
+      "reviews": [
+        {
+          "evidenceId": "paired-result",
+          "reviewerId": "synthetic-reviewer",
+          "judgment": "supports",
+          "status": "current"
+        }
+      ]
+    }
+  ],
+  "evidenceDigests": [
+    {
+      "id": "paired-result",
+      "sha256": "be7a8ce43d8cf386e4b3cdc254edf68e5544d3a5f10cba1f8be89ba6f5988222"
+    }
+  ],
+  "scope": "Recorded review consistency only; no independent entailment, authority or submission check."
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "independent-unit-precision-declaration",
+  "schemaVersion": 1,
+  "protocolRevision": "synthetic-precision-v1",
+  "outcome": "Mean unit score (synthetic points)",
+  "independentUnit": "Synthetic participant",
+  "measurementsPerUnit": "4",
+  "unitSummary": "Mean of the four readings from a participant",
+  "plannedSd": "3",
+  "sdBasis": "Synthetic SD of the participant means; no empirical source",
+  "targetHalfWidth": "1",
+  "criticalMultiplier": "2",
+  "multiplierBasis": "Synthetic fixed multiplier for a symmetric planning interval",
+  "plannedAttrition": { "numerator": "0", "denominator": "1" },
+  "recruitmentCap": "36"
+}

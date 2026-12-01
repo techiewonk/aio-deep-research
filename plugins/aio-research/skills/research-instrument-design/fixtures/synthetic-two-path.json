@@ -1,0 +1,47 @@
+{
+  "kind": "synthetic-measurement",
+  "schemaVersion": 1,
+  "instrument": {
+    "id": "shape-card-check",
+    "revision": "1.0.0",
+    "items": [
+      {
+        "id": "shape",
+        "construct": "shape-recognition",
+        "prompt": "Card A shows a triangle. Does it show a triangle?",
+        "appliesOn": "all",
+        "answerKey": true
+      },
+      {
+        "id": "count",
+        "construct": "shape-counting",
+        "prompt": "Card B shows two circles. Does it show three circles?",
+        "appliesOn": "all",
+        "answerKey": false
+      },
+      {
+        "id": "match",
+        "construct": "shape-comparison",
+        "prompt": "Cards A and B show a triangle and circles, respectively. Do they show the same kind of shape?",
+        "appliesOn": "extended",
+        "answerKey": false
+      }
+    ]
+  },
+  "plannedScore": {
+    "id": "shape-card-proportion-correct",
+    "rule": "correct-over-applicable"
+  },
+  "cases": [
+    {
+      "path": "base",
+      "answers": { "shape": true, "count": true },
+      "recordedScore": { "numerator": 1, "denominator": 2 }
+    },
+    {
+      "path": "extended",
+      "answers": { "shape": true, "count": true, "match": false },
+      "recordedScore": { "numerator": 2, "denominator": 3 }
+    }
+  ]
+}

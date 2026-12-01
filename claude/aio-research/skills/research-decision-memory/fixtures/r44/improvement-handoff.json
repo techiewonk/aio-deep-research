@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "kind": "research-improvement-handoff",
+  "scope": "synthetic-project/decision-ledger-draft",
+  "recordedBy": "synthetic-project-steward",
+  "recordedOn": "2026-11-29",
+  "retainedDecision": {
+    "id": "synthetic-ledger-draft-method",
+    "revision": 1,
+    "methodRevision": "ledger-draft-v1",
+    "name": "prior-decision.json",
+    "sha256": "27ee5bebb740a657c8149dd26e3ce81cc439e3d1fd7dfd84e6f12ffbd1f69e44"
+  },
+  "evaluatedChange": {
+    "baselineRevision": "ledger-draft-v1",
+    "candidateRevision": "ledger-draft-v2-short-recap",
+    "fixtureRevision": "ledger-draft-held-out-v1",
+    "rubricRevision": "ledger-draft-rubric-v1"
+  },
+  "evidence": {
+    "requiredPlan": {
+      "name": "required-held-out.json",
+      "sha256": "3d25a5c93e7737f242f6eb8ce24efd25ae6de8d47532ee7ff2e7ef498e13652c"
+    },
+    "scoredTrials": {
+      "name": "scored-trials.json",
+      "sha256": "cf6a658f9bebefe0504a185f8a955379945fe302c43594e72fc21ecc61b5fc74"
+    },
+    "comparisonReceipt": {
+      "name": "comparison-receipt.json",
+      "sha256": "656e4f1cc0e8c890b050eaea5260782e45a1042a6df504e123065a8430f5f7b9"
+    }
+  },
+  "requiredRegressions": [
+    {
+      "caseId": "retain-unresolved-finding",
+      "seed": 17,
+      "baselinePassed": true,
+      "candidatePassed": false
+    }
+  ],
+  "recommendation": "no-promotion",
+  "supersedes": null,
+  "lesson": "More passing deliverables and lower recorded cost do not justify losing an unresolved finding on a required held-out attempt.",
+  "nextReview": "If revised, record a new candidate revision and recheck every required held-out attempt before reconsidering.",
+  "limits": "Synthetic local evidence only; no model execution, promotion, live authorization, or global memory write."
+}

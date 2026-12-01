@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "caseId": "synthetic-campus-shuttle",
+  "revision": "shuttle-excerpts-v1",
+  "excerpts": [
+    {
+      "id": "late-shuttle",
+      "sourceId": "synthetic-interview-01",
+      "locator": "interview 01, turn 04",
+      "text": "The board said 8:10. I waited through two posted times and walked to the library. Now I don't plan around what the board says."
+    },
+    {
+      "id": "flexible-trip",
+      "sourceId": "synthetic-interview-02",
+      "locator": "interview 02, turn 06",
+      "text": "I took the shuttle to the library too. I had no fixed start time, so I read at the stop until the bus came and still made the trip."
+    }
+  ],
+  "readings": [
+    {
+      "id": "delay-frustration",
+      "excerptId": "late-shuttle",
+      "interpretation": "The delay was frustrating enough for the rider to abandon the wait."
+    },
+    {
+      "id": "timetable-distrust",
+      "excerptId": "late-shuttle",
+      "interpretation": "The mismatch undermined the rider's trust in the timetable as a planning aid."
+    }
+  ],
+  "counterexample": {
+    "id": "successful-flexible-trip",
+    "excerptId": "flexible-trip",
+    "observation": "A student with a flexible schedule completed the same library trip by shuttle."
+  }
+}
