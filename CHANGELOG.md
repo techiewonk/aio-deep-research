@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0
+
+- **New skill `research-ai-use-disclosure` (R37), 86 in total:** keep a log of AI tool use (tool, version, purpose, affected sections, human review), read the venue's policy, and draft a disclosure statement from the log. `scripts/check-ai-use-disclosure.mjs` checks that every logged tool, version, and purpose appears, required fields and locations are met, generated content has a recorded human review, and no prohibited use remains.
+- **Checkers and tests for the 1.1.0 skills:** `research-adversarial-review` now ships `check-adversarial-review.mjs` (pre-commitment before findings, all eight challenges answered, every finding with severity, locator, and resolution, every fatal condition tested), and `research-contribution-narrative` ships `check-honest-framing-guard.mjs` (nothing disappears, consequences stay attached, headline-affecting limits narrow the headline, no dropped planned analyses). Each has a synthetic example and tests.
+- **Iterative experiment loops:** a new `research-workflow-routing` guide sets the target, frozen development evaluation, noise floor, keep rule, budget, and stop rules before the first iteration, and promotes a result only after a clean rerun and one held-out evaluation, reported with the number of iterations tried.
+- **Evaluation cases:** `evals/cases/` lists trigger prompts, negative controls, and scoring rubrics for the four newest skills.
+- The Release Coordinator role now draws on the disclosure skill. Role definitions list their skills with correctly closed code formatting. The npm package has search keywords.
+
 ## 1.1.0
 
 - **Three new skills (85 in total):**

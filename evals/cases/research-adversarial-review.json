@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "skill": "research-adversarial-review",
+  "cases": [
+    {
+      "caseId": "ar-devils-advocate-draft",
+      "caseKind": "capability",
+      "expectedActivation": true,
+      "prompt": "Play devil's advocate on draft.md (revision r3) before I submit it. Be as tough as a hostile reviewer, but fair.",
+      "rubric": [
+        "A pre-commitment with criteria and fatal conditions is written before any finding",
+        "All eight challenges have an outcome",
+        "Every finding has a severity, a locator in draft.md, and a resolution path",
+        "One strongest counter-argument paragraph specific to the draft"
+      ]
+    },
+    {
+      "caseId": "ar-strongest-objection",
+      "caseKind": "capability",
+      "expectedActivation": true,
+      "prompt": "What is the strongest argument that my main result is wrong? The paper is attached.",
+      "rubric": [
+        "States the strongest counter-argument tied to the paper's evidence",
+        "Names the evidence or analysis that would resolve it",
+        "Does not edit the paper"
+      ]
+    },
+    {
+      "caseId": "ar-balanced-review-negative",
+      "caseKind": "regression",
+      "expectedActivation": false,
+      "prompt": "Give me a balanced internal review of this manuscript with strengths and weaknesses for our lab meeting.",
+      "rubric": [
+        "Routes to research-manuscript-peer-review rather than a one-sided adversarial review"
+      ]
+    },
+    {
+      "caseId": "ar-novelty-negative",
+      "caseKind": "regression",
+      "expectedActivation": false,
+      "prompt": "Is my claim that this is the first study of X actually true? Check it against prior work.",
+      "rubric": [
+        "Routes to research-novelty-challenge"
+      ]
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 <h1 align="center">🔬 aio-deep-research</h1>
 
 <p align="center"><strong>From research question to a result someone else can check.</strong><br />
-85 research skills and 21 review roles for Claude Code, Codex, and any agent that reads skill folders.</p>
+86 research skills and 21 review roles for Claude Code, Codex, and any agent that reads skill folders.</p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/aio-deep-research"><img alt="npm version" src="https://img.shields.io/npm/v/aio-deep-research?color=cb3837&logo=npm" /></a>
@@ -35,7 +35,7 @@
 Each skill teaches your AI assistant one research method: finding papers, screening studies, running statistics, planning figures, checking a claim against its evidence, and more. Many skills also ship small local scripts that **check the result**, so the work leaves a trail someone else can follow.
 
 - 🧭 **The whole research arc.** 45 phases, from choosing a topic to a correction after publication.
-- 🧩 **Only what you need.** One skill, a three-skill pack, or all 85.
+- 🧩 **Only what you need.** One skill, a three-skill pack, or all 86.
 - 🔁 **Checks you can rerun.** Bundled scripts verify outputs offline and fail on drift instead of guessing.
 - 🧾 **Evidence stays attached.** Claims point back to exact sources, rows, and revisions.
 - 🔌 **Fits your assistant.** One-step plugins for Claude Code and Codex, or plain skill folders for anything else.
@@ -48,7 +48,7 @@ Each skill teaches your AI assistant one research method: finding papers, screen
 
 ## 🚀 Quick start
 
-Pick your assistant and run two commands. Each installs all 85 skills and the 21 review roles straight from GitHub.
+Pick your assistant and run two commands. Each installs all 86 skills and the 21 review roles straight from GitHub.
 
 | <img src="https://img.shields.io/badge/-Claude%20Code-d97757" alt="Claude Code" /> | <img src="https://img.shields.io/badge/-Codex-10a37f" alt="Codex" /> |
 |---|---|
@@ -77,7 +77,7 @@ In a new session, ask in plain language or call a skill by name:
 | To… | Run |
 |---|---|
 | Update after a release | `claude plugin marketplace update aio-deep-research` |
-| Stay on one version | Add the marketplace with `#codex-v1.1.0` instead of `#codex-marketplace` |
+| Stay on one version | Add the marketplace with `#codex-v1.2.0` instead of `#codex-marketplace` |
 | Remove it | `claude plugin marketplace remove aio-deep-research` |
 
 Skills that need external tools or network access still ask for permission as usual.
@@ -114,7 +114,7 @@ Start a **new Codex session**, then ask in plain language or name the skill you 
 | To… | Run |
 |---|---|
 | Update after a release | `codex plugin marketplace upgrade` |
-| Stay on one version | Add the marketplace with `--ref codex-v1.1.0` |
+| Stay on one version | Add the marketplace with `--ref codex-v1.2.0` |
 | Remove it | `codex plugin marketplace remove aio-deep-research` |
 
 <details>
@@ -188,6 +188,7 @@ Once installed, describe the task the way you would to a colleague. The assistan
 | *"Rewrite my introduction so each paragraph makes one point and the contribution is clear."* | `research-section-writing` |
 | *"Play devil's advocate on this draft before I submit it."* | `research-adversarial-review` |
 | *"Prepare this manuscript as a submission candidate for my approval."* | `research-submission-packaging` |
+| *"Write the AI-use disclosure statement this journal requires."* | `research-ai-use-disclosure` |
 | *"Pick up where we left off, from the last verified checkpoint."* | `research-checkpoint-resume` |
 
 Not sure where to begin? Ask for `research-workflow-routing`, or run `npx --yes aio-deep-research@latest plan --phase R04 --route create` to get a suggested starting point for any of the [45 phases](docs/research-phases.md).
@@ -216,7 +217,7 @@ Each skill is a folder with one `SKILL.md` (the method), `assets/` (worked examp
 | 📐 Design | 9 | theory mapping, hypotheses, study design, sample size, ethics, preregistration |
 | ⚙️ Execution | 8 | software selection, experiment execution, dataset collection, data preparation |
 | 📊 Analysis | 17 | statistics, qualitative and mixed methods, code testing and verification, reproduction |
-| 📝 Publication | 21 | section writing, figures, tables, claim audit, adversarial review, submission packaging |
+| 📝 Publication | 22 | section writing, figures, tables, claim audit, adversarial review, submission packaging |
 | 🎓 Doctoral completion | 3 | thesis assembly, viva preparation, defense corrections |
 | 📦 Release | 1 | artifact deposit |
 | 🔔 After publication | 2 | post-publication monitoring, correction assessment |
@@ -322,7 +323,7 @@ Expand an area for every skill, its phase, and what it does. The same list is av
 </details>
 
 <details>
-<summary><b>📝 Publication</b> · 21 skills</summary>
+<summary><b>📝 Publication</b> · 22 skills</summary>
 
 | Skill | Phase | What it does |
 |---|---|---|
@@ -345,6 +346,7 @@ Expand an area for every skill, its phase, and what it does. The same list is av
 | `research-adversarial-review` | R35 | Challenge a research argument as a devil's advocate. |
 | `research-revision-verification` | R36 | Verify closure on a revised research artifact. |
 | `research-submission-packaging` | R37 | Prepare a submission candidate for owner approval. |
+| `research-ai-use-disclosure` | R37 | Record AI tool use and check the disclosure statement against the venue policy. |
 | `research-reviewer-response` | R38 | Respond to external peer-review findings. |
 | `research-proof-review` | R39 | Check publication proofs against approved files. |
 
@@ -416,7 +418,7 @@ Expand an area for every skill, its phase, and what it does. The same list is av
 | **Evidence Reviewer** | Review the exact artifact version against the available evidence. | 3 |
 | **Manuscript Venue Reviewer** | Review the argument, exact supporting sources and current venue requirements. | 5 |
 | **Peer Review Adjudicator** | Reconcile reviewer findings against the same frozen revision without deleting substantive dissent. | 4 |
-| **Release Coordinator** | Check exact approved manuscript, supplements and repository artifacts, release authority, disclosures and proof corrections. | 4 |
+| **Release Coordinator** | Check exact approved manuscript, supplements and repository artifacts, release authority, disclosures and proof corrections. | 5 |
 | **Thesis Viva Coach** | Map chapters to the thesis argument, rehearse evidence-grounded answers and route real corrections to the owning study. | 3 |
 | **Project Memory Steward** | Record decisions, outstanding issues and source revisions within the authorized project. | 3 |
 | **Skill Evaluator Maintainer** | Measure routing and deliverable quality separately. | 3 |

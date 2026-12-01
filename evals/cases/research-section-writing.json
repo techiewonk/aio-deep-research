@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "skill": "research-section-writing",
+  "cases": [
+    {
+      "caseId": "sw-rewrite-introduction",
+      "caseKind": "capability",
+      "expectedActivation": true,
+      "prompt": "Rewrite my introduction so each paragraph makes one point and the contribution is clear. Use only the numbers in results.json.",
+      "rubric": [
+        "States the section job in one sentence",
+        "Gives a paragraph plan before the rewrite",
+        "Every paragraph starts with its point",
+        "No number differs from results.json"
+      ]
+    },
+    {
+      "caseId": "sw-related-work-structure",
+      "caseKind": "capability",
+      "expectedActivation": true,
+      "prompt": "My related work section is a list of papers one after another. Restructure it.",
+      "rubric": [
+        "Groups work by idea or approach, not by paper",
+        "Each group ends with how this paper differs",
+        "Keeps the closest competing work"
+      ]
+    },
+    {
+      "caseId": "sw-claim-check-negative",
+      "caseKind": "regression",
+      "expectedActivation": false,
+      "prompt": "Check that every number in my results section matches results.json.",
+      "rubric": [
+        "Routes to research-claim-audit"
+      ]
+    }
+  ]
+}

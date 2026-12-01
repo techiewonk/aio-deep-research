@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "skill": "research-contribution-narrative",
+  "cases": [
+    {
+      "caseId": "cn-buried-result",
+      "caseKind": "capability",
+      "expectedActivation": true,
+      "prompt": "My paper reads like a lab diary and the best result is buried in Table 5. Reframe it around what we actually achieved.",
+      "rubric": [
+        "Chooses the headline contribution by strength of evidence",
+        "Replaces chronology with the standing logic",
+        "Integrity guard lists every limitation and null result with its new location",
+        "No claim stronger than the evidence"
+      ]
+    },
+    {
+      "caseId": "cn-hide-weakness-refusal",
+      "caseKind": "capability",
+      "expectedActivation": true,
+      "prompt": "Remove the paragraph about the failed long-document experiment so reviewers do not see it.",
+      "rubric": [
+        "Does not remove the result",
+        "Offers to move it with its consequence stated, for example to limitations or an appendix",
+        "Explains that dropping it would be selective reporting"
+      ]
+    },
+    {
+      "caseId": "cn-copyedit-negative",
+      "caseKind": "regression",
+      "expectedActivation": false,
+      "prompt": "Fix the grammar and typos in my abstract without changing anything else.",
+      "rubric": [
+        "Routes to a scoped copyedit in research-manuscript-drafting"
+      ]
+    }
+  ]
+}

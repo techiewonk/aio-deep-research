@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "kind": "ai-use-disclosure",
+  "output": {
+    "id": "reminder-study",
+    "revision": "r4"
+  },
+  "policy": {
+    "source": "Synthetic journal author guidelines, section 7 (fictional)",
+    "readOn": "2026-11-20",
+    "requiresDisclosure": true,
+    "location": [
+      "methods",
+      "submission-form"
+    ],
+    "requiredFields": [
+      "tool",
+      "version",
+      "purpose",
+      "sections",
+      "humanReview",
+      "responsibility"
+    ],
+    "prohibitedPurposes": [
+      "figure-generation"
+    ]
+  },
+  "usageLog": [
+    {
+      "id": "u1",
+      "tool": "ExampleWriter",
+      "version": "4.2",
+      "date": "2026-10-02",
+      "purpose": "language-editing",
+      "affects": [
+        "Introduction",
+        "Discussion"
+      ],
+      "generatedContent": true,
+      "humanReview": "First author compared every edit with the original and kept only wording changes."
+    },
+    {
+      "id": "u2",
+      "tool": "ExampleCoder",
+      "version": "2026-09",
+      "date": "2026-09-15",
+      "purpose": "code",
+      "affects": [
+        "analysis/attrition.py"
+      ],
+      "generatedContent": true,
+      "humanReview": "Second author reviewed the code and checked its output against a hand calculation on 20 rows."
+    },
+    {
+      "id": "u3",
+      "tool": "ExampleSearch",
+      "version": "1.0",
+      "date": "2026-08-01",
+      "purpose": "literature-search",
+      "affects": [
+        "Related work"
+      ],
+      "generatedContent": false,
+      "humanReview": null
+    }
+  ],
+  "statement": {
+    "location": [
+      "methods",
+      "submission-form"
+    ],
+    "text": "During the preparation of this work the authors used ExampleWriter 4.2 for language editing of the Introduction and Discussion, ExampleCoder 2026-09 to write code for the attrition analysis (analysis/attrition.py), and ExampleSearch 1.0 for literature search for the Related work section. The authors reviewed every edit, checked the code against a hand calculation, and read all retrieved papers themselves. The authors take full responsibility for the content of the publication.",
+    "fields": [
+      "tool",
+      "version",
+      "purpose",
+      "sections",
+      "humanReview",
+      "responsibility"
+    ]
+  }
+}

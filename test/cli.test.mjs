@@ -31,7 +31,7 @@ test("catalog lists and validates shipped skills", () => {
     "research-figure-audit", "research-supplement-packaging", "research-study-screening", "research-evidence-extraction", "research-model-training",
   ]);
   assert.deepEqual([...new Set(entries.map(item => item.phase))].sort(), Array.from({ length: 45 }, (_, i) => `R${String(i).padStart(2, "0")}`));
-  assert.equal(entries.length, 85);
+  assert.equal(entries.length, 86);
   assert.ok(entries.some(entry => entry.id === "research-run-comparison" && entry.phase === "R27"));
   assert.equal(entries.find(entry => entry.id === "research-deck-assembly")?.phase, "R33");
   const evidenceIndex = entries.at(-1);
@@ -43,7 +43,7 @@ test("catalog lists and validates shipped skills", () => {
   assert.equal(run("list", "--agents", "--packs").status, 1);
   const check = run("validate");
   assert.equal(check.status, 0, check.stderr);
-  assert.match(check.stdout, /85 skill bundles and 21 role definitions/);
+  assert.match(check.stdout, /86 skill bundles and 21 role definitions/);
 });
 
 test("lists exact pack membership in both formats", () => {

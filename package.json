@@ -1,7 +1,21 @@
 {
   "name": "aio-deep-research",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Installable skills and workflows for reproducible research, research software, and publication.",
+  "keywords": [
+    "research",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "reproducibility",
+    "literature-review",
+    "systematic-review",
+    "statistics",
+    "academic-writing",
+    "peer-review",
+    "research-methods",
+    "phd"
+  ],
   "type": "module",
   "license": "Apache-2.0",
   "engines": {

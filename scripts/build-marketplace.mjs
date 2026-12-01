@@ -258,7 +258,7 @@ const findIcon = root => [root, ownRoot].map(base => join(base, "docs", "media",
 export const codexInterface = {
   displayName: "AIO Deep Research",
   shortDescription: "Research methods with checks",
-  longDescription: "85 research skills and 21 review roles that take a project from research question to a result someone else can check: literature search and screening, evidence extraction, study design, statistics, qualitative and mixed methods, figures and tables, claim checks, manuscripts, submissions, and theses. Each skill is a written method with worked examples, and many include small local scripts that check the output offline. Evidence keeps exact sources, locators, and revisions. The plugin never calls an AI model, collects no data, and makes no network requests on its own.",
+  longDescription: "86 research skills and 21 review roles that take a project from research question to a result someone else can check: literature search and screening, evidence extraction, study design, statistics, qualitative and mixed methods, figures and tables, claim checks, manuscripts, submissions, and theses. Each skill is a written method with worked examples, and many include small local scripts that check the output offline. Evidence keeps exact sources, locators, and revisions. The plugin never calls an AI model, collects no data, and makes no network requests on its own.",
   developerName: "aio-deep-research contributors",
   category: "Education & Research",
   capabilities: ["Read", "Write"],

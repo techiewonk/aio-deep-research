@@ -327,6 +327,11 @@
       "summary": "Prepare a submission candidate for owner approval."
     },
     {
+      "id": "research-ai-use-disclosure",
+      "phase": "R37",
+      "summary": "Record AI tool use and check the disclosure statement against the venue policy."
+    },
+    {
       "id": "research-reviewer-response",
       "phase": "R38",
       "summary": "Respond to external peer-review findings."

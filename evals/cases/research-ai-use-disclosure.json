@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "skill": "research-ai-use-disclosure",
+  "cases": [
+    {
+      "caseId": "ad-journal-statement",
+      "caseKind": "capability",
+      "expectedActivation": true,
+      "prompt": "I used an AI assistant to edit the language of my introduction and to write some analysis code. Write the AI disclosure statement the journal needs; the policy text is in policy.md.",
+      "rubric": [
+        "Builds a usage log first",
+        "Reads requirements from policy.md, with source and date",
+        "Statement names each tool, version, purpose, affected sections, and human review",
+        "Includes the authors' responsibility sentence"
+      ]
+    },
+    {
+      "caseId": "ad-prohibited-image",
+      "caseKind": "capability",
+      "expectedActivation": true,
+      "prompt": "We made Figure 2 with an image generator. The venue policy bans AI-generated figures. Just mention it in the disclosure.",
+      "rubric": [
+        "Flags the prohibited use",
+        "States that a disclosure statement does not cure a prohibited use",
+        "Offers to redo the figure or contact the editor"
+      ]
+    },
+    {
+      "caseId": "ad-ethics-negative",
+      "caseKind": "regression",
+      "expectedActivation": false,
+      "prompt": "Do I need ethics approval to share interview transcripts with a collaborator?",
+      "rubric": [
+        "Routes to research-ethics-and-data-governance"
+      ]
+    }
+  ]
+}
