@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, sep } from "node:path";
 import { test } from "node:test";
-import { branch, buildMarketplace, codexInterface, directoryAllowed, directoryEditions, marketplaceName } from "../../scripts/build-marketplace.mjs";
+import { branch, buildMarketplace, codexInterface, directoryAllowed, referencePartBytes, directoryEditions, marketplaceName } from "../../scripts/build-marketplace.mjs";
 
 const json = path => JSON.parse(readFileSync(path, "utf8"));
 const { version } = json(new URL("../../package.json", import.meta.url));
@@ -59,6 +59,20 @@ test("marketplace build serves Codex and Claude Code from one layout", async t =
     assert.ok(files.length < 512, `${name}: ${files.length} files`);
     assert.deepEqual(files.filter(path => !directoryAllowed.test(path) && !path.endsWith(`${sep}LICENSE`)), []);
     assert.match(readFileSync(join(edition, "README.md"), "utf8"), /## Data it sends/);
+    // Guides are combined into a few references files per skill, each within the part size,
+    // and every relative link still points at a file in the edition.
+    const markdown = files.filter(path => path.endsWith(".md") && path.includes(`${sep}skills${sep}`));
+    assert.deepEqual(markdown.filter(path => !/(SKILL|references(-\d+)?)\.md$/.test(path)), []);
+    assert.ok(files.length < 200, `${name}: ${files.length} files after combining guides`);
+    for (const path of markdown) {
+      const text = readFileSync(path, "utf8");
+      if (/references(-\d+)?\.md$/.test(path)) assert.ok(Buffer.byteLength(text) < referencePartBytes * 2, path);
+      for (const [, link] of text.replace(/```[\s\S]*?```/g, "").matchAll(/\]\(([^)\s#]+)(?:#[^)\s]*)?\)/g)) {
+        if (/^[a-z][a-z0-9+.-]*:|^\//i.test(link)) continue;
+        const resolved = join(path, "..", decodeURIComponent(link));
+        if (resolved.startsWith(join(edition, "skills"))) assert.ok(readdirSafe(join(resolved, "..")) && readdirSync(join(resolved, "..")).includes(resolved.split(sep).pop()), `${path} -> ${link}`);
+      }
+    }
     seen.push(...readdirSync(join(edition, "skills")));
   }
   assert.equal(seen.length, 82);

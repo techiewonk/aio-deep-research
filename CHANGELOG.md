@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.5
+
+- The guides-only Claude directory editions now combine each skill's guides into one or two `references.md` files, each under about 96 KB, with an anchor per guide. Planning drops from 384 to 92 files, Analysis from 350 to 63, and Publishing from 301 to 77, so the directory's policy review can read every file. No guide is removed. Links between guides point to the combined files, and links to scripts that these editions do not ship now open the full project on GitHub.
+- The npm package and the full Claude Code and Codex plugins keep one file per guide.
+
 ## 1.0.4
 
 - Two guides are reworded so the Claude directory's scanner no longer mistakes example text for commands: the figure-audit regression guide spells out its A/B/C pass and fail history in words, and the submission-packaging accessibility guide uses an example image name that is not a file in the plugin. The methods are unchanged.

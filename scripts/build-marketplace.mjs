@@ -119,23 +119,111 @@ Open an issue at https://github.com/techiewonk/aio-deep-research/issues. License
 `;
 }
 
+export const referencePartBytes = 96 * 1024;
+
+// Directory editions combine each skill's Markdown guides into a few references files so the
+// directory's policy review can read every file. Keys are "skill/relative/path"; SKILL.md and
+// non-Markdown files keep their paths. Links between files are rewritten to the new locations.
+export function combineGuides(files) {
+  const posix = { dirname: p => p.includes("/") ? p.slice(0, p.lastIndexOf("/")) : "", };
+  const normalize = parts => parts.reduce((out, part) => part === ".." ? (out.length && out.at(-1) !== ".." ? out.slice(0, -1) : [...out, ".."]) : part === "." || part === "" ? out : [...out, part], []);
+  const resolvePath = (fromDir, link) => normalize([...fromDir.split("/"), ...link.split("/")]).join("/");
+  const relativePath = (fromDir, to) => {
+    const from = fromDir ? fromDir.split("/") : [], dest = to.split("/");
+    let i = 0;
+    while (i < from.length && i < dest.length - 1 && from[i] === dest[i]) i += 1;
+    return [...Array(from.length - i).fill(".."), ...dest.slice(i)].join("/") || dest.at(-1);
+  };
+  const isGuide = path => path.endsWith(".md") && !path.endsWith("/SKILL.md");
+  const location = new Map(); // old path -> { path, anchor }
+  const parts = new Map(); // new path -> [old guide paths]
+  const bySkill = new Map();
+  for (const path of [...files.keys()].sort()) {
+    if (!isGuide(path)) continue;
+    const skill = path.split("/")[0];
+    if (!bySkill.has(skill)) bySkill.set(skill, []);
+    bySkill.get(skill).push(path);
+  }
+  for (const [skill, guides] of bySkill) {
+    let index = 1, size = 0;
+    for (const guide of guides) {
+      const bytes = files.get(guide).length;
+      if (size && size + bytes > referencePartBytes) { index += 1; size = 0; }
+      size += bytes;
+      const part = `${skill}/${index === 1 ? "references.md" : `references-${index}.md`}`;
+      const anchor = guide.split("/").slice(1).join("-").replace(/^assets-/, "").replace(/\.md$/, "");
+      location.set(guide, { path: part, anchor });
+      if (!parts.has(part)) parts.set(part, []);
+      parts.get(part).push(guide);
+    }
+  }
+  const rewrite = (text, oldPath, newPath) => {
+    let fenced = false;
+    return text.split("\n").map(line => {
+      if (/^\s*(```|~~~)/.test(line)) { fenced = !fenced; return line; }
+      if (fenced) return line;
+      return line.replace(/\]\(([^)\s]+)\)/g, (match, link) => {
+        if (/^[a-z][a-z0-9+.-]*:|^#|^\//i.test(link)) return match;
+        const [rawPath, hash] = link.split("#");
+        const resolved = resolvePath(posix.dirname(oldPath), decodeURIComponent(rawPath));
+        const moved = location.get(resolved);
+        if (!moved && !files.has(resolved)) {
+          // Not in this edition (a script, or another edition's skill): link to the full project.
+          const fullPath = normalize(["skills", ...resolved.split("/")]).join("/");
+          return `](${projectUrl}/blob/main/${fullPath}${hash ? `#${hash}` : ""})`;
+        }
+        const destination = moved ? moved.path : resolved;
+        let next = relativePath(posix.dirname(newPath), destination);
+        if (destination === newPath) next = "";
+        const fragment = hash ?? moved?.anchor;
+        return `](${next}${fragment ? `#${fragment}` : ""})`;
+      });
+    }).join("\n");
+  };
+  const demote = text => {
+    let fenced = false;
+    return text.split("\n").map(line => {
+      if (/^\s*(```|~~~)/.test(line)) { fenced = !fenced; return line; }
+      return !fenced && /^#{1,5} /.test(line) ? `#${line}` : line;
+    }).join("\n");
+  };
+  const output = new Map();
+  for (const [path, bytes] of files) {
+    if (isGuide(path)) continue;
+    output.set(path, path.endsWith(".md") ? Buffer.from(rewrite(bytes.toString("utf8"), path, path)) : bytes);
+  }
+  for (const [part, guides] of parts) {
+    const skill = part.split("/")[0];
+    const sections = guides.map(guide => {
+      const body = rewrite(files.get(guide).toString("utf8"), guide, part).trimEnd();
+      return `<a id="${location.get(guide).anchor}"></a>\n\n${demote(body)}\n`;
+    });
+    output.set(part, Buffer.from(`# ${skill} references\n\nWorked examples and method guides for the ${skill} skill, combined into one file for this edition. Each section starts at its own anchor.\n\n${sections.join("\n")}`));
+  }
+  return output;
+}
+
 // Build one guides-only edition from the Claude Code plugin build: its areas' skills, allowed file types only, no scripts.
 async function buildDirectoryEdition(edition, root, claudeBuild, destination, { version, areas }) {
   const target = join(destination, "directory", edition.name);
   const skills = join(claudeBuild, "skills");
   const groups = new Map(edition.areas.filter(area => areas.has(area)).map(area => [area, areas.get(area)]));
   const ids = new Set([...groups.values()].flat().map(skill => skill.id));
-  let kept = 0;
+  const files = new Map();
   for (const file of await walkFiles(skills)) {
     if (!ids.has(relative(skills, file).split(/[\\/]/)[0])) continue;
     if (!directoryAllowed.test(file)) continue;
     const bytes = await readFile(file);
     if (bytes.subarray(0, 2).toString() === "#!") continue;
-    const out = join(target, "skills", relative(skills, file));
+    files.set(relative(skills, file).replaceAll("\\", "/"), bytes);
+  }
+  const output = combineGuides(files);
+  for (const [path, bytes] of output) {
+    const out = join(target, "skills", ...path.split("/"));
     await mkdir(dirname(out), { recursive: true });
     await writeFile(out, bytes);
-    kept += 1;
   }
+  const kept = output.size;
   for (const skill of await readdir(join(target, "skills"))) {
     await appendFile(join(target, "skills", skill, "SKILL.md"), `\n---\n\n*${edition.displayName} is a guides-only edition. Scripts named in this guide ship in the full aio-deep-research plugin; see https://github.com/techiewonk/aio-deep-research#readme.*\n`);
   }
