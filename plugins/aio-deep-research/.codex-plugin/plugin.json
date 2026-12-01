@@ -1,6 +1,42 @@
 {
   "name": "aio-deep-research",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Versioned workflows for reproducible research.",
-  "skills": "./skills/"
+  "skills": "./skills/",
+  "author": {
+    "name": "aio-deep-research contributors",
+    "url": "https://github.com/techiewonk/aio-deep-research"
+  },
+  "homepage": "https://github.com/techiewonk/aio-deep-research#readme",
+  "repository": "https://github.com/techiewonk/aio-deep-research",
+  "license": "Apache-2.0",
+  "keywords": [
+    "research",
+    "literature review",
+    "statistics",
+    "reproducibility",
+    "academic writing"
+  ],
+  "interface": {
+    "displayName": "AIO Deep Research",
+    "shortDescription": "Research methods with checks",
+    "longDescription": "82 research skills and 21 review roles that take a project from research question to a result someone else can check: literature search and screening, evidence extraction, study design, statistics, qualitative and mixed methods, figures and tables, claim checks, manuscripts, submissions, and theses. Each skill is a written method with worked examples, and many include small local scripts that check the output offline. Evidence keeps exact sources, locators, and revisions. The plugin never calls an AI model, collects no data, and makes no network requests on its own.",
+    "developerName": "aio-deep-research contributors",
+    "category": "Education & Research",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/techiewonk/aio-deep-research#readme",
+    "privacyPolicyURL": "https://github.com/techiewonk/aio-deep-research/blob/main/PRIVACY.md",
+    "supportURL": "https://github.com/techiewonk/aio-deep-research/issues",
+    "defaultPrompt": [
+      "Screen these abstracts against my inclusion criteria and give me reconciled flow counts.",
+      "Run the planned analysis on data.csv and report estimates with uncertainty.",
+      "Check every number in my results section against results.json."
+    ],
+    "brandColor": "#4338CA",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
 }
