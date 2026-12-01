@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "r44-synthetic-ledger-improvement",
+  "revision": 1,
+  "phase": "R44",
+  "route": "review",
+  "objective": "Review the exact synthetic ledger-draft change and preserve the prior scoped decision if a required regression is recorded.",
+  "outputs": [
+    { "name": "prior-decision.json", "sha256": "27ee5bebb740a657c8149dd26e3ce81cc439e3d1fd7dfd84e6f12ffbd1f69e44" },
+    { "name": "required-held-out.json", "sha256": "3d25a5c93e7737f242f6eb8ce24efd25ae6de8d47532ee7ff2e7ef498e13652c" },
+    { "name": "scored-trials.json", "sha256": "cf6a658f9bebefe0504a185f8a955379945fe302c43594e72fc21ecc61b5fc74" },
+    { "name": "comparison-receipt.json", "sha256": "656e4f1cc0e8c890b050eaea5260782e45a1042a6df504e123065a8430f5f7b9" },
+    { "name": "improvement-handoff.json", "sha256": "fb6bb83d656eb3d3fbd5b6b9568bf28c8c8f7185d2f52155c51be5b78ddd464a" }
+  ],
+  "openFindings": ["retain-unresolved-finding (seed 17): baseline passed, candidate failed."]
+}

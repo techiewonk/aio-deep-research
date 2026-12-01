@@ -16,6 +16,8 @@ Request, evidence already held, workflow stage, constraints and decision authori
 3. list reusable artifacts and one next deliverable.
 4. mark unknown data access rather than assuming it.
 
+For continuation from a permitted local checkpoint, use `node memory/checkpoint.mjs resume WORKSPACE CHECKPOINT WORKLIST` from the package root. Treat a stale dependency as a revalidation request to its owner. Record only the next eligible handoff for review; this command does not approve or start it.
+
 ## Handoff
 
 Intake brief with work boundary, applicable stages and unresolved decisions. Identify exact sources or revisions, observed checks, assumptions and unresolved limitations. Label proposed or unperformed actions rather than claiming they happened.
@@ -23,3 +25,7 @@ Intake brief with work boundary, applicable stages and unresolved decisions. Ide
 ## Acceptance check
 
 A reviewer can locate the existing evidence and identify the next action without treating the brief as approval. If the check fails, return to the stage that owns the source artifact and keep the finding open.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

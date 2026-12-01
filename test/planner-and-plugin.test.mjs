@@ -29,6 +29,7 @@ test("every research phase has all four read-only planner entry routes", async (
   assert.equal(review.status, 0, review.stderr);
   const plan = JSON.parse(review.stdout);
   assert.ok(plan.packagedSkillIds.includes("research-flow-diagrams"));
+  assert.ok(plan.packagedSkillIds.includes("research-deck-assembly"));
   assert.equal(plan.title, "Figures, tables and supplements");
   assert.deepEqual(plan.candidateSteps, ["Plan figures", "generate tables and plots", "make flow diagrams and schematics",
     "create conceptual imagery when useful", "audit and package"]);

@@ -42,6 +42,18 @@ Pack membership lives in `catalog/`, not in duplicate skill folders. Install man
 
 Each folder has a `SKILL.md` with a precise trigger, required inputs, decision steps, outputs and observable acceptance checks. Add `references/` for substantial method detail, `assets/` for templates a skill genuinely fills, and `scripts/` for repeatable deterministic work. Keep standalone use viable. The full loop adds shared handoff records for continuation or review.
 
+## Runtime boundaries
+
+The toolkit owns research methods, versioned handoffs, and bounded checks. It does not try to become a general document, identity-matching, or statistics runtime.
+
+| Capability | Supported boundary | Not bundled or automated |
+|---|---|---|
+| PDF evidence | Extract native text from a permitted local PDF with explicitly selected tools. Accept separately reviewed OCR text with original-source and page provenance; keep unavailable pages unresolved. | An OCR engine, automatic OCR dispatch, and claims that a missing extraction means the page is blank. |
+| Bibliographic identity | Reconcile exact identifiers conservatively and carry reviewed record-to-report and report-to-study links into screening. | Unattended fuzzy merges, silent version substitution, or automatic eligibility decisions. |
+| Statistical inference | Document the design and assumptions, accept results from a separately verified analysis, and run bounded synthetic demonstrations tied to exact outputs. | A general estimator library or automatic inference for arbitrary data. |
+
+A broader execution adapter requires explicit configuration, a real acceptance fixture, and clear evidence and permission boundaries. It must not change default installation or turn missing evidence into a passing check.
+
 ## Shared records
 
 | Record | Key fields |

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "kind": "search-export",
+  "protocolRevision": "synthetic-protocol-v1",
+  "queries": [
+    {
+      "id": "synthetic-reviewed",
+      "provider": "local synthetic index",
+      "query": "synthetic topic sample",
+      "filters": "document type: fixture",
+      "executedOn": "2025-01-15",
+      "status": "complete",
+      "totalKind": "exact",
+      "reportedTotal": 2,
+      "expectedIds": ["known-fixture-b"],
+      "pages": [{"number": 1, "hasMore": true, "recordIds": ["known-fixture-a"]}, {"number": 2, "hasMore": false, "recordIds": ["known-fixture-b"]}]
+    },
+    {
+      "id": "synthetic-empty",
+      "provider": "local synthetic index",
+      "query": "synthetic no-match topic",
+      "filters": "",
+      "executedOn": "2025-01-15",
+      "status": "complete",
+      "totalKind": "exact",
+      "reportedTotal": 0,
+      "expectedIds": [],
+      "pages": [{"number": 1, "hasMore": false, "recordIds": []}]
+    }
+  ]
+}

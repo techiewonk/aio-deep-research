@@ -23,3 +23,7 @@ Prediction-to-measure or proposition-to-evidence map. Identify exact sources or 
 ## Acceptance check
 
 Each hypothesis is testable with the declared evidence, or explicitly marked as not yet testable. If the check fails, return to the stage that owns the source artifact and keep the finding open.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

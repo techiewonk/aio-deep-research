@@ -3,29 +3,41 @@
 <p align="center"><strong>From research question to a result someone else can check.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/techiewonk/aio-research/releases/tag/v0.1.0">Download 0.1.0</a> ·
+  <a href="https://github.com/techiewonk/aio-research/releases/latest">Download the latest release</a> ·
   <a href="docs/research-phases.md">Explore the 45 phases</a> ·
   <a href="examples/synthetic-experiment/README.md">Run the pilot</a> ·
   <a href="docs/host-compatibility.md">Set up a plugin</a>
 </p>
 
-**45 research phases · 79 skill bundles · 21 portable roles · Node.js 22+**
+**45 research phases · 82 skill bundles in the current catalog · 21 portable roles · Node.js 22+**
 
 `aio-research` helps researchers plan work, preserve evidence, and verify what they produce. Start with one skill, choose a pack, or follow a complete workflow. Some skills are guidance; others include runnable local helpers. An installed skill is not a claim that an experiment ran or a conclusion was verified.
 
-**Plan → Test → Implement → Review → Verify → Remember → Improve**
+**Run the study → Trace the result → Check the claim**
+
+<p align="center">
+  <img src="docs/media/research-pilot.gif" width="920" alt="Four scenes show which skill scripts run the study, produce statistics and visuals, check the claim, and verify all five artifacts." />
+</p>
+
+The demo plays once and labels each output with the skill script that actually produced it. It uses a synthetic fixture and does not invoke an AI agent or model.
 
 Use the stages that fit the task. A review begins with the exact artifact and evidence; a resumption begins with the last verified checkpoint. Neither needs to start from scratch.
 
 ## Quick start
 
-### Use the GitHub release
-
-Download `aio-research-0.1.0.tgz` and its checksum from the [GitHub release](https://github.com/techiewonk/aio-research/releases/tag/v0.1.0). Verify the checksum, then run these commands from the folder containing the archive:
+With Node.js 22+, list the packs from the current stable npm release:
 
 ```sh
-npx --offline --yes --package ./aio-research-0.1.0.tgz -- aio-research list --packs
-npx --offline --yes --package ./aio-research-0.1.0.tgz -- aio-research install --project . --dry-run
+npx --yes aio-research@latest list --packs
+```
+
+### Use the GitHub release
+
+Download the tarball and its checksum from the [GitHub Releases page](https://github.com/techiewonk/aio-research/releases). Verify the checksum, then run these commands from the download folder, replacing `VERSION` with the exact version in the filename:
+
+```sh
+npx --offline --yes --package ./aio-research-VERSION.tgz -- aio-research list --packs
+npx --offline --yes --package ./aio-research-VERSION.tgz -- aio-research install --project . --dry-run
 ```
 
 Replace `.` with your existing project path. Remove `--dry-run` when the preview shows the intended destination. The tarball is distributed through GitHub Releases; these commands do not depend on an npm registry release.
@@ -56,14 +68,15 @@ node examples/synthetic-experiment/pilot.mjs run ../aio-pilot-output
 node examples/synthetic-experiment/pilot.mjs verify ../aio-pilot-output
 ```
 
-| Handoff | Artifact | What it preserves |
+| Handoff | Artifact | Skill that supplies the script |
 |---|---|---|
-| Run | `run.json` | Protocol, input and runner digests, and the observed result |
-| Analyze | `results.json` | Recalculated estimates, units, and the exact source revision |
-| Render | `table.csv` and `plot.svg` | Two outputs tied to the same results ledger |
-| State and check | `claim.json` | A descriptive claim and its exact evidence locators |
+| Run the experiment | `run.json` | `research-experiment-execution` |
+| Calculate statistics | `results.json` | `research-statistical-analysis` |
+| Render the table | `table.csv` | `research-statistical-tables` |
+| Render the plot | `plot.svg` | `research-statistical-plots` |
+| Write and check the claim | `claim.json` | `research-claim-audit` |
 
-The verify command regenerates all five artifacts and refuses discrepancies. It is a reproducibility check for the fixture, not independent scientific approval. See the [pilot workflow cards](workflows/pilot-workflows.md) for failure and return paths.
+The CLI reports these handoffs in `skillRuns` and reports the separate claim check in `claimCheck`. Verification reruns the same scripts and rejects any of the five files that differ. It is a reproducibility check for the fixture, not independent scientific approval or a test of host skill activation. See the [pilot workflow cards](workflows/pilot-workflows.md) for failure and return paths.
 
 ## Use it in your host
 
@@ -85,7 +98,11 @@ The builder selects the starter pack unless you specify another. Use `--all --wi
 | See what runs today and what remains planned | [Delivery plan](docs/delivery-plan.md) · [Repository design](docs/repository-design.md) |
 | Review release procedures | [GitHub releases](docs/github-release.md) · [npm releases](docs/npm-release.md) |
 
-## Verify a change
+## Contribute and verify
+
+Keep changes scoped to a research phase, skill, or executable helper. Include the exact input, expected result, and a failure case when changing behavior. For docs, check commands against the current CLI and keep private research material out of the repository.
+
+Run these checks before sharing a change:
 
 ```sh
 npm test
@@ -95,5 +112,9 @@ npm pack --dry-run --ignore-scripts --json | node scripts/check-package.mjs
 ```
 
 The checks cover workflow behavior, skill and role definitions, repository links, and package contents. CI runs on Windows, macOS, and Ubuntu with Node 22 and 24. The release workflow checks the tag and exact archive separately.
+
+### Regenerate the demo
+
+With Node.js and Python with Pillow available, run `python -I scripts/render-pilot-demo.py --scratch <temporary-directory>` from the checkout. Use an existing disposable directory. The script runs the synthetic fixture, checks the CLI's reported skill runs against the catalog, and renders the verified handoffs into `docs/media/research-pilot.gif`. It does not download data or install a provider. The renderer is a development tool, not a runtime dependency.
 
 [Apache-2.0](LICENSE) · [Distribution notice](NOTICE)

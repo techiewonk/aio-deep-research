@@ -1,0 +1,17 @@
+# Held registry and scope comparison
+
+Use the local checker to inspect a small, saved JSON fixture **before** making a reconciliation, deletion, or zero-count claim. Run `node skills/research-dataset-collection/scripts/check-held-registry-and-scope-comparison.mjs <retained-sha256>` from the repository root with the fixture bytes on standard input. Use a trusted, preinstalled Node.js 22 or newer. Record the SHA-256 when retaining the fixture; do not refresh the pin when checking a changed file. The checker reads at most 64 KiB and makes no requests.
+
+The envelope is `{"schemaVersion":1,"kind":"…","data":…}`. These examples show the `data` shapes and what to expect. Field and date locators are JSON Pointers into the exact pinned input (starting at `/data`). A missing field has no value pointer: the receipt names its existing parent and the expected, unresolved path instead.
+
+| `kind` | Synthetic case | Expected result |
+| --- | --- | --- |
+| `totals` | Two entries shaped as `{"scope":{"measure":"journeys","unit":"trips","population":"east-loop","grain":"zone-total","period":"2025-06"},"cell":{"status":"public","value":31}}`. Compare with a public 29 at the same scope, a public 29 at a different scope, or a `{"status":"suppressed"}` cell. | Same-scope public totals return a difference of 2 (left minus right). A mismatch in any scope dimension or a suppressed cell returns no comparison. Do not back-calculate a suppressed value. |
+| `registry` | `[ {"id":"birch","stats":{}}, {"id":"ash","stats":{"visits":null}}, {"id":"elm","stats":{"visits":0}} ]` | Omitted (`/data/0/stats` exists, `visits` does not); null at `/data/1/stats/visits`; observed zero at `/data/2/stats/visits`. |
+| `changes` | An object with `before` and `after` snapshots, each with `retrievedOn`, `coverage`, and `records` in the registry shape. A complete snapshot has `alder:3` and `cedar:6`; a later partial page has only `alder:5`. | Only the `alder` field change is verified from the two captured values; `cedar` is unresolved, not removed or zero. |
+| `metrics` | `{"sourceId":"saved-public-bulletin","record":{"popularityRank":4,"modeledUses":73,"model":"panel-v2"}}` | Preserve observed `popularityRank` and modeled `modeledUses` under their raw keys and pointers, with the model label and its pointer. A rank is not a count. |
+| `attempts` | An array of attempts with `retrievedOn`, `status`, and `records`. A `matched` attempt retrieved on `2025-07-09` contains `[{"id":"beech","asOf":"2025-07-01","visits":0}]`. `no-match`, `failed`, and `partial` attempts have empty `records` in this fixture. | The matched record preserves July 1, the raw zero, and both pointers. Each other attempt has its own status and no observation. An empty partial or failed attempt is not a confirmed no-match. |
+
+A valid receipt binds results to the input SHA-256; a withheld `totals` comparison still emits a receipt and exits 1. Invalid or stale input exits 1 without a receipt. This is a check of local bytes and declared scope, not source authentication, proof of remote coverage, or a general registry parser. No browser is needed.
+
+For revision selection and parent/component overlap, use the existing `scripts/check-recorded-extract-group.mjs` with a saved worklist and a pinned group request. Keep the observation window separate from retrieval date. Selecting two revisions of a record, selecting a parent and an included component, or selecting from denied or incomplete coverage withholds aggregation. The gate does not compute totals.

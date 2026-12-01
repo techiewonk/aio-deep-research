@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "caseId": "synthetic-campus-shuttle",
+  "evidenceRevision": "shuttle-excerpts-v1",
+  "memoRevision": "shuttle-memo-v1",
+  "approach": "reflexive-thematic-analysis",
+  "readings": [
+    {
+      "id": "delay-frustration",
+      "position": "As a commuter who tracks waiting time, analyst A first noticed the rider's decision to stop waiting.",
+      "link": { "excerptId": "late-shuttle", "locator": "interview 01, turn 04" }
+    },
+    {
+      "id": "timetable-distrust",
+      "position": "As a former trip planner, analyst B attended to the change in how the rider uses the timetable.",
+      "link": { "excerptId": "late-shuttle", "locator": "interview 01, turn 04" }
+    }
+  ],
+  "negativeCases": [
+    {
+      "id": "successful-flexible-trip",
+      "implication": "The same trip still worked with no fixed arrival time, so delay alone does not explain whether the shuttle was usable.",
+      "link": { "excerptId": "flexible-trip", "locator": "interview 02, turn 06" }
+    }
+  ],
+  "theme": {
+    "decision": "narrowed",
+    "statement": "For riders who plan around posted times, a missed shuttle can make the timetable less useful for planning.",
+    "rationale": "Narrow the initial reading that delays make the shuttle unusable. Preserve frustration with the wait and loss of trust in the timetable as distinct readings; the flexible trip shows why usability should not be generalized from the first excerpt."
+  }
+}

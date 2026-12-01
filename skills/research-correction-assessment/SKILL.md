@@ -23,3 +23,7 @@ Impact record and versioned correction proposal. Identify exact sources or revis
 ## Acceptance check
 
 The proposal identifies exact affected outputs and preserves both prior and corrected evidence. If the check fails, return to the stage that owns the source artifact and keep the finding open.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

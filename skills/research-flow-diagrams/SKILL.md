@@ -14,3 +14,7 @@ node scripts/serial-flow.mjs screening-ledger.json > study-flow.mmd
 ```
 
 Keep the exact ledger and source diagram, inspect the rendered output, and return mismatches to the ledger owner. Multi-arm flows, process-only diagrams and format conversion are not implemented by this helper.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

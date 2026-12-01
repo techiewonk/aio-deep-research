@@ -4,7 +4,7 @@ The npm release uses the exact tarball from the matching GitHub Release. Stable 
 
 ## Verify the archive before publishing
 
-Download `aio-research-0.1.0.tgz` and its checksum from the [GitHub release](https://github.com/techiewonk/aio-research/releases/tag/v0.1.0). Verify the SHA-256 and confirm the tag points to the reviewed source. The package checks and synthetic pilot must pass against the exact tarball. Keep source-only research records and private data out of the archive. Do not regenerate different bytes for npm.
+Download `aio-research-VERSION.tgz` and its checksum from the [matching GitHub release](https://github.com/techiewonk/aio-research/releases), using the exact release version. Verify the SHA-256 and confirm the tag points to the reviewed source. The package checks and synthetic pilot must pass against the exact tarball. Keep source-only research records and private data out of the archive. Do not regenerate different bytes for npm.
 
 ## First npm publication
 

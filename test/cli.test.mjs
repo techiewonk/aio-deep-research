@@ -31,14 +31,19 @@ test("catalog lists and validates shipped skills", () => {
     "research-figure-audit", "research-supplement-packaging", "research-study-screening", "research-evidence-extraction", "research-model-training",
   ]);
   assert.deepEqual([...new Set(entries.map(item => item.phase))].sort(), Array.from({ length: 45 }, (_, i) => `R${String(i).padStart(2, "0")}`));
-  assert.equal(entries.length, 79);
+  assert.equal(entries.length, 82);
+  assert.ok(entries.some(entry => entry.id === "research-run-comparison" && entry.phase === "R27"));
+  assert.equal(entries.find(entry => entry.id === "research-deck-assembly")?.phase, "R33");
+  const evidenceIndex = entries.at(-1);
+  assert.equal(evidenceIndex.id, "research-evidence-index");
+  assert.equal(evidenceIndex.phase, "R44");
   const agents = run("list", "--agents", "--json");
   assert.equal(agents.status, 0, agents.stderr);
   assert.equal(JSON.parse(agents.stdout).length, 21);
   assert.equal(run("list", "--agents", "--packs").status, 1);
   const check = run("validate");
   assert.equal(check.status, 0, check.stderr);
-  assert.match(check.stdout, /79 skill bundles and 21 role definitions/);
+  assert.match(check.stdout, /82 skill bundles and 21 role definitions/);
 });
 
 test("lists exact pack membership in both formats", () => {
@@ -70,8 +75,59 @@ test("engineering pack previews, installs only replacement skill files, and refu
   assert.equal(installed.status, 0, installed.stderr);
   const directory = join(project, ".agents", "skills");
   assert.deepEqual(await readdir(directory), [...engineering].sort());
+  const engineeringFiles = {
+    'research-software-selection': [
+      'assets/option-scorecard-sensitivity.md', 'scripts/check-option-scorecard-sensitivity.mjs',
+      'assets/scorecard-gates-and-preferences.md', 'scripts/check-scorecard-gates-and-preferences.mjs',
+      'assets/migration-metadata-parity-hold.md',
+      'assets/version-matched-debug-evidence.md', 'scripts/check-version-matched-debug-evidence.mjs',
+      'assets/compute-cost-crossover-fixture.md', 'scripts/check-compute-cost-crossover-fixture.mjs',
+      'assets/software-adoption-and-suitability.md', 'scripts/check-software-adoption-and-suitability.mjs',
+      'assets/pinned-api-stored-response-and-reuse-evidence.md', 'scripts/check-pinned-api-stored-response-and-reuse-evidence.mjs',
+      'assets/software-selection-readiness-and-reference-fixtures.md', 'scripts/check-software-selection-readiness-and-reference-fixtures.mjs',
+      'assets/scoped-capability-and-adoption-receipts.md', 'scripts/check-scoped-capability-and-adoption-receipts.mjs',
+      'assets/verified-fragment-fixtures.md',
+    ],
+    'research-code-testing': [
+      'assets/owned-test-gate-coverage.md', 'scripts/check-owned-test-gate-coverage.mjs',
+      'assets/revision-bound-test-gate-history.md', 'scripts/check-revision-bound-test-gate-history.mjs',
+      'assets/test-boundary-substitution-coverage.md', 'scripts/check-test-boundary-substitution-coverage.mjs',
+      'assets/weighted-batch-state-replay.md', 'scripts/check-weighted-batch-state-replay.mjs',
+      'assets/mobile-empty-state-and-caution.md', 'scripts/check-mobile-empty-state-and-caution.mjs',
+      'assets/mobile-keyboard-observed-proof.md', 'assets/verified-fragment-fixtures.md',
+      'assets/property-mutant-and-worker-fault-checks.md', 'assets/migration-rollback-and-assertion-replay.md',
+      'assets/anomaly-replay-and-browser-handoff.md', 'scripts/check-anomaly-replay-and-browser-handoff.mjs',
+      'assets/testing-rules-and-execution-receipts.md', 'scripts/check-testing-rules-and-execution-receipts.mjs',
+      'assets/change-compatibility-and-suite-audit.md', 'scripts/check-change-compatibility-and-suite-audit.mjs',
+      'assets/stateful-replay-fault-matrix-and-port-contract.md',
+      'assets/native-observed-narrow-report.md',
+      'assets/native-observed-survey-navigation.md', 'scripts/check-native-observed-survey-navigation.mjs',
+    ],
+    'research-code-verification': [
+      'assets/residual-and-conditioning-evidence.md',
+      'assets/convergence-and-sensitivity-cases.md',
+      'assets/numerical-reference-and-identification.md',
+      'assets/fixed-grid-convergence-control.md',
+      'assets/convergence-and-notebook-preflight-replay.md', 'scripts/check-convergence-and-notebook-preflight-replay.mjs',
+      'assets/driven-journey-coverage-and-run-log-evidence.md', 'scripts/check-driven-journey-coverage-and-run-log-evidence.mjs',
+      'assets/pinned-log-and-interchange-replay.md', 'scripts/check-pinned-log-and-interchange-replay.mjs',
+      'assets/offline-verification-receipts.md', 'scripts/check-offline-verification-receipts.mjs',
+      'assets/research-code-handoff-audit.md', 'scripts/check-research-code-handoff-audit.mjs',
+      'assets/failure-diagnosis-and-numerical-controls.md', 'scripts/check-failure-diagnosis-and-numerical-controls.mjs',
+      'assets/verified-fragment-fixtures.md',
+      'scripts/check-convergence-and-sensitivity-cases.mjs',
+      'scripts/check-numerical-reference-and-identification.mjs',
+    ],
+  };
   for (const id of engineering) {
-    assert.deepEqual(await readdir(join(directory, id)), ["SKILL.md"]);
+    const files = ['SKILL.md', ...engineeringFiles[id]];
+    const directories = [...new Set(files.filter(file => file.includes('/')).map(file => file.split('/')[0]))];
+    const actual = (await readdir(join(directory, id), { recursive: true })).map(file => file.replaceAll('\\', '/'));
+    assert.deepEqual(actual.sort(), [...files, ...directories].sort());
+    for (const file of files) {
+      assert.deepEqual(await readFile(join(directory, id, file)),
+        await readFile(new URL(`../skills/${id}/${file}`, import.meta.url)));
+    }
   }
   const retry = run(...args);
   assert.equal(retry.status, 1);

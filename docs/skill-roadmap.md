@@ -69,6 +69,8 @@ The local foundation packages three `starter` skills (paper retrieval, statistic
 | R33.06 | `research-conceptual-illustrations` | Runnable labeled three-panel SVG with brief and renderer digests. General image generation and empirical imagery are outside this tool. |
 | R33.07 | `research-figure-audit` | Runnable exact-byte audit for exports, source files and captions; semantic, visual and accessibility review remain explicit human checks. |
 | R33.08 | `research-supplement-packaging` | Runnable local staging with reviewed file hashes, requirements revision and receipt. Venue assessment and submission are not automated. |
+| R33.09 | [`research-deck-assembly`](../skills/research-deck-assembly/SKILL.md) | Individually selectable local assembly from reviewed inputs. Check slide content, source links and readability before sharing; assembly is not independent evidence review. |
+| R44 | [`research-evidence-index`](../skills/research-evidence-index/SKILL.md) | Opt-in, read-only linkage of versioned evidence already on hand. Query recorded links within a defined scope at a historical point. The index does not infer relationships, grant approval, or require a graph service. |
 
 The [delivery plan](delivery-plan.md) tracks full capability coverage and the order in which proposed bundles earn release status. The [subphase map](research-subphases.md#experiment-statistics-and-figure-skill-boundaries) owns the detailed IDs.
 

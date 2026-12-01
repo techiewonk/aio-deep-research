@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "kind": "unit-worklist",
+  "workflowRevision": "synthetic-workflow-v1",
+  "units": [
+    { "id": "scope", "revision": "scope-v1", "state": "pending", "requiresApproval": true, "dependsOn": [] },
+    { "id": "extract", "revision": "extract-v1", "state": "pending", "requiresApproval": false, "dependsOn": ["scope"] },
+    { "id": "inventory", "revision": "inventory-v1", "state": "pending", "requiresApproval": false, "dependsOn": [] }
+  ]
+}

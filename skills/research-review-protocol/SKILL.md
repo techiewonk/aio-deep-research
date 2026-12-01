@@ -20,6 +20,24 @@ Review question, candidate review types, databases, resources and decision owner
 
 Versioned review protocol and amendment rules. Identify exact sources or revisions, observed checks, assumptions and unresolved limitations. Label proposed or unperformed actions rather than claiming they happened.
 
+### Carry an amendment into screening
+
+Preserve the frozen protocol and its original judgments. Record the date, old and new eligibility wording, reason, decision owner and disposition, and which screening records or other downstream work must be revisited. Bind the new worklist to the SHA-256 of the amended protocol's exact bytes. Keep the source revision and screening stage unchanged when only the protocol changes. Obtain new judgments under the amended protocol; do not relabel old judgments with the new digest. Keep affected records pending until both judgments are current and any disagreement is adjudicated.
+
+From the repository root, run the offline synthetic exercise (Node.js, no other dependencies):
+
+```sh
+node --test test/research-study-screening/scripts/review-pairs.test.mjs
+```
+
+The fixture includes known inclusion and exclusion cases and a boundary abstract about archived kiosk logs. The existing screening-pair checker routes the original disagreement to adjudication. After the eligibility clarification, the old pair and a pair with only one renewed judgment both yield `pending` (`review-context-stale`). Two fresh judgments yield `include` at title/abstract screening, not final study inclusion.
+
+The fixture's dated amendment and reviewer IDs are declarations. The test verifies revision binding and checker behavior for this case, not approval, identity, reviewer independence, the completeness of the affected-record list, or scientific validity.
+
 ## Acceptance check
 
 Two reviewers can apply eligibility to the same cases; disagreement has an adjudication path. If the check fails, return to the stage that owns the source artifact and keep the finding open.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

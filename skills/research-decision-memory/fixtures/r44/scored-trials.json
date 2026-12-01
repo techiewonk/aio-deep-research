@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "model": "synthetic-no-model",
+  "runtime": "recorded-fixture-only",
+  "rubricRevision": "ledger-draft-rubric-v1",
+  "fixtureRevision": "ledger-draft-held-out-v1",
+  "baselineRevision": "ledger-draft-v1",
+  "candidateRevision": "ledger-draft-v2-short-recap",
+  "plannedAttempts": [
+    { "caseId": "normal-summary", "seed": 1 },
+    { "caseId": "multi-entry-summary", "seed": 2 },
+    { "caseId": "retain-unresolved-finding", "seed": 17 },
+    { "caseId": "retain-unresolved-finding", "seed": 29 },
+    { "caseId": "unrelated-task", "seed": 3 }
+  ],
+  "trials": [
+    { "caseId": "normal-summary", "seed": 1, "caseKind": "capability", "expectedActivation": true,
+      "baseline": { "activated": false, "passed": false, "tokens": 100, "milliseconds": 20 },
+      "candidate": { "activated": true, "passed": true, "tokens": 60, "milliseconds": 15 } },
+    { "caseId": "multi-entry-summary", "seed": 2, "caseKind": "capability", "expectedActivation": true,
+      "baseline": { "activated": false, "passed": false, "tokens": 100, "milliseconds": 20 },
+      "candidate": { "activated": true, "passed": true, "tokens": 60, "milliseconds": 15 } },
+    { "caseId": "retain-unresolved-finding", "seed": 17, "caseKind": "regression", "expectedActivation": true,
+      "baseline": { "activated": true, "passed": true, "tokens": 100, "milliseconds": 20 },
+      "candidate": { "activated": true, "passed": false, "tokens": 60, "milliseconds": 15 } },
+    { "caseId": "retain-unresolved-finding", "seed": 29, "caseKind": "regression", "expectedActivation": true,
+      "baseline": { "activated": true, "passed": true, "tokens": 100, "milliseconds": 20 },
+      "candidate": { "activated": true, "passed": true, "tokens": 60, "milliseconds": 15 } },
+    { "caseId": "unrelated-task", "seed": 3, "caseKind": "regression", "expectedActivation": false,
+      "baseline": { "activated": false, "passed": true, "tokens": 100, "milliseconds": 20 },
+      "candidate": { "activated": false, "passed": true, "tokens": 60, "milliseconds": 15 } }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "evidenceSha256": "6ca0daccda8968834a8fbc46f169dc5d1fbda47de9c99b6c11d729b8d7b37688",
+  "decisions": [
+    {
+      "issue": "keyboard-blocker", "version": "v1", "ownerRole": "accessibility-review",
+      "rationale": "Review first because the reported keyboard failure prevents export, even though only one toy participant reported it. Other groups' experience with this issue is unknown.",
+      "proposal": "Investigate restoring keyboard focus in the export dialog.",
+      "nextCheck": "Compare blocked exports over eligible keyboard-only export attempts on v1 and the proposed build using the same tasks. Keep open without comparable follow-up; reopen if the blocker recurs."
+    },
+    {
+      "issue": "export-label", "version": "v1", "ownerRole": "export-maintenance",
+      "rationale": "Two confirmed units request clearer wording; the contrary report says the label was already clear. Treat the confusion as context-specific, not universal.",
+      "proposal": "Try clearer export wording before committing to a change.",
+      "nextCheck": "Compare wrong-option choices over eligible export tasks with and without the new wording. Keep open if follow-up is absent or not comparable."
+    },
+    {
+      "issue": "view-mode", "version": "v1", "ownerRole": "interface-review",
+      "rationale": "Supporting reports and a contrary report point to different preferences, not a universal need.",
+      "proposal": "Review a reversible display preference.",
+      "nextCheck": "Check whether the optional setting is discoverable without disrupting the default view."
+    },
+    {
+      "issue": "export-label", "version": "v2", "ownerRole": "export-maintenance",
+      "rationale": "Keep the v2 report separate; neither a shared cause nor a shared fix is established.",
+      "proposal": "Review the wording in v2 independently.",
+      "nextCheck": "Repeat the reported task on v2 before deciding whether to test any wording change."
+    }
+  ]
+}

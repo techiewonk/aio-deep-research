@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    { "id": "export-a", "title": "Synthetic cohort", "year": 2024, "version": "v1", "doi": "10.99999/Demo-A", "pmid": "123" },
+    { "id": "export-b", "title": "Synthetic cohort", "year": 2024, "version": "v1", "doi": "doi:10.99999/demo-a" },
+    { "id": "conflict-a", "title": "Synthetic review", "year": 2024, "version": "v1", "doi": "10.99999/demo-b", "pmid": "456" },
+    { "id": "conflict-b", "title": "Synthetic review", "year": 2024, "version": "v1", "doi": "10.99999/demo-c", "pmid": "456" },
+    { "id": "title-only", "title": "synthetic review", "year": 2024, "version": "unspecified" },
+    { "id": "draft", "title": "Synthetic versioned work", "year": 2024, "version": "v1", "doi": "10.99999/demo-d" },
+    { "id": "update", "title": "Synthetic versioned work", "year": 2024, "version": "v2", "doi": "10.99999/demo-d" }
+  ]
+}

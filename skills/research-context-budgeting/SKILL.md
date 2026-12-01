@@ -24,3 +24,7 @@ Context plan and evidence pointer list. Identify exact sources or revisions, obs
 ## Acceptance check
 
 A no-skill or full-context comparison checks whether important evidence was lost. If the check fails, return to the stage that owns the source artifact and keep the finding open.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

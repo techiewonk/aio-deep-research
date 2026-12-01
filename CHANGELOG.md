@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0
+
+- New optional skill bundle: evidence index. The catalog now includes 82 skills and 21 roles across 45 research phases; default packs are unchanged.
+- Every bundled guide, checker and fixture is now named for what it does. Numbered and hash-suffixed files were renamed, and files that only forwarded to another module or guide were removed in favor of the file they pointed to.
+- **Breaking for direct file imports:** code or commands that referenced a numbered or hash-suffixed path under `skills/` (for example `scripts/check-bundle-<hash>.mjs`) must use the descriptive name. Skill IDs, the CLI and installed packs are unchanged.
+- Source-checkout tests now mirror the skill layout (`test/<skill>/scripts/<checker>.test.mjs` and `test/<skill>/assets/<guide>.test.mjs`).
+- Bounded figure receipts are read from nonblocking stdin, and release fixtures use portable temporary paths across runner platforms.
+
+## 0.2.0
+
+- Two new optional skill bundles: run comparison and evidence-linked deck assembly. The catalog now includes 81 skills and 21 roles across 45 research phases; default packs are unchanged.
+- Reconcile held search exports, bibliographic identities, and title/abstract and full-text screening before counting included studies. Expanded local bibliography and evidence checks preserve exact locators and keep missing or ambiguous records open.
+- Replay a second synthetic pilot with an exact paired randomization test under a stated hypothetical assignment. Its table and plot both trace to the same inference ledger and reject changed evidence.
+- Add local, revision-bound checks for scoped manuscript edits, independent reviews, dataset lineage, numerical diagnostics, figure exports, and submission packages. Optional native tools run only in explicitly selected synthetic exercises.
+- Build an offline viewing deck from reviewed local inputs, with presenter notes stored separately. The deck helper does not run OCR, certify accessibility, or authorize sharing.
+
 ## 0.1.0
 
 First stable release of aio-research.

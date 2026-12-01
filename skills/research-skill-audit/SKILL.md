@@ -23,3 +23,7 @@ Catalog audit record with migration decisions. Identify exact sources or revisio
 ## Acceptance check
 
 No skill is cleared just because it has a valid file or popular upstream source. If the check fails, return to the stage that owns the source artifact and keep the finding open.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

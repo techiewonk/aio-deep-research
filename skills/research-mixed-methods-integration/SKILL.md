@@ -23,3 +23,7 @@ Joint display and integration memo. Identify exact sources or revisions, observe
 ## Acceptance check
 
 Combined claims preserve each strand's limits and do not imply alignment of incompatible units. If the check fails, return to the stage that owns the source artifact and keep the finding open.
+
+## Additional local fixture replays
+
+Use the [integration design and joint-display guide](assets/integration-design-and-joint-display-replays.md) for the design memo, prospective sampling, and ways to document disagreement at review. See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

@@ -1,0 +1,36 @@
+{
+  "kind": "conceptual-model-comparison",
+  "schemaVersion": 1,
+  "question": "In this toy card-sorting task, what accounts for a practiced sorter with a checklist finishing in under 60 seconds?",
+  "observable": "Elapsed time from the first card to the last correctly sorted card: under-60s for <60 seconds, at-least-60s otherwise.",
+  "observation": {
+    "sourceKind": "synthetic",
+    "sourceId": "toy-sort-log",
+    "sourceRevision": "v1",
+    "locator": "row T1 (excerpt embedded in this record)",
+    "excerpt": "T1 | 3 prior practice rounds | checklist visible | 52 seconds",
+    "condition": "Checklist visible after three practice rounds; fixed card set and timing rule.",
+    "outcome": "under-60s",
+    "evidenceLimits": [
+      "One invented row records checklist availability and prior practice together; it cannot separate their contributions.",
+      "There is no observed no-checklist row, replication, or basis for generalization."
+    ]
+  },
+  "contrastCondition": "Checklist absent after the same three practice rounds; same card set and timing rule.",
+  "accounts": [
+    {
+      "id": "checklist-guidance",
+      "mechanism": "The visible checklist makes the next sorting step easy to retrieve, reducing pauses.",
+      "assumption": "Three practice rounds alone leave enough pauses to reach or exceed 60 seconds without the checklist.",
+      "observationPrediction": "under-60s",
+      "contrastPrediction": "at-least-60s"
+    },
+    {
+      "id": "practice-fluency",
+      "mechanism": "Repeated sorting makes the sequence familiar, reducing pauses without an external cue.",
+      "assumption": "Three practice rounds are sufficient for a finish under 60 seconds without consulting a checklist.",
+      "observationPrediction": "under-60s",
+      "contrastPrediction": "under-60s"
+    }
+  ]
+}
