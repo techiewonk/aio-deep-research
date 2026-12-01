@@ -1,6 +1,8 @@
 name: Package checks
 on:
   push:
+    branches-ignore: [codex-marketplace]
+    tags-ignore: ['codex-v*']
   pull_request:
 permissions:
   contents: read

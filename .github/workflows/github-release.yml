@@ -184,6 +184,21 @@ jobs:
             --verify-tag "${flags[@]}" --title "aio-research $RELEASE_TAG" \
             --notes "Verified archive and SHA-256 checksum. See the changelog in the tagged source. npm publication is a separate step."
 
+  dispatch-marketplace:
+    needs: [resolve, publish]
+    if: needs.resolve.outputs.channel == 'latest'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch the plugin marketplace workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.resolve.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gh workflow run marketplace.yml --repo "$GITHUB_REPOSITORY" --ref main -f "tag=$RELEASE_TAG"
+
   dispatch-npm:
     needs: [resolve, publish]
     if: vars.NPM_TRUSTED_PUBLISHING_ENABLED == 'true'
