@@ -21,6 +21,8 @@ For a scoped recorded-value review, bind each finding to the affected draft pass
 
 - [Check review applicability and critical findings](references.md#applicability-and-critical-review-gate): exclude genuinely inapplicable criteria without letting a high score override an open critical issue.
 - [Replay objections ground by ground](references.md#per-ground-objection-replay): a response to one objection does not answer a different one.
+- [Run a multi-role review panel](references.md#multi-role-review-panel): keep editor, methodology, domain, perspective, and adversarial roles independent until synthesis, and keep their disagreements.
+- [Write a referee report on someone else's paper](references.md#referee-report): run numerical consistency checks and structure the report for editors and authors.
 
 ## Handoff
 

@@ -1,6 +1,6 @@
 {
   "name": "aio-deep-research",
-  "version": "1.0.5",
+  "version": "1.1.0",
   "description": "Versioned workflows for reproducible research.",
   "author": {
     "name": "aio-deep-research contributors"

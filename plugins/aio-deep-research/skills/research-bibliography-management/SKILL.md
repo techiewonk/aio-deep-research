@@ -151,6 +151,10 @@ Use regular local UTF-8 files without BOMs (up to 1 MiB per file, 8,192 characte
 
 A missing citation record is a bibliography discrepancy, not a verdict about the claim. A matching record does not establish passage support. Report claim support as not assessed and send any claim-verification work to a separate evidence check.
 
+## Convert citations between styles
+
+Convert from structured records with a citation processor and a named style file, never by rewriting formatted references. Follow the [style conversion guide](assets/citation-style-conversion.md) and verify that every in-text citation and identifier survives.
+
 ## Additional local fixture replays
 
 See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

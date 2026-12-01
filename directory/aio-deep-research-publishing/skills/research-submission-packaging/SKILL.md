@@ -67,7 +67,7 @@ Use the [stale-build replay](references-2.md#stale-manuscript-build-chain) to ch
 
 - [Check a scoped edit and author metadata separately](references.md#anonymous-scoped-build): a successful compile does not clear a changed coefficient or an identifying PDF metadata field.
 
-- [Recheck a restyle after competing heads](references.md#restyle-citation-and-head-conflict): keep the handoff blocked until the owner chooses a revision, then verify the citation keys and build for that exact candidate.
+- [Recheck a restyle after competing heads](references-2.md#restyle-citation-and-head-conflict): keep the handoff blocked until the owner chooses a revision, then verify the citation keys and build for that exact candidate.
 - [Check a local Beamer proof](references.md#beamer-clipped-equation-proof): convergence and compiler exit are separate from visible clipping, and a prior clean PDF cannot clear the current slide.
 
 - [Replay a multilingual build](references.md#multilingual-build-glyph-and-citation): locate a missing glyph and unresolved citation independently, and reject a PDF from a different build even when that PDF is clean.
@@ -106,6 +106,10 @@ Run `node scripts/draft-accessibility-statement.mjs ARTIFACT PLAN RECEIPTS BRIEF
 Freeze an `accessibility-statement-brief` (`schemaVersion: 1`) with `artifactSha256`, `planSha256`, and `receiptsSha256` from the exact reviewed bytes, `annexCheckIds` naming the untested annex checks in the plan, and `feedback` with exactly one `owner` or `route` string (e.g., `{"owner": "Fictional atlas accessibility desk"}`). Retain the brief digest independently. All three JSON records use `JSON.stringify(record, null, 2)` plus one LF in UTF-8 without a BOM. The artifact is limited to 8 MiB, each record to 64 KiB, and all inputs must be nonempty local regular files without symlink components.
 
 The JSON draft names the review scope, standard version, known barriers, untested locations, and declared feedback owner or route. An individual passed check is not a conformance claim. Treat notes and feedback as recorded declarations, not independently verified facts. Stale, missing, or invalid evidence produces an error without a statement (exit 2); an explicit `not-run` remains a limitation in a valid local draft. The helper does not redo the review, determine complete scope or legal applicability, verify or contact the feedback destination, or publish. Run `node --test test/research-submission-packaging/scripts/draft-accessibility-statement.test.mjs` for the synthetic exercise.
+
+## Check a LaTeX source build
+
+When the venue rebuilds LaTeX sources, build the exact upload package from a clean copy with the venue's engine and class file, and check the log, fonts, and anonymity. See the [LaTeX build check](references.md#latex-build-check).
 
 ## Handoff
 

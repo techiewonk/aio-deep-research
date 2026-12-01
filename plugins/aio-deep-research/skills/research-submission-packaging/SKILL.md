@@ -107,6 +107,10 @@ Freeze an `accessibility-statement-brief` (`schemaVersion: 1`) with `artifactSha
 
 The JSON draft names the review scope, standard version, known barriers, untested locations, and declared feedback owner or route. An individual passed check is not a conformance claim. Treat notes and feedback as recorded declarations, not independently verified facts. Stale, missing, or invalid evidence produces an error without a statement (exit 2); an explicit `not-run` remains a limitation in a valid local draft. The helper does not redo the review, determine complete scope or legal applicability, verify or contact the feedback destination, or publish. Run `node --test test/research-submission-packaging/scripts/draft-accessibility-statement.test.mjs` for the synthetic exercise.
 
+## Check a LaTeX source build
+
+When the venue rebuilds LaTeX sources, build the exact upload package from a clean copy with the venue's engine and class file, and check the log, fonts, and anonymity. See the [LaTeX build check](assets/latex-build-check.md).
+
 ## Handoff
 
 Versioned submission candidate and checklist. Identify exact sources or revisions, observed checks, assumptions and unresolved limitations. Label proposed or unperformed actions rather than claiming they happened.

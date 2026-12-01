@@ -151,6 +151,31 @@ Freeze never-treated comparators only, matching four independent blocks at basel
 
 Compare means within the two declared strata and weight the gaps by treated counts. The full-support estimate is `8/3`. Removing the high-stratum comparison leaves coverage `2/3`: hold the full ATT and keep `2` only as a supported-strata estimate. The acceptance evaluator commits the receipt, then compares the full estimate to a held-out toy effect; a small error cannot clear an overlap warning. The check illustrates sequencing, not secure concealment or proof of conditional exchangeability. See [Staggered comparators and cutoff support](#staggered-comparators-and-cutoff-support) and [Weak instrument receipts](#weak-instrument-receipts) for the separate design and covariance screens.
 
+<a id="causal-design-diagnostics"></a>
+
+## Causal design diagnostics
+
+For observational and quasi-experimental estimates, the estimate is only as credible as the design's identifying assumption. Before reporting an effect, run the diagnostics for the design and report them with the estimate. These checks are tool-neutral; they apply whether the analysis runs in Python, R, or Stata.
+
+| Design | Identifying assumption | Required diagnostics | Report |
+|---|---|---|---|
+| Difference-in-differences (two periods) | Treated and control groups would have followed parallel paths without treatment | Pre-period trends by group; placebo test on a pre-period "treatment" | Estimate with clustered uncertainty at the treatment-assignment level; pre-trend plot |
+| Staggered adoption | Same as above, for each adoption cohort; no bias from comparing late to early adopters | An estimator robust to heterogeneous timing; event-study leads and lags; share of comparisons that use already-treated units | Event-study plot with leads; aggregation method stated |
+| Event study | No anticipation; parallel trends | Lead coefficients jointly near zero; sensitivity to plausible trend violations | Leads and lags with intervals; reference period stated |
+| Regression discontinuity | Units cannot precisely manipulate the running variable; other factors are continuous at the cutoff | Density test at the cutoff; covariate balance at the cutoff; bandwidth sensitivity; placebo cutoffs | Estimate with bandwidth, kernel, and polynomial order; plot of binned outcomes |
+| Instrumental variables | The instrument affects the outcome only through the treatment and is as good as random | First-stage strength with a weak-instrument-robust test; argument for exclusion; over-identification test when there are several instruments | First stage, reduced form, and the IV estimate; the population whose effect is estimated (compliers) |
+| Synthetic control | A weighted combination of donor units reproduces the treated unit before treatment | Pre-period fit; donor weights; placebo runs on each donor; leave-one-out donors | Gap plot; placebo distribution; inference from placebo rank |
+| Matching or weighting | No unmeasured confounding; overlap between groups | Covariate balance after matching or weighting; overlap of propensity scores; trimming rule | Balance table; effective sample size; sensitivity to unmeasured confounding |
+| Double or debiased machine learning | No unmeasured confounding; nuisance models good enough | Cross-fitting with stated folds; nuisance-model performance; stability across seeds and learners | Estimate with interval; learners used; variation across seeds |
+| Panel fixed effects | Time-invariant unobserved confounders only | Which variation identifies the effect; within-unit variance of the treatment; clustered errors | Fixed effects included; cluster level; number of units contributing variation |
+
+### Rules
+
+- Choose the design before seeing outcome estimates, and record the choice with the analysis plan.
+- A failed diagnostic is a result. Report it and narrow or withdraw the causal claim; do not drop the diagnostic.
+- Report every specification run for the headline estimate, or say how specifications were selected.
+- State the population the estimate applies to (all treated units, compliers, units near the cutoff) in the claim itself.
+
 <a id="causal-receipts-and-measurement-handoffs"></a>
 
 ## Statistical diagnostic receipts
@@ -879,50 +904,3 @@ Groups have identical centroids but mean distances to their own centroids of `0`
 ### Repeated location visits
 
 Two toy count categories are recorded per location visit. Bray–Curtis distance between `A1` and `B1` is `0.6`, and Gini–Simpson diversity for `A1` is `0.32`. For this equal-total two-category construction, the centered one-dimensional coordinates recover every distance. Keep sample, location and visit keys. No substitute permutation scheme is assumed.
-
-<a id="owner-fit-held-enrichment"></a>
-
-## Frozen plant pathway evidence replay
-
-This local fixture uses fictional plant identifiers and pathway membership labels. It checks statistical reporting over supplied metadata, not biological activity, live identifier resolution, or a real pathway catalog. No network access or separate runtime opt-in is needed.
-
-From the checkout root, with Node.js:
-
-```sh
-node --test test/research-statistical-analysis/scripts/check-owner-fit-held-enrichment.test.mjs
-```
-
-The report separates distinct submitted IDs that have a mapping from unmapped IDs. Mapped IDs outside the background are still mapped, but are not eligible. Multiple aliases of the same eligible canonical ID contribute only one canonical ID to the analysis.
-
-The six eligible IDs and two unmapped IDs meet the shared minimum coverage of 75%. For each of the three supplied pathways the report retains the overlap count, raw upper-tail p-value and Holm-adjusted p-value. The first row has raw p = 1/924 and adjusted p = 3/924; the no-overlap row stays in the family. Each input revision is reported with the SHA-256 of its serialized record. A changed background produces a different family digest even if its revision label is unchanged. Below the coverage threshold, counts and planned pathways remain visible, but no p-values are reported.
-
-The [existing enrichment audit](https://github.com/techiewonk/aio-deep-research/blob/main/skills/research-statistical-analysis/scripts/check-enrichment-provenance.mjs) supplies the mapping, coverage gate, input digests and inference. The [report adapter](https://github.com/techiewonk/aio-deep-research/blob/main/skills/research-statistical-analysis/scripts/check-owner-fit-held-enrichment.mjs) adds reconciled counts and pathway table columns without changing the analysis.
-
-```json
-{
-  "list": {
-    "revision": "plant-list-r1",
-    "ids": ["label-a", "label-b", "label-c", "label-d", "label-e", "label-f", "label-x", "label-y"]
-  },
-  "mapping": {
-    "revision": "plant-map-r1",
-    "aliases": {"label-a": "plant-a", "label-b": "plant-b", "label-c": "plant-c", "label-d": "plant-d", "label-e": "plant-e", "label-f": "plant-f"}
-  },
-  "library": {
-    "revision": "plant-pathways-r1",
-    "terms": {
-      "pathway-one": ["plant-a", "plant-b", "plant-c", "plant-d", "plant-e", "plant-f"],
-      "pathway-two": ["plant-a"],
-      "pathway-three": ["plant-g"]
-    }
-  },
-  "background": {
-    "revision": "plant-background-r1",
-    "ids": ["plant-a", "plant-b", "plant-c", "plant-d", "plant-e", "plant-f", "plant-g", "plant-h", "plant-i", "plant-j", "plant-k", "plant-l"]
-  }
-}
-```
-
-### Additional fictional report fixtures
-
-The frozen [two-family coverage and adjustment receipt](references-2.md#enrichment-audit), [annotation receipt](#incident-enrichment-and-count-projections), and [separate reference-family display receipt](#catalog-score-and-regional-replays) retain their original inputs. The annotation checks a separate catalog lineage; the display receipt keeps universes separate and does not mark a withheld family as zero. These links are for statistical reporting on invented labels, not biological interpretation or a real catalog check.

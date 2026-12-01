@@ -21,6 +21,8 @@ For a scoped recorded-value review, bind each finding to the affected draft pass
 
 - [Check review applicability and critical findings](assets/applicability-and-critical-review-gate.md): exclude genuinely inapplicable criteria without letting a high score override an open critical issue.
 - [Replay objections ground by ground](assets/per-ground-objection-replay.md): a response to one objection does not answer a different one.
+- [Run a multi-role review panel](assets/multi-role-review-panel.md): keep editor, methodology, domain, perspective, and adversarial roles independent until synthesis, and keep their disagreements.
+- [Write a referee report on someone else's paper](assets/referee-report.md): run numerical consistency checks and structure the report for editors and authors.
 
 ## Handoff
 

@@ -18,6 +18,8 @@ Topic, intended contribution, target population or system and plausible evidence
 
 Between the source-linked shortlist and the frozen question, use the [R04 framing decision worksheet](references.md#framing-decision-worksheet) to compare formulations, document what would change the decision, and prepare the local framing record.
 
+When the researcher would learn more by working the question out themselves, use [Socratic framing](references.md#socratic-framing): ask one question at a time, stop when they can state the population, outcome, comparison, and scope, then return to step 1 with their wording.
+
 ## Handoff
 
 Keep the held question and its disposition for traceability. For a descriptive reframe, retain the unit, scope, and source revisions unless there is a documented reason to change them. Freeze the corrected question together with those fields and the exact recorded design revision. Give the frozen record and its receipt to `research-protocol-review` (R20) as inputs; they do not replace the exact protocol, analysis plan, feasibility evidence, or any required approvals.

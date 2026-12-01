@@ -1,6 +1,6 @@
 # AIO Deep Research: Publishing
 
-24 research skills for Claude covering figures, tables, claim checks, manuscripts, submissions, theses, releases, and post-publication corrections. Each skill is a written method with worked examples. Version 1.0.5.
+27 research skills for Claude covering figures, tables, claim checks, manuscripts, submissions, theses, releases, and post-publication corrections. Each skill is a written method with worked examples. Version 1.1.0.
 
 Part of AIO Deep Research. The companion plugins **AIO Deep Research: Planning** (`aio-deep-research-planning`) and **AIO Deep Research: Analysis** (`aio-deep-research-analysis`) cover the rest of the research lifecycle; install the ones you need.
 
@@ -31,8 +31,11 @@ Some guides mention local scripts that check results, such as reproducibility an
 - `research-supplement-packaging`: Stage a local set of reviewed supplements with exact digests.
 - `research-venue-selection`: Compare publication venues and reporting requirements.
 - `research-manuscript-drafting`: Draft a manuscript from a verified evidence set.
+- `research-section-writing`: Write a manuscript section that does its job, one point per paragraph.
+- `research-contribution-narrative`: Frame a manuscript around its strongest supported contribution without hiding limitations.
 - `research-citation-verification`: Check citation identity and passage support.
 - `research-manuscript-peer-review`: Conduct a structured internal manuscript review.
+- `research-adversarial-review`: Challenge a research argument as a devil's advocate.
 - `research-revision-verification`: Verify closure on a revised research artifact.
 - `research-submission-packaging`: Prepare a submission candidate for owner approval.
 - `research-reviewer-response`: Respond to external peer-review findings.

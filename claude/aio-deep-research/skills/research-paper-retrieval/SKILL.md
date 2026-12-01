@@ -16,6 +16,8 @@ Take a DOI, arXiv ID, citation, or paper worklist and the intended destination. 
 3. Verify the content type and actual document identity. Record any title mismatch or ambiguity and keep it visible for review.
 4. Record source URL, retrieved version, timestamp and local path. Compute a checksum when a local file was retrieved, and distinguish each attempt from its final outcome.
 
+When the publisher's version is not accessible, follow the [open-access routes](assets/open-access-routes.md) in order and record which version (version of record, accepted manuscript, or preprint) you obtained.
+
 ## Output and acceptance
 
 Return a retrieval ledger with one outcome per requested item and a path or access reason. A retrieved item needs a checked identity, version and location. Mark uncertain matches separately so evidence extraction can choose the right copy.

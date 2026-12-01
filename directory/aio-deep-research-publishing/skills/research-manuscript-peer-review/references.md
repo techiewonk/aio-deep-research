@@ -308,6 +308,36 @@ Pin both lesson revisions and inspect slides in teaching order. Compare symbols 
 
 From the repository root: `node --test test/research-manuscript-peer-review/scripts/check-manuscript-exhibit-coverage-and-lesson-sequence.test.mjs`. The checker takes structured, pinned observations rather than extracting them from an arbitrary draft, figure, or lesson. The separate PDF test uses an original fixed three-page PDF and the repository's native text page extractor. It skips unless `AIO_TEST_PDFINFO` and `AIO_TEST_PDFTOTEXT` explicitly name trusted, preinstalled executables by absolute path and `AIO_BUNDLE_SCRATCH` names an absolute disposable scratch directory. Run that check offline. A skip supplies no PDF observation. The test does not perform OCR, inspect figure rendering, or assess similarity.
 
+<a id="multi-role-review-panel"></a>
+
+## Run a multi-role review panel
+
+One reviewer tends to see the problems their training prepares them to see. A panel of separated roles covers more ground, as long as the roles stay independent until synthesis.
+
+### Roles
+
+| Role | Reviews | Does not review |
+|---|---|---|
+| Editor | Fit to venue scope and audience, contribution size, overall readiness | Statistical detail |
+| Methodology reviewer | Design, measurement, analysis, reproducibility, reporting checklist | Writing style |
+| Domain reviewer | Correctness against the field's knowledge, closest prior work, novelty | Venue fit |
+| Perspective reviewer | Value to a neighboring audience: practitioners, another discipline, or affected groups | Technical correctness |
+| Adversarial reviewer | The strongest counter-argument (see `research-adversarial-review`) | Balanced assessment |
+
+Adjust the roles to the venue; keep at least three, including one adversarial role.
+
+### Procedure
+
+1. **Freeze the artifact** at one revision for the whole panel.
+2. **Give each role its brief** (scope, criteria, severity norm) and run the roles independently. No role sees another's findings before submitting its own.
+3. **Collect findings** in one table: role, locator, finding, severity, resolution path.
+4. **Synthesize.** Merge duplicate findings and keep every role that raised them. Where roles disagree, record both positions and the evidence each relies on; do not average them away. Rank findings by severity, then by how many roles raised them.
+5. **Decide per finding** (author owners): accept and revise, rebut with evidence, or defer with a reason. The editorial summary states the overall recommendation and the findings that drive it.
+
+### Output
+
+A panel record with: the artifact revision, each role's brief and independent findings, the merged table with disagreements kept, the editorial summary, and the per-finding decisions. Revisions are verified later by `research-revision-verification`.
+
 <a id="objection-confidence-trace"></a>
 
 ## Manuscript objection, promise and rigor review
@@ -439,6 +469,44 @@ The receipt retains `counter-reset` as `supported`, with a pointer to its reply 
 ```
 
 The checker accepts at most 64 KiB on standard input, with 1–16 grounds and at most one reply per ground. Each pin is the SHA-256 of the UTF-8 document text, including whitespace. Argument and reply pointers are zero-based JSON Pointers into their respective arrays; evidence refers to a one-based line delimited by LF and does not trim the quote. Wrong pins, unknown ground IDs, duplicate grounds or replies, and mismatched quotes fail with exit code 1 and no receipt. A valid conditional receipt exits 0: successful replay is not closure.
+
+<a id="referee-report"></a>
+
+## Write a referee report on someone else's paper
+
+Use this guide for an external review (a journal or conference assignment, a journal club, or a pre-submission favor). It differs from internal review: you cannot edit the paper, you review it as submitted, and your report goes to editors and authors.
+
+### Before writing
+
+- Check for conflicts of interest and the venue's confidentiality rules. Do not upload a confidential manuscript to tools the venue does not allow.
+- Read the venue's reviewer guidelines and scoring scale.
+- Note the paper's claimed contributions in one sentence each.
+
+### Numerical and internal consistency checks
+
+Run these on every paper; they find real errors often.
+
+| Check | How |
+|---|---|
+| Abstract versus results | Every number in the abstract appears identically in the results. |
+| Text versus tables and figures | Numbers quoted in the text match the table cells and plotted values. |
+| Totals and percentages | Group sizes add to the total; percentages match their counts; flow-diagram counts reconcile. |
+| Degrees of freedom and sample sizes | Reported test statistics are consistent with the stated sample sizes. |
+| Intervals and estimates | Each point estimate lies inside its interval; p-values agree with the intervals. |
+| Units and scales | Units are consistent across sections; axis scales match the reported values. |
+| Claims versus evidence scope | Each conclusion is within the population, setting, and conditions tested. |
+
+### Report structure
+
+1. **Summary** (3–5 sentences, neutral): what the paper claims and how it supports the claims. The authors should recognize their paper.
+2. **Strengths**: specific, so the editor knows what to preserve.
+3. **Major concerns**: issues that affect whether the conclusions hold. For each: the location, the problem, why it matters, and what would resolve it.
+4. **Minor concerns**: clarity, presentation, and small errors, with locations.
+5. **Questions for the authors**: things you could not determine from the paper.
+6. **Consistency check results**: the checks run and any mismatches found.
+7. **Recommendation and confidence**: the venue's scale, and your confidence with its basis (for example, "high for the methods, low for the clinical context").
+
+Keep the tone professional and the critique about the work, not the authors. Separate what must change from what you would prefer.
 
 <a id="reporting-applicability-and-exact-records"></a>
 

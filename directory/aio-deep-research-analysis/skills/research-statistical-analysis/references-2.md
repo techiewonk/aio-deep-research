@@ -2,6 +2,53 @@
 
 Worked examples and method guides for the research-statistical-analysis skill, combined into one file for this edition. Each section starts at its own anchor.
 
+<a id="owner-fit-held-enrichment"></a>
+
+## Frozen plant pathway evidence replay
+
+This local fixture uses fictional plant identifiers and pathway membership labels. It checks statistical reporting over supplied metadata, not biological activity, live identifier resolution, or a real pathway catalog. No network access or separate runtime opt-in is needed.
+
+From the checkout root, with Node.js:
+
+```sh
+node --test test/research-statistical-analysis/scripts/check-owner-fit-held-enrichment.test.mjs
+```
+
+The report separates distinct submitted IDs that have a mapping from unmapped IDs. Mapped IDs outside the background are still mapped, but are not eligible. Multiple aliases of the same eligible canonical ID contribute only one canonical ID to the analysis.
+
+The six eligible IDs and two unmapped IDs meet the shared minimum coverage of 75%. For each of the three supplied pathways the report retains the overlap count, raw upper-tail p-value and Holm-adjusted p-value. The first row has raw p = 1/924 and adjusted p = 3/924; the no-overlap row stays in the family. Each input revision is reported with the SHA-256 of its serialized record. A changed background produces a different family digest even if its revision label is unchanged. Below the coverage threshold, counts and planned pathways remain visible, but no p-values are reported.
+
+The [existing enrichment audit](https://github.com/techiewonk/aio-deep-research/blob/main/skills/research-statistical-analysis/scripts/check-enrichment-provenance.mjs) supplies the mapping, coverage gate, input digests and inference. The [report adapter](https://github.com/techiewonk/aio-deep-research/blob/main/skills/research-statistical-analysis/scripts/check-owner-fit-held-enrichment.mjs) adds reconciled counts and pathway table columns without changing the analysis.
+
+```json
+{
+  "list": {
+    "revision": "plant-list-r1",
+    "ids": ["label-a", "label-b", "label-c", "label-d", "label-e", "label-f", "label-x", "label-y"]
+  },
+  "mapping": {
+    "revision": "plant-map-r1",
+    "aliases": {"label-a": "plant-a", "label-b": "plant-b", "label-c": "plant-c", "label-d": "plant-d", "label-e": "plant-e", "label-f": "plant-f"}
+  },
+  "library": {
+    "revision": "plant-pathways-r1",
+    "terms": {
+      "pathway-one": ["plant-a", "plant-b", "plant-c", "plant-d", "plant-e", "plant-f"],
+      "pathway-two": ["plant-a"],
+      "pathway-three": ["plant-g"]
+    }
+  },
+  "background": {
+    "revision": "plant-background-r1",
+    "ids": ["plant-a", "plant-b", "plant-c", "plant-d", "plant-e", "plant-f", "plant-g", "plant-h", "plant-i", "plant-j", "plant-k", "plant-l"]
+  }
+}
+```
+
+### Additional fictional report fixtures
+
+The frozen [two-family coverage and adjustment receipt](#enrichment-audit), [annotation receipt](references.md#incident-enrichment-and-count-projections), and [separate reference-family display receipt](references.md#catalog-score-and-regional-replays) retain their original inputs. The annotation checks a separate catalog lineage; the display receipt keeps universes separate and does not mark a withheld family as zero. These links are for statistical reporting on invented labels, not biological interpretation or a real catalog check.
+
 <a id="panel-design-replay"></a>
 
 ```quasi-experimental-review-v1
@@ -584,7 +631,7 @@ These local replays exercise specific acceptance cases. Use the recorded assumpt
 - [Study-level meta-analysis replay](#study-effect-ledger-and-meta-analysis-exports)
 - [Local statistical audit recipes](references.md#incident-panel-and-count-audit-replays)
 - [Local statistical acceptance replay](references.md#design-routing-and-point-loss-tails)
-- [Frozen plant pathway evidence replay](references.md#owner-fit-held-enrichment)
+- [Frozen plant pathway evidence replay](#owner-fit-held-enrichment)
 - [Statistical metadata replay](references.md#incident-enrichment-and-count-projections)
 - [Fictional numeric metadata replay](references.md#blocked-contrasts-and-keyed-coefficient-audits)
 - [Fictional metadata integrity replay](references.md#catalog-score-and-regional-replays)
@@ -607,7 +654,7 @@ These local replays exercise specific acceptance cases. Use the recorded assumpt
 - [Forecast holdout and coverage](references.md#method-and-observables)
 - [Fit diagnostics and export binding](references.md#model-family-diagnostics-and-observables)
 - [Predictive and sampling gates](#read-the-two-checks-and-the-sampling-gate-separately)
-- [Fictional report lineage](references.md#additional-fictional-report-fixtures)
+- [Fictional report lineage](#additional-fictional-report-fixtures)
 - [Measurement conversion and uncertainty QA](#measurement-conversion-and-uncertainty-qa)
 - [Interface decision (separate from fixed-quota allocation)](references.md#read-an-interface-decision)
 
