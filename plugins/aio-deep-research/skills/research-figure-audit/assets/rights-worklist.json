@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "kind": "figure-rights-worklist",
+  "releaseRevision": "synthetic-release-v1",
+  "figures": [
+    {
+      "id": "figure-a",
+      "figureSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "components": [
+        {
+          "id": "panel-a",
+          "origin": "adapted",
+          "sourceRevision": "synthetic-source-v1",
+          "sourceSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "rights": {
+            "decision": "cleared",
+            "reviewerId": "synthetic-reviewer",
+            "evidenceRef": "synthetic example only, not a real grant",
+            "creditLine": "Adapted from the synthetic source fixture.",
+            "figureSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "releaseRevision": "synthetic-release-v1",
+            "origin": "adapted",
+            "sourceRevision": "synthetic-source-v1",
+            "sourceSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        }
+      ]
+    }
+  ]
+}

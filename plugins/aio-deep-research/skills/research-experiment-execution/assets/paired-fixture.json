@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "pairs": [
+    {"baseline": 5, "candidate": 7},
+    {"baseline": 8, "candidate": 7},
+    {"baseline": 4, "candidate": 6}
+  ]
+}

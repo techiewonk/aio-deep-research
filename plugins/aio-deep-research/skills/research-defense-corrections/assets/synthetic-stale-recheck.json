@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "kind": "synthetic-defense-correction-handoff",
+  "request": {
+    "id": "demo.retained-count",
+    "text": "Recheck and correct the retained sample count in Chapter 2.",
+    "owner": "demo-source-owner",
+    "locator": "chapter-2",
+    "ruleId": "demo-count-review-v1"
+  },
+  "thesis": "Synthetic thesis revision\nChapter 2 retained sample count: 7\n",
+  "priorEvidence": "Synthetic retained samples: 6\n",
+  "evidence": "Synthetic retained samples: 7\n",
+  "recheck": {
+    "requestSha256": "1bcb6d743c26f5ed52f31009813bb6cce213afb2c5f5971f967a40f4eff1e8c3",
+    "thesisSha256": "dab4a7cc523426806565a51ca51ddb73b77129753bcdf9da1cb1d06674d9ee7f",
+    "evidenceSha256": "7a632bb5aed333d5dd5ac14157c0fb6d75ca58d218794a39fe1c2b0eaa93126a",
+    "status": "checked"
+  },
+  "decision": {
+    "requestSha256": "1bcb6d743c26f5ed52f31009813bb6cce213afb2c5f5971f967a40f4eff1e8c3",
+    "thesisSha256": "dab4a7cc523426806565a51ca51ddb73b77129753bcdf9da1cb1d06674d9ee7f",
+    "evidenceSha256": "7a632bb5aed333d5dd5ac14157c0fb6d75ca58d218794a39fe1c2b0eaa93126a",
+    "ruleId": "demo-count-review-v1",
+    "outcome": "accepted"
+  }
+}

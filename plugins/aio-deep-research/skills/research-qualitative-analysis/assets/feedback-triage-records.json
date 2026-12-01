@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "revision": "synthetic-research-tool-feedback-v1",
+  "scope": "permitted-synthetic-only",
+  "samplingLimit": "Selected toy submissions from support, survey and pilot. No sampling frame or eligible-user denominator; groups and channels are not comparably sampled.",
+  "expectedGroups": ["novice", "returning", "remote-pilot"],
+  "records": [
+    {"locator":"toy:support/01","unit":"unit-01","group":"novice","version":"v1","mentions":[{"issue":"export-label","stance":"support","severity":"minor"},{"issue":"view-mode","stance":"support","severity":"minor"}]},
+    {"locator":"toy:survey/01","unit":"unit-01","group":"novice","version":"v1","mentions":[{"issue":"export-label","stance":"support","severity":"minor"}]},
+    {"locator":"toy:support/02","unit":"unit-02","group":"returning","version":"v1","mentions":[{"issue":"export-label","stance":"support","severity":"minor"},{"issue":"view-mode","stance":"support","severity":"minor"}]},
+    {"locator":"toy:survey/02","unit":"unit-03","group":"returning","version":"v1","mentions":[{"issue":"export-label","stance":"contrary","severity":null,"note":"The existing label made the export choice clear."},{"issue":"view-mode","stance":"contrary","severity":null,"note":"The default view was preferable."}]},
+    {"locator":"toy:pilot/01","unit":"unit-04","group":"novice","version":"v1","mentions":[{"issue":"keyboard-blocker","stance":"support","severity":"severe","note":"Keyboard focus was lost in the dialog; export could not be completed."}]},
+    {"locator":"toy:survey/03","unit":null,"group":"returning","version":"v1","mentions":[{"issue":"export-label","stance":"support","severity":"minor"}]},
+    {"locator":"toy:support/03","unit":"unit-05","group":"returning","version":"v2","mentions":[{"issue":"export-label","stance":"support","severity":"minor"}]},
+    {"locator":"toy:pilot/02","unit":"unit-06","group":"novice","version":"v1","mentions":[{"issue":"view-mode","stance":"support","severity":"minor"}]},
+    {"locator":"toy:pilot/03","unit":"unit-07","group":"novice","version":"v1","mentions":[]},
+    {"locator":"toy:survey/04","unit":"unit-08","group":"returning","version":"v1","mentions":[]}
+  ]
+}

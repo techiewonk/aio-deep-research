@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "kind": "code-review-receipt",
+  "scope": {"id": "synthetic-diff-v1", "kind": "diff", "sha256": "c19a56413f4b36aa284702c72c537a2b82a4d184c00e83fbec5804d6f23e9214"},
+  "checks": [
+    {"id": "fixture-value", "required": true, "status": "passed", "scopeSha256": "c19a56413f4b36aa284702c72c537a2b82a4d184c00e83fbec5804d6f23e9214", "reason": "Synthetic fixture declares three."},
+    {"id": "style", "required": false, "status": "not-run", "scopeSha256": "c19a56413f4b36aa284702c72c537a2b82a4d184c00e83fbec5804d6f23e9214", "reason": "Nonrequired style pass deferred."}
+  ],
+  "findings": [
+    {"id": "F1", "severity": "blocking", "status": "resolved", "location": "fixture.txt:1", "evidence": "The prior value was stale.", "resolution": {"scopeSha256": "c19a56413f4b36aa284702c72c537a2b82a4d184c00e83fbec5804d6f23e9214", "checkId": "fixture-value", "evidence": "The corrected value was checked on the exact diff."}},
+    {"id": "F2", "severity": "advisory", "status": "open", "location": "fixture.txt:1", "evidence": "Consider documenting how this synthetic total is chosen."}
+  ]
+}

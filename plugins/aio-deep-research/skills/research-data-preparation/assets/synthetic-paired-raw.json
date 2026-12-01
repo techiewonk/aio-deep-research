@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "observations": [
+    { "id": "pair-01", "station": "station-a", "baseline": 12, "candidate": 15 },
+    { "id": "pair-02", "station": "station-a", "baseline": 7, "candidate": 6 },
+    { "id": "pair-03", "station": "station-b", "baseline": 11, "candidate": null },
+    { "id": "pair-04", "station": "station-b", "baseline": 5, "candidate": 9 }
+  ],
+  "stations": [
+    { "station": "station-a", "unit": "fixture units" },
+    { "station": "station-b", "unit": "fixture units" }
+  ]
+}

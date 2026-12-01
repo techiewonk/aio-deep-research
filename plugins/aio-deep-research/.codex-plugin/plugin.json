@@ -1,0 +1,6 @@
+{
+  "name": "aio-deep-research",
+  "version": "1.0.0",
+  "description": "Versioned workflows for reproducible research.",
+  "skills": "./skills/"
+}

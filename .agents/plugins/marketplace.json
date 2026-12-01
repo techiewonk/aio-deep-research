@@ -1,11 +1,11 @@
 {
-  "name": "aio-research",
+  "name": "aio-deep-research",
   "plugins": [
     {
-      "name": "aio-research",
+      "name": "aio-deep-research",
       "source": {
         "source": "local",
-        "path": "./plugins/aio-research"
+        "path": "./plugins/aio-deep-research"
       },
       "policy": {
         "installation": "AVAILABLE",

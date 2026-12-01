@@ -1,0 +1,13 @@
+{
+  "name": "aio-deep-research",
+  "displayName": "AIO Deep Research",
+  "version": "1.0.0",
+  "description": "Installable skills and workflows for reproducible research, research software, and publication. Guides-only edition with written methods and worked examples for 82 research skills.",
+  "author": {
+    "name": "aio-deep-research contributors"
+  },
+  "homepage": "https://github.com/techiewonk/aio-deep-research#readme",
+  "repository": "https://github.com/techiewonk/aio-deep-research",
+  "license": "Apache-2.0",
+  "icon": ".claude-plugin/icon.png"
+}

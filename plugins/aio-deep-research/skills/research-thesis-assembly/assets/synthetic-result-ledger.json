@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "kind": "synthetic-result-ledger",
+  "results": {
+    "inventory-count": { "count": 12, "unit": "specimens" }
+  }
+}

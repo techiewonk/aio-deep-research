@@ -1,0 +1,52 @@
+{
+  "kind": "r02-shortlist-draft",
+  "schemaVersion": 1,
+  "context": "Synthetic library information design exercise. Use only these two local planning notes; no current literature, live catalogs or branch visits were checked.",
+  "sources": [
+    {
+      "sourceId": "sample-catalog-fields",
+      "revisionSha256": "145d8a22c12936f863cd20bbf1c0d5ee3c745c77448a69e6418ed6f67d1696be",
+      "text": "Synthetic catalog field list: branch code, item type, and shelf label."
+    },
+    {
+      "sourceId": "sample-signage-guide",
+      "revisionSha256": "fd469eff8c9baffe1bb54d00e03c8785826e2e3531261b2063886f6c04460a38",
+      "text": "Synthetic signage guide: display a section name and a shelf range."
+    }
+  ],
+  "options": [
+    {
+      "id": "catalog-labels",
+      "revision": "v1",
+      "question": "How do shelf-label fields vary across branch catalog templates?",
+      "contribution": "A proposed checklist for comparing shelf-label fields across templates.",
+      "accessNote": "Confirm permission to inspect current catalog templates before comparison.",
+      "sourceLinks": [
+        {
+          "sourceId": "sample-catalog-fields",
+          "revisionSha256": "145d8a22c12936f863cd20bbf1c0d5ee3c745c77448a69e6418ed6f67d1696be",
+          "locator": "line:1"
+        }
+      ],
+      "gap": {
+        "assertion": "No current comparative study of shelf-label fields in branch catalog templates exists.",
+        "missingCheck": "Search current library science indexes for direct comparisons and inspect the closest results before treating this assertion as supported."
+      }
+    },
+    {
+      "id": "signage-wording",
+      "revision": "v1",
+      "question": "How do written signage guides describe section names and shelf ranges?",
+      "contribution": "A proposed coding scheme for wording in signage guides.",
+      "accessNote": "Confirm enough current signage guides are available for document review.",
+      "sourceLinks": [
+        {
+          "sourceId": "sample-signage-guide",
+          "revisionSha256": "fd469eff8c9baffe1bb54d00e03c8785826e2e3531261b2063886f6c04460a38",
+          "locator": "line:1"
+        }
+      ],
+      "gap": null
+    }
+  ]
+}

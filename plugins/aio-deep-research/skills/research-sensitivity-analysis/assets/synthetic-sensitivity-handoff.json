@@ -1,0 +1,50 @@
+{
+  "kind": "sensitivity-handoff",
+  "schemaVersion": 1,
+  "declaration": {
+    "ref": { "id": "cart-sorting-plan", "sha256": "1111111111111111111111111111111111111111111111111111111111111111" },
+    "primarySpecification": "all-recorded-windows",
+    "context": {
+      "metricId": "candidate-minus-reference-mean-items",
+      "metricRevision": "2222222222222222222222222222222222222222222222222222222222222222",
+      "unit": "items-per-window",
+      "datasetSha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "evaluationSha256": "4444444444444444444444444444444444444444444444444444444444444444"
+    }
+  },
+  "claim": {
+    "ref": { "id": "cart-sorting-direction", "sha256": "5555555555555555555555555555555555555555555555555555555555555555" },
+    "declaration": { "id": "cart-sorting-plan", "sha256": "1111111111111111111111111111111111111111111111111111111111111111" },
+    "primaryResult": { "id": "cart-sorting-primary", "sha256": "6666666666666666666666666666666666666666666666666666666666666666" }
+  },
+  "primary": {
+    "ref": { "id": "cart-sorting-primary", "sha256": "6666666666666666666666666666666666666666666666666666666666666666" },
+    "declaration": { "id": "cart-sorting-plan", "sha256": "1111111111111111111111111111111111111111111111111111111111111111" },
+    "specification": "all-recorded-windows",
+    "context": {
+      "metricId": "candidate-minus-reference-mean-items",
+      "metricRevision": "2222222222222222222222222222222222222222222222222222222222222222",
+      "unit": "items-per-window",
+      "datasetSha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "evaluationSha256": "4444444444444444444444444444444444444444444444444444444444444444"
+    },
+    "estimate": "2"
+  },
+  "exploratory": {
+    "ref": { "id": "cart-sorting-ordinary-windows", "sha256": "7777777777777777777777777777777777777777777777777777777777777777" },
+    "declaration": { "id": "cart-sorting-plan", "sha256": "1111111111111111111111111111111111111111111111111111111111111111" },
+    "specification": "ordinary-windows-only",
+    "context": {
+      "metricId": "candidate-minus-reference-mean-items",
+      "metricRevision": "2222222222222222222222222222222222222222222222222222222222222222",
+      "unit": "items-per-window",
+      "datasetSha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "evaluationSha256": "4444444444444444444444444444444444444444444444444444444444444444"
+    },
+    "estimate": "-3",
+    "deviation": {
+      "assumption": "Exclude special-event windows from the paired mean.",
+      "reason": "Check whether the recorded direction extends to ordinary operations; this subgroup was not predeclared."
+    }
+  }
+}
