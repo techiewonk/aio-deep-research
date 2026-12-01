@@ -13,7 +13,7 @@ Keep the lab draft and sponsor draft local and unsent. The sponsor draft carries
 
 ## Pinned replay inputs
 
-Only the following JSON block is an input to the focused test. Extract its contents, normalize line endings to LF, and include one final LF in the SHA-256 pin. The decision and options are fictional records, not permission evidence. Run `node --test test/blocked-transfer-decision-brief.test.mjs` from the package root with a trusted local Node executable; the test and replay use no external dependencies or live records.
+Only the following JSON block is an input to the focused test. Extract its contents, normalize line endings to LF, and include one final LF in the SHA-256 pin. The decision and options are fictional records, not permission evidence. Run `node --test test/research-supervision-milestones/scripts/check-blocked-transfer-decision-brief.test.mjs` from the package root with a trusted local Node executable; the test and replay use no external dependencies or live records.
 
 ```json
 {

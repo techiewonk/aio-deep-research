@@ -45,7 +45,7 @@ Keep all three originals unchanged. After conflicts have been adjudicated, use t
 ## Verify in a checkout
 
 ```sh
-node --test test/stale-base-peer-preview.test.mjs test/frozen-edit-preview.test.mjs test/manuscript-build-preflight.test.mjs
+node --test test/research-manuscript-drafting/scripts/check-stale-base-peer-preview.test.mjs test/research-manuscript-drafting/frozen-edit-preview.test.mjs test/research-submission-packaging/scripts/check-manuscript-build.test.mjs
 ```
 
 The stale-base test uses bounded synthetic records and exercises the existing build preflight with an opaque output fixture. It checks that a receipt valid for the old bytes is rejected against the peer bytes. It does not compile TeX or verify a rendered PDF.

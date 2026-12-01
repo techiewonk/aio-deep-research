@@ -37,7 +37,7 @@
 在仓库根目录运行：
 
 ```sh
-node --test test/chinese-proposed-display.test.mjs
+node --test test/research-manuscript-drafting/chinese-proposed-display.test.mjs
 ```
 
 测试使用[稿件计划检查器](../scripts/check-manuscript-plan.mjs)。它核对文件的 SHA-256、零起点且不含终点的 UTF-8 字节区间，以及独立审核记录中的计划 SHA-256。测试中的审核声明是模拟数据，不是真实授权。

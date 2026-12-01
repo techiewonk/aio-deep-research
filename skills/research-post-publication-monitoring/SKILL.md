@@ -30,3 +30,7 @@ The [local checker](scripts/check-correction-handoff.mjs) sends comparable count
 ## Acceptance and limits
 
 Verify that each proposal resolves to one exact published claim and both evidence revisions, and that unconfirmed reports are retained without a proposal. If a record fails a linkage or comparability check, keep the report open and return it to the source owner. The exercise checks supplied synthetic records only; it does not authenticate sources, establish that a snapshot is the latest available, imply exhaustive coverage, perform live monitoring, assess publication permission, or post notices.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

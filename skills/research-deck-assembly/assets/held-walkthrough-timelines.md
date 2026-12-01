@@ -2,7 +2,7 @@
 
 Use this offline fixture check to revise a walkthrough time budget and decide whether a storyboard handoff should stay blocked. It does not rehearse narration, play or probe clips, compose media, or approve an export.
 
-From the repository root, run `node --test test/held-walkthrough-timelines.test.mjs` to replay the example. All timings are in whole seconds. The two-scene draft budgets 90 seconds; the seeded timeout record declares 110 seconds (20 over). The draft revision allocates 0–25 seconds to setup and 25–90 seconds to the result. The result keeps the exact caveat and its source revision, locator, and digest. These new timecodes are planned, not measured.
+From the repository root, run `node --test test/research-deck-assembly/held-walkthrough-timelines.test.mjs` to replay the example. All timings are in whole seconds. The two-scene draft budgets 90 seconds; the seeded timeout record declares 110 seconds (20 over). The draft revision allocates 0–25 seconds to setup and 25–90 seconds to the result. The result keeps the exact caveat and its source revision, locator, and digest. These new timecodes are planned, not measured.
 
 ## Inputs and results
 

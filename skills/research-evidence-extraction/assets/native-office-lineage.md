@@ -28,7 +28,7 @@ pdftotext -v
 pdftotext -f 1 -l 1 -enc UTF-8 -nopgbrk raster.pdf -
 ```
 
-The JSON-to-JSON invocation runs once per seeded DOCX variant. The XLSX observation reads the generated ZIP's worksheet relationship and stored XML directly, checks part CRCs, and emits a values-only JSON projection in-process. It does not exercise a general-purpose spreadsheet converter. The earlier held workbook and PDF cases cover links/styles and mixed text/raster page layout, respectively; this test adds a single-shot receipt per input, using one minimal workbook and one raster-only document for both relevant checks. To review the existing held assertions, use `node --test test/held-pdf-table-layout-replay.test.mjs`; that is separate from the native capture above.
+The JSON-to-JSON invocation runs once per seeded DOCX variant. The XLSX observation reads the generated ZIP's worksheet relationship and stored XML directly, checks part CRCs, and emits a values-only JSON projection in-process. It does not exercise a general-purpose spreadsheet converter. The earlier held workbook and PDF cases cover links/styles and mixed text/raster page layout, respectively; this test adds a single-shot receipt per input, using one minimal workbook and one raster-only document for both relevant checks. To review the existing held assertions, use `node --test test/research-evidence-extraction/held-pdf-table-layout-replay.test.mjs`; that is separate from the native capture above.
 
 ## Observed checks, in packet order
 

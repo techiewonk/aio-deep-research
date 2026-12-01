@@ -51,3 +51,7 @@ The record names who decided what for which revision and does not grant unrecord
 ## Additional held-record replays
 
 - [held governance evidence](assets/held-governance-evidence.md)
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

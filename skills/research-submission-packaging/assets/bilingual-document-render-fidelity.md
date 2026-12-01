@@ -5,7 +5,7 @@ Build only the requested formats. Keep the editable report, bibliography, extrac
 ## Rehearse from the source checkout
 
 ```sh
-node --test test/bilingual-document-render-fidelity.test.mjs test/manuscript-build-preflight.test.mjs
+node --test test/research-submission-packaging/bilingual-document-render-fidelity.test.mjs test/research-submission-packaging/scripts/check-manuscript-build.test.mjs
 ```
 
 The bilingual test always checks the frozen Markdown, bibliography, PNG, and PDF template pins. To run the native proof, select trusted **preinstalled** tools by absolute local path: `AIO_BILINGUAL_PANDOC` (Pandoc 2.12), `AIO_BILINGUAL_XELATEX` (MiKTeX XeLaTeX), `AIO_BILINGUAL_PDFTOTEXT`, `AIO_BILINGUAL_PDFTOPPM`, `AIO_BILINGUAL_PDFFONTS` (Poppler), and `AIO_BILINGUAL_TAR` (bsdtar). Set `AIO_BILINGUAL_SCRATCH` to an existing, dedicated local temporary directory. XeLaTeX needs its packages and Arial already installed; the run disables package installation and shell escape. Do not substitute a tool from the input directory or refresh the template pin to accept a mismatch. The DOCX template pin covers the Pandoc reference archive after freezing only its ZIP timestamps. Both templates are approved for this fixture, not for a real venue.

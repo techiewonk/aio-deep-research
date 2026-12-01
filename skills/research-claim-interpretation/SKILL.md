@@ -29,3 +29,7 @@ node scripts/check-claim-interpretation.mjs assets/synthetic-interpretation-sour
 ```
 
 This versioned fixture checker takes an independently selected local source file and a handoff on stdin, each at most 64 KiB. It matches the source byte hash and JSON pointers, preserves the result and limitations, and requires one linked `unresolved` disposition with a rationale per declared rival. Duplicate JSON keys and duplicate rival decisions are rejected. A `handoff-recorded` receipt means the records are consistent, not that the estimate was reproduced, the rationale was sufficient, the list of rivals was exhaustive, or the wording was entailed. Do not use the checker to generate or approve causal wording.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

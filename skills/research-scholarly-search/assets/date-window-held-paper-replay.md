@@ -7,7 +7,7 @@ Use the existing offline checkers to answer two separate questions: did the save
 From a source checkout with Node.js 22 or later:
 
 ```sh
-node --test test/date-window-held-paper-replay.test.mjs
+node --test test/research-scholarly-search/date-window-held-paper-replay.test.mjs
 ```
 
 The test stages original synthetic inputs and removes them afterward. It needs no provider account, network access, PDF extractor, or real document.

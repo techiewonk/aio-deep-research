@@ -7,7 +7,7 @@ Run these checks from the checkout root to verify the PDF-page handoffs for `4af
 Without opt-in, both tests are skipped:
 
 ```powershell
-node --test --test-reporter=tap test/native-search-page-evidence.test.mjs
+node --test --test-reporter=tap test/research-scholarly-search/native-search-page-evidence.test.mjs
 ```
 
 For an opt-in run, set the installed executable and an existing disposable scratch directory using absolute local paths. Example for MiKTeX on Windows:
@@ -16,14 +16,14 @@ For an opt-in run, set the installed executable and an existing disposable scrat
 $env:AIO_NATIVE_SEARCH_PDF = '1'
 $env:AIO_NATIVE_SEARCH_PDFTOTEXT = Join-Path $env:LOCALAPPDATA 'Programs/MiKTeX/miktex/bin/x64/pdftotext.exe'
 $env:AIO_NATIVE_SEARCH_SCRATCH = 'C:/path/to/existing/disposable/scratch'
-node --test --test-reporter=tap test/native-search-page-evidence.test.mjs
+node --test --test-reporter=tap test/research-scholarly-search/native-search-page-evidence.test.mjs
 ```
 
 The test invokes the executable directly, without a shell, with a 10-second timeout per invocation. Its argument vectors are `['-v']` and `['-f', N, '-l', N, '-enc', 'UTF-8', '-eol', 'unix', '-nopgbrk', ABS_PDF, '-']`. Each test creates and removes a fresh subdirectory. An unset or `0` opt-in skips the tests; invalid configuration after opt-in, extraction errors, and mismatched output fail. No TeX, OCR, network, or installation step is needed. TAP diagnostics retain the actual executable, argument vectors, version, page text, and hashes.
 
 ## Check the handoff in criterion order
 
-1. **`4afdde6479` — Cross-index coverage.** The held bilingual fixture in `bundle-0752e6da9be30d7e.md` has four sightings of three works. The worksheet retains the exact native and translated queries and leaves `es-native-archive` unsearched with its fixture access exception and no hit count. `Stop markers` points to export row `es-toy` / `es-shared`, `stop-signs-fixture.pdf`, physical page 3: “El mapa marca la parada nocturna con un círculo.” The extractor returns that sentence on page 3, not pages 1 or 2. The worksheet rejects the same excerpt when moved to page 2.
+1. **`4afdde6479` — Cross-index coverage.** The held bilingual fixture in `held-index-coverage-and-query-translation.md` has four sightings of three works. The worksheet retains the exact native and translated queries and leaves `es-native-archive` unsearched with its fixture access exception and no hit count. `Stop markers` points to export row `es-toy` / `es-shared`, `stop-signs-fixture.pdf`, physical page 3: “El mapa marca la parada nocturna con un círculo.” The extractor returns that sentence on page 3, not pages 1 or 2. The worksheet rejects the same excerpt when moved to page 2.
 2. **`373e06dc91` — Scoped retrieval.** The existing kite ledger's `north` / `results` / `v2` scope indexes `pdf-a` and `pdf-b` and reports `pdf-missing`, which has no generated file. The literal query `Paper kites use blue labels.` returns only `p-a` (page 2), finding 1 of 1 expected hits. The same phrase is present in `p-section` (page 5) and is returned only when the test switches to `appendix`. The fixture-generated negative-control claim `Paper kites fill ten shelves.` receives `unsupported`, with no source locator.
 
 ## Compare raw bytes

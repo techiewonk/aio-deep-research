@@ -29,7 +29,7 @@ Rerun preserves row identity and transformations; every exclusion is accounted f
 
 ## Offline R24 → R25 example
 
-From the repository root, run `node --test test/prepared-data-handoff.test.mjs`. The test uses invented observations and a station lookup, not study data. `id` identifies one pair, `station` is the lookup key, and `baseline` and `candidate` are integers in fixture units. An explicit `null` candidate marks a missing measurement. The version 1 exclusion decision records `pair-03` as `missing-candidate`; the validator rejects undocumented omissions, exclusions of complete pairs, and duplicate JSON keys.
+From the repository root, run `node --test test/research-data-preparation/scripts/validate-exclusion-decision.test.mjs`. The test uses invented observations and a station lookup, not study data. `id` identifies one pair, `station` is the lookup key, and `baseline` and `candidate` are integers in fixture units. An explicit `null` candidate marks a missing measurement. The version 1 exclusion decision records `pair-03` as `missing-candidate`; the validator rejects undocumented omissions, exclusions of complete pairs, and duplicate JSON keys.
 
 The test derives key counts from both join inputs and the observed output count from the actual left join. A duplicate lookup grows the join from four rows to six. Even though the six rows agree with the checker’s prediction, the many-to-one check fails and no R25 handoff is produced. With the corrected lookup, three pairs reach the existing runner and descriptive summary. The test links the original fixture and decision bytes, serialized join tables and worklist, prepared bytes, and execution and analysis revisions by SHA-256.
 
@@ -37,7 +37,7 @@ This example checks one fixed transformation and a descriptive denominator. The 
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic data preparation fixture index](assets/synthetic-fixture-index.md) for workflow-specific checks and known gaps.
 
 ## Additional held-record replays
 

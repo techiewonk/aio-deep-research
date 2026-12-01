@@ -65,4 +65,4 @@ The checker does not interpret licenses, authenticate a reviewer or source, comp
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See the [synthetic fixture index](assets/synthetic-fixture-index.md) for scope-specific checks and known gaps.

@@ -33,4 +33,4 @@ Run the bounded record check with Node.js from the skill directory:
 node scripts/check-variable-role-and-se-lineage.mjs assets/variable-role-and-se-lineage.md
 ```
 
-The check reads one small local fixture, rejects missing or misbound covariance evidence, and reports convention differences by fit. It compares recorded labels; it does not open source locators or calculate standard errors.
+The check reads one small local fixture, rejects missing or misbound covariance evidence, and reports convention differences by fit. It compares recorded labels; it does not open source locators or calculate standard errors. For fit-specific diagnostics, residual covariance choices, eligible-ID parity across nested fits, and fingerprint-bound table/figure exports, see the [fit diagnostics and export audit](fit-diagnostics-and-export-audit.md).

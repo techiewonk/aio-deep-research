@@ -16,6 +16,8 @@ Topic, intended contribution, target population or system and plausible evidence
 3. Classify the intended claim as descriptive, causal, interpretive, or formal. Read the wording as well as the label: asking whether something caused an outcome is causal even if the record says otherwise.
 4. Check whether the proposed evidence can answer the question. If the only recorded design is descriptive, hold an explicitly causal question at R04. Either record a genuinely descriptive question as a new revision or return to study design for a separate assessment; do not clear the hold by changing the label alone.
 
+Between the source-linked shortlist and the frozen question, use the [R04 framing decision worksheet](assets/framing-decision-worksheet.md) to compare formulations, document what would change the decision, and prepare the local framing record.
+
 ## Handoff
 
 Keep the held question and its disposition for traceability. For a descriptive reframe, retain the unit, scope, and source revisions unless there is a documented reason to change them. Freeze the corrected question together with those fields and the exact recorded design revision. Give the frozen record and its receipt to `research-protocol-review` (R20) as inputs; they do not replace the exact protocol, analysis plan, feasibility evidence, or any required approvals.
@@ -32,7 +34,7 @@ The JSON object has `schemaVersion: 1`, `question: {text, claimKind, unit, scope
 
 A well-formed causal record yields `held-for-reframing` and no protocol handoff. A well-formed descriptive record yields `for-protocol-review` and carries the question, unit, scope, design and cited revisions without rewriting them. Both are routing receipts (exit 0), not protocol findings. Invalid inputs, including duplicate JSON keys or a stale input digest, yield no receipt (exit 1). The checker does not infer intent from prose, open or authenticate sources, compare question history, or assess the design. Record assumptions and unresolved limitations for the reviewer. Neither outcome validates the design or approves execution.
 
-From the repository root, run `node --test test/question-protocol-handoff.test.mjs` for the offline synthetic exercise. It tests the held causal question, the descriptive correction with the same unit, scope and sources, and rejection of stale or invalid inputs.
+From the repository root, run `node --test test/research-question-framing/scripts/check-question-handoff.test.mjs` for the offline synthetic exercise. It tests the held causal question, the descriptive correction with the same unit, scope and sources, and rejection of stale or invalid inputs.
 
 ## Acceptance check
 

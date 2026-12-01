@@ -1,6 +1,6 @@
 # Offline announcement event windows
 
-From the repository root, run `node --test test/held-event-window.test.mjs`. The test checks six invented announcements against a frozen calendar and hand-calculated expected rows. It uses no market feed, exchange calendar, or options model.
+From the repository root, run `node --test test/research-data-preparation/scripts/check-held-event-window.test.mjs`. The test checks six invented announcements against a frozen calendar and hand-calculated expected rows. It uses no market feed, exchange calendar, or options model.
 
 The [checker](../scripts/check-held-event-window.mjs) exports the frozen `events` and `sessions` and the function `eventWindows(events, sessions)`. Each session has a unique `session` label, UTC `closeAt`, a `basis` label for the close, and a positive `close` (or `null`). The calendar is for a single series and must be in strictly increasing close-time order. Each event has a unique `id`, UTC `announcedAt`, finite `actual`, `consensus`, and a nonnegative `suppliedOptionsImpliedMove` expressed as a fraction. Use `null` for a missing consensus or implied move; use UTC timestamps with second precision and a `Z` suffix.
 

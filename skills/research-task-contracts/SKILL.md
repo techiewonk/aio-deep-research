@@ -82,4 +82,4 @@ The synthetic tests exercise independently startable tasks, unknown blockers, un
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+Use [local planning preflight and handoff](assets/local-planning-preflight-and-handoff.md) to prepare briefs, check action scope, or preview screening imports. Use [bounded research handoff replay](assets/bounded-research-handoff-replay.md) to check independent returns against the current plan. See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for other scope-specific checks and known gaps.

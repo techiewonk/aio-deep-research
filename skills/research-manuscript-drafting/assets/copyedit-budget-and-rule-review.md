@@ -43,7 +43,7 @@ Version 1 checks a small literal agreement pattern (`The counts/values/totals` f
 ## Checkout tests
 
 ```sh
-node --test test/copyedit-budget-and-rule-review.test.mjs test/located-copyedit-review.test.mjs
+node --test test/research-manuscript-drafting/scripts/check-copyedit-budget-and-rule-review.test.mjs test/research-manuscript-drafting/located-copyedit-review.test.mjs
 ```
 
 The first suite exercises the audit, the 300-to-240 budget and blocker, the boundary-condition check, and the pinned rule profile. The second supplies the common fidelity fixture: accept an agreement correction and independently flag the altered hedge, lost unit, and changed citekey at their exact source spans.

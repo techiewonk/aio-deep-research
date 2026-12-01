@@ -18,3 +18,12 @@ In the synthetic example, the draft traces the west-desk hours to the first quer
 In a separate check, omitting the unsupported claim from the candidate final leaves the draft and failed attempt intact. A current passing audit and a cited source dated on the cutoff yield `clear-on-held-records`. Changing only the report makes the audit stale; changing only the source date to after the cutoff blocks clearance even with a current passing audit. Inspect the claim reason (`after-cutoff`) separately from the gate blocker (`unresolved-final-claims`).
 
 Treat malformed input as a failed check, not as a clean gate. The checker does not authenticate approvals, attest review independence, assess paraphrases, verify publication dates outside the held record, or authorize release. A trace confirms an exact text match to the pinned local excerpt, not the truth of the claim.
+
+## Workshop spare card replay
+
+In the `2ddbf6` workshop fixture, the first held query, `fold-cards`, checks the morning card. The draft `Card notes` traces “Card A is on the yellow mat.” to `first-read` on June 1, 2025. The second query, `latest-cards`, is pinned to the first and checks the updated card. `Workshop notes` traces “Card B is on the blue mat.” to `second-read` on the June 2 cutoff. Each claim carries its own query and source digests and an exact byte span. Keep `no-card`, the second query’s failed spare-card lookup, with its reason and no source or span.
+
+- **Original:** Changing the final title after the audit leaves both main-card claims traced, but the unresolved spare-card claim and stale audit block the final. Removing only the unsupported final claim and auditing the exact candidate clears it on held records. Keep the original draft, unresolved draft claim and failed attempt.
+- **Consolidated:** Verify both main-card bindings and the failed attempt on the candidate without the unsupported final claim. A title-only change yields `stale-audit`. Independently, change only the second checked source date to June 3 and rebind the audit; `after-cutoff` still leaves the final claim unresolved. A current passing audit does not settle the date issue.
+
+The query approvals and the audit in this example are synthetic declarations; no search or review is initiated.

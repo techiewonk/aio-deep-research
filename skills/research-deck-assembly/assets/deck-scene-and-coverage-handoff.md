@@ -18,7 +18,7 @@ Use the [declared visual review fixture](visual-evidence/seed-review.json) on it
 Run from a checkout root:
 
 ```sh
-node --test test/deck-scene-and-coverage-handoff.test.mjs test/deck-visual-evidence.test.mjs test/deck-notes-revision-proof.test.mjs
+node --test test/research-deck-assembly/deck-scene-and-coverage-handoff.test.mjs test/research-deck-assembly/deck-visual-evidence.test.mjs test/research-deck-assembly/deck-notes-revision-proof.test.mjs
 ```
 
 The existing optional render test requires an explicit `DECK_NOTES_PROOF_CHROMIUM` opt-in to a trusted, preinstalled local executable. It uses an offline disposable profile and renders only the existing synthetic visual-review fixtures. Without opt-in, record the actual render as skipped; the declared checks and byte-level notes check still run. This option does not exercise the media element in the original coverage case.

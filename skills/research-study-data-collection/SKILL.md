@@ -24,3 +24,7 @@ Collection ledger with raw-input versions and deviations. Identify exact sources
 ## Acceptance check
 
 A reviewer can distinguish collected data, excluded data and data that were never accessible. If the check fails, return to the stage that owns the source artifact and keep the finding open.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

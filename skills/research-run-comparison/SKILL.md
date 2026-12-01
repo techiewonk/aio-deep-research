@@ -20,3 +20,7 @@ The helper checks exact metadata and finds both values at the requested step. If
 For multiple metrics, compare each under its own definition. Report downstream outcomes separately from proxies and report uncertainty or repeated-run evidence before drawing a research conclusion.
 
 For an explicitly planned single-factor comparison, add `factorPlan` with `change` (one factor name) and `controlled` (the other required names). Supply `factorDigests` on each run: an object mapping every planned name to a SHA-256 digest of the exact frozen setting. Use a consistent canonical representation across runs. The checker exits nonzero if a second factor changes, the intended one does not change, or a factor is missing or outside the plan. A comparable delta is retained for descriptive use. A pass compares declared digests only; it does not prove the manifests are complete or establish causality.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

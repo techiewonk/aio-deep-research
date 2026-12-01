@@ -11,4 +11,4 @@ Pass four arguments in order: the hold `Buffer`, its expected lowercase SHA-256,
 
 For example, four saved rows `A→C`, `B→C`, `A→D`, `A→C` yield three directed edges. `A→C` points to lines 2 and 5. There is one co-citation witness for `C` and `D` (the work `A`) and one coupling witness for `A` and `B` (the reference `C`). With `D` unavailable, the receipt reports partial coverage, not a completed empty branch for `D`.
 
-From the repository root, run the synthetic fixture and rejection checks with `node --test test/held-citation-projection.test.mjs`.
+From the repository root, run the synthetic fixture and rejection checks with `node --test test/research-scholarly-search/scripts/check-held-citation-projection.test.mjs`.

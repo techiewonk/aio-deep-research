@@ -22,7 +22,7 @@ For both cases, reuse the separate offline HTML proof. `deck-visual-evidence.tes
 Set `AIO_TEST_SCRATCH` to an existing absolute scratch directory and `AIO_TEST_PDFLATEX`, `AIO_TEST_PDFTOTEXT`, and `AIO_TEST_PDFTOPPM` to absolute paths to trusted, preinstalled binaries. pdfLaTeX needs the local standard `article` class and fonts. The test accepts only its fixed, hash-pinned synthetic TeX, disables shell escape and automatic installs or generation, and removes the temporary build directories. Missing tools skip the corresponding render test, not the source checks.
 
 ```sh
-node --test test/deck-overflow-and-timing-retest.test.mjs test/deck-visual-evidence.test.mjs test/deck-notes-revision-proof.test.mjs
+node --test test/research-deck-assembly/deck-overflow-and-timing-retest.test.mjs test/research-deck-assembly/deck-visual-evidence.test.mjs test/research-deck-assembly/deck-notes-revision-proof.test.mjs
 ```
 
 The shared browser check requires a separate opt-in: set `DECK_NOTES_PROOF_CHROMIUM` to an absolute path to trusted, preinstalled Chrome or Chromium. It uses a disposable profile and offline page loading; without the setting no new browser result is inferred.

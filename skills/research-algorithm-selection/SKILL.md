@@ -23,3 +23,7 @@ Algorithm decision with baseline and acceptance cases. Identify exact sources or
 ## Acceptance check
 
 A reviewer can trace the selected method to the problem and test a known case. If the check fails, return to the stage that owns the source artifact and keep the finding open.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

@@ -41,6 +41,6 @@ An answer in a different section does not fulfill the promise. A missing or chan
 
 ## Synthetic cases
 
-Two current tile-count outputs can be placed while a held but withdrawn table is rejected. In separate comparison and estimate sections, moving the comparison answer to the estimate section leaves the former unanswered; replacing `Δn` with `Δm` is a second finding. A different opening promises a negative case and replication instructions; an absent owner or missing supporting bytes blocks it. Under a fitting word cap, neither a disputed claim nor a proposed exhibit is resolved by recording a plan approval. In a source checkout, run `node --test test/outline-display-and-promise-trace.test.mjs` for these fixtures.
+Two current tile-count outputs can be placed while a held but withdrawn table is rejected. In separate comparison and estimate sections, moving the comparison answer to the estimate section leaves the former unanswered; replacing `Δn` with `Δm` is a second finding. A different opening promises a negative case and replication instructions; an absent owner or missing supporting bytes blocks it. Under a fitting word cap, neither a disputed claim nor a proposed exhibit is resolved by recording a plan approval. In a source checkout, run `node --test test/research-manuscript-drafting/outline-display-and-promise-trace.test.mjs` for these fixtures.
 
 Build and rendered-document checks belong in submission packaging. This outline check does not run a compiler, render a display, inspect a PDF or prepare or release a submission.

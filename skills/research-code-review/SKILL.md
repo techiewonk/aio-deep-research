@@ -33,3 +33,7 @@ For a runnable example, use `node scripts/check-review-receipt.mjs assets/synthe
 The receipt records `schemaVersion: 1`, `kind: "code-review-receipt"`, `scope` (`id`, `kind` of `diff` or `file`, and `sha256`), plus `checks` and `findings`. Each check names `id`, `required`, `status` (`passed`, `failed`, or `not-run`), `scopeSha256`, and `reason`; at least one check is required. `scopeSha256` binds an observed or planned check to the exact bytes it applies to. Updating the receipt's outer scope does not carry checks forward. Each finding names `id`, `severity` (`blocking` or `advisory`), `status` (`open` or `resolved`), `location`, and `evidence`. Resolve it only with `resolution` naming the current `scopeSha256`, a passed `checkId`, and observed `evidence`.
 
 A changed artifact, unfinished required check, or unresolved blocking finding returns `not-ready`. Open advisory findings remain visible. `checks-recorded` only means the supplied metadata is consistent; the helper does not run tests, inspect the code, authenticate the reviewers, or grant release approval.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

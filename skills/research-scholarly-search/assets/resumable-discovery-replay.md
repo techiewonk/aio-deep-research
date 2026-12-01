@@ -7,7 +7,7 @@ Replay one already-held response against the cursor saved in an interrupted disc
 From a source checkout with Node.js 22 or later:
 
 ```sh
-node --test test/resumable-discovery-replay.test.mjs
+node --test test/research-scholarly-search/resumable-discovery-replay.test.mjs
 ```
 
 The example begins with overlapping July 6–13 and July 11–17, 2026 windows. `tiles` resumes at its saved cursor after page 1. Page 2 adds first-seen `tray` v1 and revised `grid` v2, but signals another page, so `tiles` stays incomplete. The `mosaics` timeout stays visible. The report records `repeat` v1 as a repeat instead of reporting it again, and excludes `outside` v1 because its July 10 revision predates the current window. The retained candidates rank by their recorded scores; the supplied `tray` text is labeled `abstract-only`.

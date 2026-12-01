@@ -17,7 +17,7 @@ Exact draft, target criteria, analysis evidence, and review scope. If a required
 4. request precise closure conditions.
 5. do not rewrite evidence during review.
 
-For a scoped recorded-value review, bind each finding to the affected draft passage, results row, and exact checker receipt. Capture the author's disposition separately from the review. The repository fixture `node --test test/manuscript-review-closure.test.mjs` demonstrates a denominator discrepancy and a usable closure criterion. It does not judge the manuscript's scientific contribution or authenticate the participants.
+For a scoped recorded-value review, bind each finding to the affected draft passage, results row, and exact checker receipt. Capture the author's disposition separately from the review. The repository fixture `node --test test/research-revision-verification/manuscript-review-closure.test.mjs` demonstrates a denominator discrepancy and a usable closure criterion. It does not judge the manuscript's scientific contribution or authenticate the participants.
 
 - [Check review applicability and critical findings](assets/applicability-and-critical-review-gate.md): exclude genuinely inapplicable criteria without letting a high score override an open critical issue.
 - [Replay objections ground by ground](assets/per-ground-objection-replay.md): a response to one objection does not answer a different one.

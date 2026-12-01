@@ -1,5 +1,4 @@
 import { createHash } from 'node:crypto';
-import { parsePinnedRecord } from '../../research-task-contracts/scripts/check-revision-bound-slice-evidence.mjs';
 
 // Replay inert fixture records only. No execution, playback, or export approval.
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -7,6 +6,22 @@ const validDigest = value => typeof value === 'string' && /^[0-9a-f]{64}$/.test(
 const positiveSeconds = value => Number.isSafeInteger(value) && value > 0 && value <= 3600;
 const text = value => typeof value === 'string' && value.trim().length > 0;
 const need = (ok, message) => { if (!ok) throw new Error(message); };
+
+// Deliberately accepts only the compact JSON.stringify representation, rejecting duplicate keys and ambiguous numbers.
+export function parsePinnedRecord(bytes, expectedSha256) {
+  need(Buffer.isBuffer(bytes) && bytes.length <= 16 * 1024, 'Expected at most 16 KiB of bytes.');
+  need(validDigest(expectedSha256) && digest(bytes) === expectedSha256, 'Record pin mismatch.');
+  let value;
+  try {
+    const source = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
+    value = JSON.parse(source);
+    need(JSON.stringify(value) === source, 'Expected compact JSON without duplicate keys.');
+  } catch {
+    throw new Error('Expected compact UTF-8 JSON without duplicate keys.');
+  }
+  return value;
+}
+
 const read = ({ bytes, sha256 }) => parsePinnedRecord(bytes, sha256);
 
 function timecode(scenes) {

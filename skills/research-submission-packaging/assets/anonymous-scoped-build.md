@@ -11,7 +11,7 @@ The fixture's checks are deliberately narrow. Absence of the known marker is not
 
 ## Run the synthetic exercises
 
-From the source checkout, invoke `node --test test/anonymous-scoped-build.test.mjs test/scientific-edit-build-boundary.test.mjs` using a trusted installed Node executable by absolute path. The default tests exercise digest and scope records with fixture PDFs; they do not compile, inspect metadata, or rasterize. For local tool checks, set the relevant variables to explicit trusted absolute executable paths:
+From the source checkout, invoke `node --test test/research-submission-packaging/anonymous-scoped-build.test.mjs test/research-submission-packaging/scientific-edit-build-boundary.test.mjs` using a trusted installed Node executable by absolute path. The default tests exercise digest and scope records with fixture PDFs; they do not compile, inspect metadata, or rasterize. For local tool checks, set the relevant variables to explicit trusted absolute executable paths:
 
 - `AIO_TEST_PDFLATEX`: builds the original and two fresh candidates from fixed synthetic inputs, with shell escape and automatic package installation disabled. Without it, the local-build test is skipped.
 - `AIO_TEST_PDFINFO` and `AIO_TEST_PDFTOTEXT`: both required to inspect the compiled candidates. Without either, anonymity is `not-run`; the actual build may still run.

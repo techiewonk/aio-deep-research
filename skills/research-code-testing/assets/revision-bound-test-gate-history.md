@@ -37,7 +37,7 @@ The checker accepts one fixed case name from the tables below. Exit `0` means it
 
 The checker reads held synthetic receipts only. It does not run a scanner, target, path selector, schema validator, independent rerun, or pipeline. The history figures apply only to the matched example pair. For a separate exercise that actually computes on a local toy fixture, see [Test gate coverage for a synthetic study](owned-test-gate-coverage.md).
 
-Repository checkout verification: `node --test test/revision-bound-test-gate-history.test.mjs`. Observed on Node `v22.17.0`, Windows x64: 10 passed, 0 failed, 0 skipped. SHA-256 of the verified file bytes:
+Repository checkout verification: `node --test test/research-code-testing/scripts/check-revision-bound-test-gate-history.test.mjs`. Observed on Node `v22.17.0`, Windows x64: 10 passed, 0 failed, 0 skipped. SHA-256 of the verified file bytes:
 
 - Checker: `63d962a5f09685b48169125c43c6f4a6bfbf7eb10041184cd2e3c904ad519b37`
 - Repository tests: `f09a1857d06d2cc53498ab9e13fe14a7eb8a935ca0846846242afa704f10c059`

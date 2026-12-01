@@ -33,4 +33,4 @@ Keep the ledger, response matrix (including declined requests), exact revisions,
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+See [revision intake and venue packet replays](assets/revision-intake-and-venue-packet-replays.md) for the base lifecycle checks, the separate two-round packet, and their limits.

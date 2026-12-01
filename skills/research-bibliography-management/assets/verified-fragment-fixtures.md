@@ -2,13 +2,13 @@
 
 These local replays exercise specific acceptance cases. Use the recorded assumptions and limits; an unperformed test remains open. These examples do not authorize external activity.
 
-- [Preview note creation and attachment relocation](fragment-036e769920b33ef0.md)
-- [Preview a scoped reference library intake](fragment-1be73073fd3babfe.md)
-- [Replay pinned citation styles](fragment-252e9ce05e67cf0c.md)
-- [Reconcile synthetic scholarly authorities](fragment-287f5ccaa6f03322.md)
-- [Replay recorded DOI metadata](fragment-3f9e50bb518ea524.md)
-- [Preview and reconcile held bibliography evidence](bundle-50a05394b8ce4f57.md)
-- [Scoped reference intake and numeric citation checks](bundle-0cb23ed961ee31b3.md)
-- [Replay held bibliography decisions](bundle-2f4cfc0d7ecdb2fe.md)
-- [Replay local bibliography exceptions](bundle-9c272653ba301d9a.md)
+- [Preview note creation and attachment relocation](note-creation-and-attachment-relocation-preview.md)
+- [Preview a scoped reference library intake](scoped-paginated-reference-intake.md)
+- [Replay pinned citation styles](pinned-csl-rendering-replay.md)
+- [Reconcile synthetic scholarly authorities](scholarly-work-author-organization-identity.md)
+- [Replay recorded DOI metadata](recorded-doi-format-replay.md), including [recorded metadata profiles and original-byte limits](recorded-doi-format-replay.md#recorded-metadata-profiles-and-original-byte-limits)
+- [Preview and reconcile held bibliography evidence](held-bibliography-evidence-preview.md)
+- [Scoped reference intake and numeric citation checks](scoped-reference-intake-and-numeric-citation-proof.md), including the [numeric proof](scoped-reference-intake-and-numeric-citation-proof.md#numeric-proof)
+- [Replay held bibliography decisions](authority-freshness-and-interchange-replay.md)
+- [Replay local bibliography exceptions](held-bibliography-exception-replay.md)
 - [native bibliography diagnostics](native-bibliography-diagnostics.md)

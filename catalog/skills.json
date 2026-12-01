@@ -405,6 +405,11 @@
       "id": "research-deck-assembly",
       "phase": "R33",
       "summary": "Assemble a local research deck from reviewed materials with traceable sources."
+    },
+    {
+      "id": "research-evidence-index",
+      "phase": "R44",
+      "summary": "Link versioned evidence already on hand and run scoped historical queries without changing the linked records."
     }
   ],
   "packs": [

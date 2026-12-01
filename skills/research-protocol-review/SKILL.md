@@ -24,7 +24,7 @@ Record the disposition, exact candidate revision, findings ledger, closure evide
 
 [The timing fixture](assets/synthetic-timing-review.json) uses a fictional file-labeling task. The analysis plan specifies `12 s per label`; protocol v1 says `12 ms per label`. Keep a blocking finding at the v1 timing rule, with a closure criterion requiring the candidate's rule to match the pinned analysis plan. Protocol v2 corrects the unit but remains blocked until an independent review records closure on those exact bytes.
 
-The repository regression `test/protocol-review-pilot-handoff.test.mjs` exercises this handoff with the existing `research-claim-audit` reported-values checker and `research-revision-verification` checker. The first compares extracted values, not whole documents; the second checks recorded closure links, not reviewer identity or approval. If those companion skills are not installed, make the comparison and verify the links explicitly. This example does not run a pilot.
+The repository regression `test/research-protocol-review/assets/synthetic-timing-review.test.mjs` exercises this handoff with the existing `research-claim-audit` reported-values checker and `research-revision-verification` checker. The first compares extracted values, not whole documents; the second checks recorded closure links, not reviewer identity or approval. If those companion skills are not installed, make the comparison and verify the links explicitly. This example does not run a pilot.
 
 ## Acceptance check
 

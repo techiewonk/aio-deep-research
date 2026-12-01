@@ -2,7 +2,7 @@
 
 A passing review on identical candidate bytes is not transferable between runs. This synthetic exercise replays recorded evidence without dispatching a reviewer, rerunning a check on the candidate, or authorizing any action.
 
-From a source checkout, run `node --test test/review-cap-evidence-replay.test.mjs`. The test uses the existing `scripts/check-bounded-review-rounds.mjs` checker, tiny synthetic local files, and an exact candidate and ledger SHA-256 for each snapshot. It does not depend on a previous checkout or any external service.
+From a source checkout, run `node --test test/research-revision-verification/review-cap-evidence-replay.test.mjs`. The test uses the existing `scripts/check-bounded-review-rounds.mjs` checker, tiny synthetic local files, and an exact candidate and ledger SHA-256 for each snapshot. It does not depend on a previous checkout or any external service.
 
 | Recorded situation | Replay at cap | Required findings still open |
 | --- | --- | --- |

@@ -22,7 +22,13 @@ The held windows are May 3–9 and May 8–13, 2026. The baseline reached its te
 With Node.js 22+, run the synthetic regression **from a repository checkout**:
 
 ```text
-node --test test/discovery-enrichment-handoff.test.mjs
+node --test test/research-scholarly-search/discovery-enrichment-handoff.test.mjs
 ```
 
 The regression uses fixed pins for the two snapshots, held text, excerpt receipt, and review record. It composes the existing discovery and excerpt tools in a bounded fixture. It is not a bundled digest generator or a general-purpose review validator. It does not test live discovery, retrieval, permission verification, or semantic entailment.
+
+## Dated shortlist and note reconciliation
+
+`datedTriage` accounts for exact work-revision duplicates, out-of-window items, inaccessible items and the dated shortlist. A held note must match the revision and backlink. If a required note is missing or mismatched, the handoff remains open; no note is fabricated or probed on disk.
+
+This is a shortlist-note receipt, not the approved excerpt review in [the discovery digest](#assemble-the-digest-offline).

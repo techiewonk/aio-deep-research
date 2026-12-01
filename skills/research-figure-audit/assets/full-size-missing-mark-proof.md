@@ -11,7 +11,7 @@ $env:FIGURE_PROOF_QT_PYTHON = 'C:\absolute\path\to\python.exe'
 $env:FIGURE_PROOF_PDFTOPPM = 'C:\absolute\path\to\pdftoppm.exe'
 $env:FIGURE_PROOF_PDFIMAGES = 'C:\absolute\path\to\pdfimages.exe'
 $env:FIGURE_PROOF_SCRATCH = 'C:\absolute\path\to\existing\scratch'
-& 'C:\absolute\path\to\node.exe' --test test/full-size-missing-mark-proof.test.mjs
+& 'C:\absolute\path\to\node.exe' --test test/research-figure-audit/full-size-missing-mark-proof.test.mjs
 ```
 
 The source-checkout test pins the generated fixtures and prints artifact hashes, tool versions, measurements, and locators in TAP diagnostics. Without the Python selection, both SVG measurements report `not-tested`; without both Poppler selections, the PDF measurement reports `not-tested`. An explicitly selected but failing tool is a test failure. The byte audit and receipt checks run without these optional tools.

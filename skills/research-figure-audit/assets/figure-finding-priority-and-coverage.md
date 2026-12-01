@@ -23,7 +23,7 @@ These examples use a full 2.5 × 1.25 in SVG viewport sampled at 96 dpi (240 × 
 Select trusted, preinstalled tools by absolute path: Python with PySide6 in `FIGURE_PROOF_QT_PYTHON`, and Poppler tools in `FIGURE_PROOF_PDFTOPPM`, `FIGURE_PROOF_PDFTOTEXT`, and `FIGURE_PROOF_PDFIMAGES`. The latter is for the separate two-width raster check. Set `FIGURE_PROOF_SCRATCH` to an existing scratch directory if needed. Run from the checkout root:
 
 ```text
-node --test test/figure-finding-priority-and-coverage.test.mjs test/sized-label-and-contrast-proof.test.mjs test/full-size-missing-mark-proof.test.mjs
+node --test test/research-figure-audit/figure-finding-priority-and-coverage.test.mjs test/research-figure-audit/sized-label-and-contrast-proof.test.mjs test/research-figure-audit/full-size-missing-mark-proof.test.mjs
 ```
 
 Unselected renderers leave their checks `not-tested`; the byte-pin checks still run. The reference run used offscreen Qt SVG 6.9.2 and Poppler 24.04.0. The diagnostics bind observations to the exact synthetic inputs and rendered output. They are not a viewer receipt. An independent reading and accessibility review was not performed; record one separately on the delivered export rather than inferring it from these probes.

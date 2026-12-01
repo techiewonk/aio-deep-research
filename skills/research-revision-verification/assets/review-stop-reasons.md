@@ -19,5 +19,5 @@ The bounded-round checker checks declaration consistency and the final candidate
 From the checkout root, run the focused synthetic cases:
 
 ```sh
-node --test test/review-stop-reasons.test.mjs
+node --test test/research-revision-verification/review-stop-reasons.test.mjs
 ```

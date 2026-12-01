@@ -51,9 +51,17 @@ Export writes the tally to a file.
 In a checkout, run:
 
 ```sh
-node --test test/manuscript-module-evidence.test.mjs
+node --test test/research-manuscript-drafting/manuscript-module-evidence.test.mjs
 ```
 
 The replay checks the saved SHA-256 pins for the idea report, notebook and plan before invoking the [manuscript plan checker](../scripts/check-manuscript-plan.mjs) with a separate review record. It anchors each full idea sentence and each present cell’s serialized `source` value by zero-based, end-exclusive UTF-8 byte offsets. The export row has no evidence span and no display. The checker should return exit `1` (`not-ready`) with `missing-evidence` and `open-claim-item` for `export`, while preserving the matching approval and the two placements. A notebook byte change and a placement edit invalidate different pins; neither is fixed by copying an old approval onto a new plan.
 
 For another local case, reconcile each declared module by inspection, use only the observed code as evidence, and archive the reviewed bytes and their pins separately from the working copies. Give the reviewer the exact plan file, with both display decisions and the owned gap, before recording a fresh declaration. The checker reads bytes without executing code or authenticating the reviewer. It does not discover missing modules, decide whether code supports a claim, or confer release approval.
+
+## Visible notebook provenance
+
+Use the [tagged notebook fixture](contribution-methods-and-outline-review.md#reconcile-the-design-protocol-and-run) at its original location. The handoff exposes three dated entries; put only those visible locators in the reproducibility appendix and use the recorded entry dates rather than manuscript edit dates. Record that an inaccessible restricted attachment was not used. Do not infer or retrieve its contents or rely on it to complete the draft. This visibility check does not execute or inspect an unavailable notebook.
+
+## Code-line Methods crosswalk
+
+For the [two-module crosswalk](derivative-and-methods-provenance.md#prepare-a-two-module-methods-crosswalk), retain the ordered IDs, localized prose, exact code symbols, distinct bottlenecks and questions, and rationale with `untested` or `not-stated` status. Each anchor includes revision, file, whole-file digest, one-based line and exact excerpt. Compare a claimed implementation difference at its declared line, not by searching other lines. Hand off interface mismatches with the chapter revision and both code locators. Keep literal `from`/`to` IDs and matching `output`/`input` strings separate from the objective: each distinct identifier in the fixture's simple ASCII expression, including the left-hand symbol, needs a definition. A missing definition blocks that objective independently. This is not execution, type checking, evaluation of the expression, proof of rationale or performance evidence.

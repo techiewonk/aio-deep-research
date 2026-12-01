@@ -33,7 +33,7 @@ The seeded required dependency boundary has no check: it is advisory-only and `u
 
 Each seed's exact JSON bytes are pinned by a literal SHA-256 in the checker and independently asserted in the repository tests. The child process reads the same pinned input and reports its digest with the recomputed total. This is a second implementation of the arithmetic in a separate local process, not verification by a second person, CI provider, machine, or environment. The examples exercise a local fixture schema and toy plan records, not an external schema validator, a CI workflow parser, actual dependency or deletion controls, or release or service rollout.
 
-Repository checkout verification (from the repository root): `node --test test/owned-test-gate-coverage.test.mjs`. Observed on Node `v22.17.0`, Windows x64: eight tests passed, zero failed or skipped by the test runner. The `skipped` check results in the gate reports are separate from the test-runner count.
+Repository checkout verification (from the repository root): `node --test test/research-code-testing/scripts/check-owned-test-gate-coverage.test.mjs`. Observed on Node `v22.17.0`, Windows x64: eight tests passed, zero failed or skipped by the test runner. The `skipped` check results in the gate reports are separate from the test-runner count.
 
 Evidence revisions (SHA-256 of file bytes):
 

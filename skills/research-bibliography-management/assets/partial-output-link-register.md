@@ -6,7 +6,7 @@ From a repository checkout:
 
 ```text
 node skills/research-bibliography-management/scripts/check-partial-output-link-register.mjs HELD.json HELD_SHA256 REVIEW.json REVIEW_SHA256
-node --test test/partial-output-link-register.test.mjs
+node --test test/research-bibliography-management/scripts/check-partial-output-link-register.test.mjs
 ```
 
 Pass a separate lowercase SHA-256 digest for the exact reviewed bytes of each input. In `REVIEW.json`, `heldSha256` must also match the held input's digest. Use regular files on a trusted local filesystem, not links or network shares. Each input is limited to 64 KiB of UTF-8 JSON, without a BOM, duplicate members (including escaped spellings), unknown fields, or more than eight container levels.

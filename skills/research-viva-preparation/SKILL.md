@@ -35,3 +35,7 @@ Defense brief and evidence-linked question list. Identify exact sources or revis
 ## Acceptance check
 
 Answers point to the correct thesis versions and do not make stronger claims under pressure. If the check fails, return to the stage that owns the source artifact and keep the finding open.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

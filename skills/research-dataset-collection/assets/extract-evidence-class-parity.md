@@ -7,7 +7,7 @@ Use this offline diagnostic for three bounded patterns: a missing continuation i
 From the checkout root, with Node.js 22 or newer:
 
 ```sh
-node --test test/extract-evidence-class-parity.test.mjs test/recorded-extract-group-coverage.test.mjs
+node --test test/research-dataset-collection/scripts/check-extract-evidence-class-parity.test.mjs test/research-dataset-collection/scripts/check-recorded-extract-group.test.mjs
 ```
 
 The three diagnostics use separate fixed SHA-256 pins for the exact UTF-8 fixture bytes (including the BOM and CRLFs). The separate group-coverage test exercises the combined denial, revision, and parent/component case. It checks observation dates and retrieval dates separately, withholds overlapping selections, and does not count a denied attempt as an observed zero. That fixture represents denial as a separate extract attempt, not as a numbered continuation failure within a saved extract.

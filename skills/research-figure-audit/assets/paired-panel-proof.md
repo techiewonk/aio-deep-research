@@ -20,7 +20,7 @@ Get-Command pdftoppm,pdfimages,pdftotext -CommandType Application | Select-Objec
 $env:FIGURE_PROOF_PDFTOPPM = 'C:\absolute\path\to\pdftoppm.exe'
 $env:FIGURE_PROOF_PDFIMAGES = 'C:\absolute\path\to\pdfimages.exe'
 $env:FIGURE_PROOF_PDFTOTEXT = 'C:\absolute\path\to\pdftotext.exe'
-node --test test/paired-panel-proof.test.mjs
+node --test test/research-figure-audit/paired-panel-proof.test.mjs
 ```
 
 If any of the three paths is unset, the placed-PDF/raster check is **not tested**; only the fixture and PDF byte pins are checked. With all three set, an invocation or measurement failure fails the test. The test only passes its own small, fixed synthetic PDFs to these programs.

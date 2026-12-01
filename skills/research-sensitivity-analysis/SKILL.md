@@ -42,4 +42,4 @@ A reviewer can distinguish planned results from alternatives and see which claim
 
 ## Additional local fixture replays
 
-See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.
+Use the [sensitivity flip-boundary reference](assets/sensitivity-flip-boundary.md) to distinguish an observed grid flip from minimality on the grid and to report an observed continuous bracket without extrapolating. See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for other scope-specific checks and known gaps.

@@ -2,9 +2,17 @@
 
 These local replays exercise specific acceptance cases. Use the recorded assumptions and limits; an unperformed test remains open. These examples do not authorize external activity.
 
-- [Check offline manuscript build and render evidence](bundle-7d6709a9dd1be6a2.md)
-- [Replay a compiled-manuscript preflight](bundle-d241be979c4303ca.md)
-- [Rehearse a dated PDF preflight](bundle-d9f73289b9cad40d.md)
-- [Held desk-card submission review](bundle-0e3d026e4fc191a6.md)
-- [Local submission review replay](bundle-79649dea090a2d34.md)
-- [Review a frozen submission candidate](bundle-fb5e9408c44efc4d.md)
+- [Check offline manuscript build and render evidence](offline-build-render-evidence.md)
+- [Replay a compiled-manuscript preflight](compiled-manuscript-preflight.md)
+- [Rehearse a dated PDF preflight](dated-pdf-preflight.md)
+- [Held desk-card submission review](held-desk-card-review.md)
+- [Local submission review replay](disclosure-conflict-and-bibliography-review.md)
+- [Review a frozen submission candidate](frozen-candidate-review.md)
+- [Rehearse a venue retarget and review build receipts](retarget-format-receipts-and-build-scope.md)
+- [Local manuscript packaging replay](offline-build-and-reader.md)
+- [Rehearse held submission checks](fixture-output-and-submission-evidence.md)
+- [native gy docx reference](native-gy-docx-reference.md)
+- [Article reference replay](native-article-reference-diagnostics.md)
+- [Rehearse a bilingual TeX build](native-bilingual-tex-preflight.md)
+- [Check the page budget on the exact built PDF](native-pdf-page-budget.md)
+- [Reinspect the exact manuscript candidate](native-observed-candidate-reinspection.md)

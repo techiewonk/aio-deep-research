@@ -22,7 +22,7 @@ The fixture checks no more than five body lines per page, body-word bounding box
 From a source checkout, set `AIO_TEST_PDFLATEX`, `AIO_TEST_PDFINFO`, `AIO_TEST_PDFTOTEXT`, and `AIO_TEST_PDFTOPPM` to absolute paths to trusted preinstalled executables. The test uses MiKTeX with installation and shell escape disabled, or TeX Live with shell escape and automatic TeX/font generation disabled. If tools are not selected, the render case is explicitly skipped; timing arithmetic and comparison-logic tests do not replace it.
 
 ```sh
-node --test test/deck-timing-and-export-parity.test.mjs test/deck-visual-evidence.test.mjs
+node --test test/research-deck-assembly/deck-timing-and-export-parity.test.mjs test/research-deck-assembly/deck-visual-evidence.test.mjs
 ```
 
 The diagnostics print SHA-256 digests of the outline, editable TeX, and PDF for each build. Set `AIO_TEST_SCRATCH` to an existing local scratch directory and `AIO_TEST_DECK_KEEP=1` to retain the run directory for visual inspection. In the MiKTeX 26.5 NEXT / Poppler 24.04.0 local replay, the revised outline was `1ef134fdc86db9772fbac6405301c0dbb6c61a885f048961afb101002a43c7b6` and its PDF was `0483249b392523036a4be8b5d039626457017d864e4c6933e0bd22deba312072`; a different toolchain may produce different PDF bytes. Bind your observations to the artifact you actually inspect.

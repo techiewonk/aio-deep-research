@@ -25,7 +25,7 @@ Use `check-recorded-extract-group.mjs` for a normalized worklist and a grouping 
 In the source checkout, run the independent synthetic tests together:
 
 ```sh
-node --test test/partial-archive-link-evidence.test.mjs test/recorded-extract-group-coverage.test.mjs
+node --test test/research-dataset-collection/scripts/check-partial-archive-link-evidence.test.mjs test/research-dataset-collection/scripts/check-recorded-extract-group.test.mjs
 ```
 
 The partial-page tests read actual local fixture bytes, check fixed pins, and resolve both pointers in the saved fixtures. The group tests replay recorded rows with distinct retrieval dates, a shared observation window, and simulated denial and missingness. No provider, real access denial, or unseen page is observed.

@@ -4,7 +4,7 @@ Use this check to map an already-held, synthetic bibliography export to the revi
 
 ```text
 node skills/research-bibliography-management/scripts/check-held-provider-bibliography.mjs HELD_EXPORT.json HELD_EXPORT_SHA256
-node --test test/held-provider-bibliography.test.mjs
+node --test test/research-bibliography-management/scripts/check-held-provider-bibliography.test.mjs
 ```
 
 Provide the lowercase SHA-256 of the exact reviewed UTF-8 bytes, including whitespace and line endings. Use a regular file and a private temporary directory on a trusted local filesystem, not a network share or linked input. The script reads at most 128 KiB plus a one-byte size check, allows at most eight JSON container levels and 1–32 items, and rejects unknown fields, duplicate object keys (including escaped names), duplicate item IDs, malformed UTF-8, and a BOM. It does not edit the source file. Temporary worklist and BibTeX files are removed on exit from the check.

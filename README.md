@@ -9,7 +9,7 @@
   <a href="docs/host-compatibility.md">Set up a plugin</a>
 </p>
 
-**45 research phases · 81 skill bundles in the current catalog · 21 portable roles · Node.js 22+**
+**45 research phases · 82 skill bundles in the current catalog · 21 portable roles · Node.js 22+**
 
 `aio-research` helps researchers plan work, preserve evidence, and verify what they produce. Start with one skill, choose a pack, or follow a complete workflow. Some skills are guidance; others include runnable local helpers. An installed skill is not a claim that an experiment ran or a conclusion was verified.
 

@@ -21,7 +21,7 @@ A guide key can link a truncated posting to an independently checked, pinned off
 ## Offline checkout tests
 
 ```sh
-node --test test/held-discussion-attribution.test.mjs test/mixed-source-evidence-packet.test.mjs
+node --test test/research-evidence-extraction/held-discussion-attribution.test.mjs test/research-evidence-extraction/scripts/mixed-source-evidence-packet.test.mjs
 ```
 
 The first-party fixture exercises a scholarly seed and a dedicated similarity-only hit, an official guide, two synthetic posting assertions tied to separate queries, and snippet-only, unavailable, and failed captures. It also checks exact replay, changed bytes, malformed declarations, wrong associations, and missing or invalid publication metadata. It makes no claim about real posts, providers, or platform coverage.

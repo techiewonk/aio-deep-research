@@ -24,7 +24,7 @@ Return a retrieval ledger with one outcome per requested item and a path or acce
 
 Use this route for copies already held with permission. Do not search or download. Independently read the report's DOI, title and explicit version from the held copy; note where you found them. Hash those same bytes and record the source and access basis. A title match alone is never a version match.
 
-From the package root, run `node skills/research-paper-retrieval/scripts/check-held-handoff.mjs BIBLIOGRAPHY DECISIONS`. Use an existing [bibliography worklist](../research-bibliography-management/SKILL.md) (`schemaVersion: 1`, `records` with `id`, `doi`, `title`, `year`, and `version`). This slice requires canonical lowercase DOI strings and exact title and version strings; it does not handle DOI-less records or infer aliases. It reuses local identity reconciliation and refuses merged or unresolved records. Resolve those separately before handoff.
+From the package root, run `node skills/research-paper-retrieval/scripts/check-held-handoff.mjs BIBLIOGRAPHY DECISIONS`. Use an existing [bibliography worklist](../research-bibliography-management/SKILL.md) (`schemaVersion: 1`, `records` with `id`, `doi`, `title`, `year`, and `version`). This slice requires canonical lowercase DOI strings and exact title and version strings; it does not handle DOI-less records or infer aliases. The standalone checker validates the pinned worklist locally and refuses shared DOI or PMID identities that would be merged or unresolved by the bibliography reconciler. Resolve those separately before handoff.
 
 `DECISIONS` is a UTF-8 JSON object with `schemaVersion: 1`, `kind: "held-paper-handoff"`, `bibliographySha256` (the exact worklist bytes), and `entries` with one decision per `recordId`:
 
@@ -38,3 +38,7 @@ For a ready entry, use the existing [native PDF extraction and excerpt tools](..
 ## Optional public adapter
 
 The npm package includes a local command for explicitly authorized retrieval of a public, versioned modern arXiv PDF. From the package root, run `node adapters/fetch-public-file.mjs arxiv IDvVERSION SHA256 NEW-PDF --allow-network`. Supply a trusted digest for that version. The adapter refuses redirects, non-PDF responses, files over 25 MiB, mismatched bytes and existing destinations. It does not authenticate the title, negotiate access, or extract evidence; keep inaccessible records and verify document identity separately.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

@@ -28,3 +28,7 @@ Versioned evaluation record and promotion recommendation. Identify exact sources
 ## Acceptance check
 
 A claimed improvement is supported at matched quality, and untested hosts are not implied. If the check fails, return to the stage that owns the source artifact and keep the finding open.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

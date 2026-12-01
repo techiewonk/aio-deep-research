@@ -15,9 +15,15 @@ The supported narrative is: â€œIn the inspected tray, 3 of 8 clay tiles split.â€
 From the repository root, run:
 
 ```sh
-node --test test/review-narrative-evidence-coverage.test.mjs
+node --test test/research-claim-audit/review-narrative-evidence-coverage.test.mjs
 ```
 
 The replay checks the frozen IDs against the mixed-source packet, checks the extracted excerpt against independently specified bytes, and passes it to the appraisal checker. The claim-coverage check then verifies the declared links: `tray-description` has `recorded-support` and `all-trays` has `review-needed` because both attempted links are `ineligible-evidence`. The overall claim worklist intentionally returns `not-ready`. Substituting a different passage in the same source revision makes the support declaration stale. The test passes when those limits are preserved, not when every assertion is supported.
 
 All inputs and reviewer declarations are synthetic. This replay does not search for omitted works or claims, perform an independent appraisal or entailment review, or approve a manuscript. If the draft, held source, or appraised passage changes, reopen review for that revision rather than reusing the old declaration.
+
+## Synchronized review scaffold
+
+Build the narrative and table from a single frozen inclusion snapshot. Give each included study one row and keep the role-specific text, reporting field IDs and source locators. For a systematic review, pair eligibility and appraised synthesis with effect and appraisal rows. For a scoping review, pair scope and evidence mapping with concept and coverage rows. These fields do not replace a reporting standard, and inclusion alone does not make unappraised text evidence. Use the [outline handoff](review-outline-evidence.md#synthetic-example) for blocked claims.
+
+In the [two-study replay](frozen-manuscript-handoffs.md#review-scaffold-build-both-outputs-from-one-inclusion-set), a carried-forward three-row table blocks the handoff: compare its declared count and actual row count with the newly generated narrative count. Equal counts alone cannot certify parity of the old and new sets. Flag identical text after whitespace normalization; inspect differently worded overlaps in purpose separately. No render was checked.

@@ -2,6 +2,9 @@
 
 These local replays exercise specific acceptance cases. Use the recorded assumptions and limits; an unperformed test remains open. These examples do not authorize external activity.
 
-- [Recorded sensitivity checks](bundle-4af95dd20ef6a5e0.md)
-- [Specification and reporting checks](bundle-891b00437acea805.md)
-- [Sensitivity analysis: three bounded checks](bundle-aad6b1bffb43568d.md)
+- [Recorded sensitivity checks](frozen-grid-and-falsification-sensitivity.md)
+- [Specification and reporting checks](specification-multiverse-and-reporting-audit.md)
+- [Sensitivity analysis: three bounded checks](joint-sensitivity-envelope-and-experiment-gates.md)
+- [Paired uncertainty and search integrity](paired-uncertainty-and-search-integrity.md)
+- [Sensitivity flip boundary](sensitivity-flip-boundary.md)
+- [Specification and cohort sensitivity receipts](specification-and-cohort-sensitivity.md)

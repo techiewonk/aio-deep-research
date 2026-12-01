@@ -29,3 +29,13 @@ Registration produces a demo record only for an exact active ID under the reques
 The fictional stock-to-item crosswalk retains `STOCK:00` with no match, `STOCK:01` with one match, and `STOCK:02` with two. For the teaching synonym `study glow`, `teaching-east-r3` supplies `ITEM:ARC` and `teaching-west-r8` supplies `ITEM:CUBE`; `unlisted` matches neither table. Each teaching result records both examined revisions and their digests, including empty matches. Each candidate names the table that supplied it. A missing or mismatched teaching pin blocks the lookup rather than reporting a partial result.
 
 This example does not establish real-world equivalence, approve replacements, or update any source data.
+
+## Scoped placements and locators
+
+For scoped placement, keep the catalog, layout, position and revision together even when the stable ID is shared. `reading nook` returns two distinct IDs and three placements; one placement has no position. Do not fill that position from a different layout or silently select a candidate. A disposition note cites a literal substring using zero-based, half-open offsets into the held excerpt. With no note, the lookup is unreviewed. Reviewed and provisional labels, historical merges and an unresolved obsolete label stay visible; a recorded label or note does not authenticate a review or establish equivalence. The fixture records the digest of each supplied snapshot serialization; the existing pinned checker separately enforces expected pins on lookup.
+
+This placement replay is separate from registration eligibility; exact bytes and review notes are not authority.
+
+## Evidence codes and registration
+
+The separate fictional evidence ledger retains both codes for the same workshop term with branch and release. Apply the [obsolete-ID registration rule](pinned-vocabulary-candidates.md#registration-and-reload) without dropping the ledger entry or choosing a replacement. The original external authority condition is held: a separate approval record for the exact annotation source is required. Local behavior tests cannot supply it.

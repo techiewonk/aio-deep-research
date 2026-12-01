@@ -7,7 +7,7 @@ A shared work ID does not make editions interchangeable. Cite a page only for th
 From the repository root, run the focused test with an explicitly selected local Node.js installation:
 
 ```sh
-node --test test/edition-specific-page-evidence.test.mjs
+node --test test/research-bibliography-management/scripts/check-edition-specific-page-evidence.test.mjs
 ```
 
 The test pins the exact UTF-8 bytes of a version 1 metadata snapshot (maximum 4,096 bytes). In the fixture, two synthetic ISBN-like edition IDs belong to `synthetic-work:cedar`:

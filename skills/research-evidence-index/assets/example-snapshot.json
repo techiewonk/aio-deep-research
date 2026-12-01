@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "kind": "research-evidence-index",
+  "projects": [{"id":"demo","from":"2030-01-01","through":"2030-03-31"}],
+  "records": [
+    {"project":"demo","id":"tray-claim","revision":"r1","kind":"conjecture","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","effectiveOn":"2030-01-15","assertedOn":"2030-01-13"},
+    {"project":"demo","id":"tally","revision":"r1","kind":"dataset","sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","effectiveOn":"2030-01-15","assertedOn":"2030-01-14"},
+    {"project":"demo","id":"second-tally","revision":"r2","kind":"dataset","sha256":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc","effectiveOn":"2030-02-10","assertedOn":"2030-02-08"}
+  ],
+  "aliases": [
+    {"project":"demo","alias":"held-trays","target":{"id":"tray-claim","revision":"r1"},"reviewed":true,"effectiveOn":"2030-01-20","reviewSha256":"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"}
+  ],
+  "links": [
+    {"project":"demo","id":"tally-finding","from":{"id":"tray-claim","revision":"r1"},"to":{"id":"tally","revision":"r1"},"relation":"empirical-support","effectiveOn":"2030-01-21","assertedOn":"2030-01-20","source":{"id":"tally","revision":"r1","locator":"Table 1 row 2"}},
+    {"project":"demo","id":"contrary-tally","from":{"id":"tray-claim","revision":"r1"},"to":{"id":"second-tally","revision":"r2"},"relation":"contradiction","effectiveOn":"2030-02-11","assertedOn":"2030-02-10","source":{"id":"second-tally","revision":"r2","locator":"Table 2 row 3"}},
+    {"project":"demo","id":"orphan-claim","from":{"id":"tray-claim","revision":"r1"},"to":{"id":"missing-proof","revision":"r1"},"relation":"claims-proof","effectiveOn":"2030-02-11","assertedOn":"2030-02-10"}
+  ]
+}

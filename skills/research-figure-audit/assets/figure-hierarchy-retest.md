@@ -19,7 +19,7 @@ For a separate placed-print check, use the [sized label and contrast proof](size
 Select the absolute paths of trusted, preinstalled `pdftoppm` and `pdftotext` in `FIGURE_PROOF_PDFTOPPM` and `FIGURE_PROOF_PDFTOTEXT`. Then run from the checkout root:
 
 ```sh
-node --test test/figure-hierarchy-retest.test.mjs test/sized-label-and-contrast-proof.test.mjs test/final-size-figure-review.test.mjs
+node --test test/research-figure-audit/figure-hierarchy-retest.test.mjs test/research-figure-audit/sized-label-and-contrast-proof.test.mjs test/research-figure-audit/final-size-figure-review.test.mjs
 ```
 
 Missing renderer selections leave the render tests `not-tested`; the PDF pin checks still run. To retain the hierarchy PDFs and rasters for inspection, set `FIGURE_HIERARCHY_SCRATCH` to an existing absolute scratch directory; the run prints the path of its new output directory. No source documents, installs, or network access are needed.

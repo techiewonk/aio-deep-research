@@ -5,7 +5,7 @@ Check structural correctness before timing. This local synthetic replay uses two
 From the repository root, run:
 
 ```sh
-node --test test/held-digraph-benchmark.test.mjs
+node --test test/research-algorithm-benchmarking/scripts/check-held-digraph-benchmark.test.mjs
 ```
 
 The [checker](../scripts/check-held-digraph-benchmark.mjs) exports `measureGraph(bytes, sha256)` and `compareBridgeRemoval(baseline, intervention, bridge)`. Pass each snapshot as a `Buffer` with its independently held SHA-256; the comparison takes two `{ bytes, sha256 }` records and the ordered pair to delete. The result includes the two revisions and digests, checked settings, per-node metrics, component memberships, isolates, and the component counts and delta. The checker rejects stale pins, malformed graphs, changed settings or vertices, any additional arc change, and deletion of an arc that does not split a weak component. It is bounded to 16 KiB per snapshot, 64 vertices and 512 arcs.

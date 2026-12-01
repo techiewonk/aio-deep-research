@@ -14,7 +14,7 @@ A formatting change can drop a citation or break a reference even when compilati
 From a source checkout, set `AIO_TEST_PDFLATEX` to a trusted installed MiKTeX `pdflatex` executable's absolute local path and `AIO_TEST_PDFTOPPM` to a trusted installed Poppler `pdftoppm` executable's absolute local path. Optionally set `AIO_TEST_RENDER_SCRATCH` to an existing absolute local scratch directory. Run:
 
 ```text
-node --test test/restyle-citation-and-head-conflict.test.mjs test/two-round-render-review.test.mjs
+node --test test/research-submission-packaging/restyle-citation-and-head-conflict.test.mjs test/research-submission-packaging/scripts/check-two-round-render-review.test.mjs
 ```
 
 - **Restyle and conflict:** the first test file exercises an in-memory head gate and builds only its fixed synthetic TeX, with MiKTeX's installer and shell escape disabled. It archives the base, both heads, the resolved-but-broken draft, and the repaired candidate separately. It records the mechanical failure after the first resolution, then uses new final-pass evidence and the bibliography key preflight on the repaired draft. Without `AIO_TEST_PDFLATEX`, only the head-gate test runs.

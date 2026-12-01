@@ -19,7 +19,7 @@ Change only panel B’s second value from 17 to 23 and re-export. A retains its 
 Set `FIGURE_PROOF_PDFINFO` and `FIGURE_PROOF_PDFTOPPM` to absolute paths of trusted installed Poppler executables. From the repository root, run:
 
 ```sh
-node --test test/paired-panel-composition-width.test.mjs
+node --test test/research-task-contracts/scripts/check-revision-bound-slice-evidence.test.mjs
 ```
 
 The in-memory replay also checks malformed input and intentionally defective exports. If either renderer variable is unset, the native measurement is reported as skipped, not passed; PNG and receipt checks can still run. The replay is a source test, not a bundled checker for arbitrary figures.

@@ -4,7 +4,7 @@ Use this local replay when a replacement reproduces the headline numbers but mig
 
 ## Pinned toy comparison
 
-Both toy revisions use the UTF-8 input `[1,3,5]` with no trailing newline. The required statistics are the observation count and arithmetic mean, compared exactly (zero tolerance). The required metadata are `measure: elapsed-time`, `unit: seconds`, and `inputSha256` equal to the input digest below. The replacement reports `minutes` without converting the values.
+Both toy revisions use the UTF-8 input `[1,3,5]` with no trailing newline. The required statistics are the observation count and arithmetic mean, compared exactly (zero tolerance). Both runs must satisfy the declared metadata contract: `measure: elapsed-time`, `unit: seconds`, and `inputSha256` equal to the input digest below. Matching metadata values do not establish parity if both violate the contract. The replacement reports `minutes` without converting the values.
 
 | Run | Version | Count | Mean | Unit |
 |---|---|---:|---:|---|
@@ -23,4 +23,6 @@ Both toy revisions use the UTF-8 input `[1,3,5]` with no trailing newline. The r
 
 ## Replay locally
 
-From the repository root, run `node --test test/migration-metadata-parity-hold.test.mjs`. The test uses only built-in Node modules and in-memory synthetic outputs. It checks the unit mismatch, missing metadata, matching metadata without authorization, and altered original bytes. It does not exercise a live adapter, switch a study, or rehearse an actual rollback.
+From the repository root, run `node --test test/research-software-selection/migration-metadata-parity-hold.test.mjs`. The test uses only built-in Node modules and in-memory synthetic outputs. It checks the unit mismatch, missing metadata, matching metadata without authorization, and altered original bytes. It does not exercise a live adapter, switch a study, or rehearse an actual rollback.
+
+For what a review-only parity receipt can support after this check, see the separate [staged migration example](software-selection-readiness-and-reference-fixtures.md#staged-migration).

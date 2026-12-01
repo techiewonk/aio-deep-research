@@ -25,3 +25,7 @@ Intake brief with work boundary, applicable stages and unresolved decisions. Ide
 ## Acceptance check
 
 A reviewer can locate the existing evidence and identify the next action without treating the brief as approval. If the check fails, return to the stage that owns the source artifact and keep the finding open.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

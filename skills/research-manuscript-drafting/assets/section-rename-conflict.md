@@ -54,4 +54,4 @@ We counted the labeled tiles by row.
 The samples sat in a shallow tray.
 ~~~~
 
-In a full checkout, run `node --test test/section-rename-conflict.test.mjs` from the repository root. The test reads the examples as text and uses synthetic recorded build evidence. It does not run TeX, inspect a PDF, or contact a collaboration service.
+In a full checkout, run `node --test test/research-manuscript-drafting/section-rename-conflict.test.mjs` from the repository root. The test reads the examples as text and uses synthetic recorded build evidence. It does not run TeX, inspect a PDF, or contact a collaboration service.

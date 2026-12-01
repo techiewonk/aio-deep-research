@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+- New optional skill bundle: evidence index. The catalog now includes 82 skills and 21 roles across 45 research phases; default packs are unchanged.
+- Every bundled guide, checker and fixture is now named for what it does. Numbered and hash-suffixed files were renamed, and files that only forwarded to another module or guide were removed in favor of the file they pointed to.
+- **Breaking for direct file imports:** code or commands that referenced a numbered or hash-suffixed path under `skills/` (for example `scripts/check-bundle-<hash>.mjs`) must use the descriptive name. Skill IDs, the CLI and installed packs are unchanged.
+- Source-checkout tests now mirror the skill layout (`test/<skill>/scripts/<checker>.test.mjs` and `test/<skill>/assets/<guide>.test.mjs`).
+- Bounded figure receipts are read from nonblocking stdin, and release fixtures use portable temporary paths across runner platforms.
+
 ## 0.2.0
 
 - Two new optional skill bundles: run comparison and evidence-linked deck assembly. The catalog now includes 81 skills and 21 roles across 45 research phases; default packs are unchanged.

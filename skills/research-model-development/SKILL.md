@@ -23,3 +23,7 @@ Versioned model design and evaluation plan. Identify exact sources or revisions,
 ## Acceptance check
 
 The baseline and proposed model have comparable target, metrics and split policy. If the check fails, return to the stage that owns the source artifact and keep the finding open.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

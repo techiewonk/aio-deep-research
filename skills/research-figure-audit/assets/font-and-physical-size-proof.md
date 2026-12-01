@@ -7,7 +7,7 @@ Test the final exports, not the plotting settings. This worked example uses orig
 Set `FIGURE_PROOF_PDFTOPPM`, `FIGURE_PROOF_PDFTOTEXT`, and `FIGURE_PROOF_PDFFONTS` to absolute paths of trusted, preinstalled Poppler executables. Run from the checkout root:
 
 ```text
-node --test test/font-and-physical-size-proof.test.mjs test/sized-label-and-contrast-proof.test.mjs test/final-size-figure-review.test.mjs
+node --test test/research-figure-audit/font-and-physical-size-proof.test.mjs test/research-figure-audit/sized-label-and-contrast-proof.test.mjs test/research-figure-audit/final-size-figure-review.test.mjs
 ```
 
 No renderer is searched for, downloaded, or installed. If a Poppler selection is absent, the new PDF subtest records `not-tested`; the exact-byte and PNG tests still run. The existing placed legend/label proof needs `pdftoppm` and `pdftotext`. Tools receive only the generated PDF bytes on stdin, with page, time, and output bounds. The tests check independent, fixed SHA-256 expectations before measurement, then print the input hashes, observations, findings, and (for PDF) tool versions, derived-output hashes, and warnings.

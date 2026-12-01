@@ -4,7 +4,7 @@ Use this read-only check to count blanks and flag numeric readings outside a rev
 
 ## Replay the synthetic example
 
-From the source checkout, run `node --test test/dataset-review-bounds.test.mjs`. The test supplies the original synthetic table, its predeclared bound, and two separately retained exact-byte SHA-256 pins. The expected output for that replay is:
+From the source checkout, run `node --test test/research-data-quality-audit/scripts/check-dataset-review-bounds.test.mjs`. The test supplies the original synthetic table, its predeclared bound, and two separately retained exact-byte SHA-256 pins. The expected output for that replay is:
 
 ```json
 {"schemaVersion":1,"counts":{"rows":8,"blank":2,"null":1,"absent":1,"numeric":4,"outsideReviewBound":1},"reviewRequired":true}

@@ -23,3 +23,7 @@ Versioned implementation and reproducibility handoff. Identify exact sources or 
 ## Acceptance check
 
 Expected behavior is demonstrated by fixtures independent of preferred research results. If the check fails, return to the stage that owns the source artifact and keep the finding open.
+
+## Additional local fixture replays
+
+See the [synthetic algorithm fixture index](assets/synthetic-fixture-index.md) for bounded derivation, ordered replay, and known gaps.

@@ -35,3 +35,7 @@ The report exposes the current `requestSha256`, `thesisSha256`, and `evidenceSha
 ## Acceptance check and limits
 
 `declared-closed` (exit 0) means only that the synthetic records bind and the count matches. An `open` report or malformed input exits 1; malformed input does not produce a closure report. Do not feed real examiner records to this checker. It does not verify underlying data or source provenance, authenticate anyone, generate a presentation, approve a correction, or sign off a degree.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

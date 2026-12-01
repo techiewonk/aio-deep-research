@@ -2,7 +2,7 @@
 
 When two first-look declarations disagree and the only repair leaves the finding unresolved, keep both declarations and stop `still-open`. Do not treat the producer's check, a prior-revision review, or an unavailable reviewer as closure. None of these records changes a release decision.
 
-From a source checkout, run `node --test test/retained-review-dissent.test.mjs`. It makes small synthetic files and runs three existing review checkers for revision, round, and post-fix evidence. No reviewers or models are run.
+From a source checkout, run `node --test test/research-revision-verification/retained-review-dissent.test.mjs`. It makes small synthetic files and runs three existing review checkers for revision, round, and post-fix evidence. No reviewers or models are run.
 
 ## Preserve and replay an exhausted repair
 

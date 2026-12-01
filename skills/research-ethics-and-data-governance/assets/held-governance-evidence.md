@@ -37,4 +37,4 @@ The receipt marks `syn-public-storage` **exposed** because the supplied row expl
 
 ## Verify locally
 
-From the repository root, run `node --test test/held-governance-evidence.test.mjs`. Invalid inputs throw without producing a receipt.
+From the repository root, run `node --test test/research-ethics-and-data-governance/scripts/check-held-governance-evidence.test.mjs`. Invalid inputs throw without producing a receipt.

@@ -1,6 +1,6 @@
 # Transition telemetry coverage
 
-A missing telemetry event is not evidence that someone abandoned a process. In this toy ledger, four unique visits yield three recorded starts. Of those three starts, one has a recorded completion, one has no recorded completion despite coverage, and one has unknown completion because its telemetry was dropped.
+Missing telemetry is not proof of abandonment. Four unique visits produce three starts: one recorded completion, one unrecorded despite coverage, and one unknown due to dropped telemetry.
 
 ## Synthetic input
 
@@ -43,4 +43,12 @@ The duplicate start for `a` increases neither the start count nor the completion
 }
 ```
 
-From the repository root, run `node --test test/transition-telemetry-coverage.test.mjs`. The tests verify the fixture's exact bytes before replay. They do not validate a live telemetry pipeline.
+From the repository root, run `node --test test/research-statistical-analysis/assets/transition-telemetry-coverage.test.mjs`. The tests verify the fixture's exact bytes before replay. They do not validate a live telemetry pipeline.
+
+## Timestamped onboarding extension
+
+For timestamped onboarding rows with an explicit terminal `withdraw` event (`node --test test/research-statistical-analysis/statistical-replays-and-export-fidelity.test.mjs`), deduplicate by event ID, reject conflicting replays, sort by event time rather than arrival order, and count each eligible journey once per stage up to the cutoff. Require predecessor chronology (`visit < start < complete|withdraw`) before accepting completion. Keep completed, explicit abandonment (`withdraw`), incomplete observation, and fully observed unfinished journeys distinct; absence alone never establishes abandonment. Report completions over all eligible starts, not as a probability.
+
+### Distinct users across journeys
+
+Union users per stage after journey validation (`a,e→u1`; `b,c,d→u2,u3,u4`). At cutoff 5: visits `{u1,u2,u3,u4}`, starts `{u1,u2,u3}`, completions `{u1}` (5/4/1 journeys). Keep `b` withdrawn, `c` incomplete, and `e` covered unfinished. Completing `e` at cutoff gives two journeys but one completer. An orphan `f` start for `u4` cannot borrow `d`'s visit. Reverse replay preserves the sets; a conflicting ID fails.

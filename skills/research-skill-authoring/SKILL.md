@@ -25,3 +25,7 @@ Discoverable skill bundle and test cases. Identify exact sources or revisions, o
 ## Acceptance check
 
 The skill is useful independently and does not activate unnecessarily on neighboring tasks. If the check fails, return to the stage that owns the source artifact and keep the finding open.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

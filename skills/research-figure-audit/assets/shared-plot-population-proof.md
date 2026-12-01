@@ -68,7 +68,7 @@ The half-open, unit-width bins from `[0, 1)` to `[4, 5)` have counts `1, 2, 1, 0
 ## Run from the source checkout
 
 ```powershell
-node --test test/shared-plot-population-proof.test.mjs
+node --test test/research-figure-audit/assets/shared-plot-population-proof.test.mjs
 ```
 
 The model and mask-drift assertions always run. To exercise a real synthetic render, explicitly set both variables to absolute paths of reviewed, preinstalled Poppler programs. Check the resolved paths before selecting them; the test does not install or discover executables.
@@ -77,7 +77,7 @@ The model and mask-drift assertions always run. To exercise a real synthetic ren
 Get-Command pdftoppm,pdftotext -CommandType Application | Select-Object Name,Source
 $env:FIGURE_PROOF_PDFTOPPM = 'C:\absolute\path\to\pdftoppm.exe'
 $env:FIGURE_PROOF_PDFTOTEXT = 'C:\absolute\path\to\pdftotext.exe'
-node --test test/shared-plot-population-proof.test.mjs
+node --test test/research-figure-audit/assets/shared-plot-population-proof.test.mjs
 ```
 
 If neither variable is set, the render check is skipped; a partial or failing configuration fails the render test. Both programs only receive a generated, bounded synthetic PDF via stdin. The raster check verifies dot, scatter and density geometry, including the empty bin and the repeated-X dots. Text extraction separately checks the PDF annotations. The matching PDF bytes in the two variants are intentional; the source trace, not the rendered pixels, detects this mask drift.

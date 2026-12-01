@@ -27,6 +27,10 @@ For example, a synthetic six-page outline could use:
 
 Inspect the plan and its findings before recording a decision. Keep the declaration in a **separate** UTF-8 JSON file with `kind` set to `manuscript-page-plan-review`, `schemaVersion` set to `1`, and fields `pagePlanSha256`, `reviewerId`, and `decision`. Use the independently retained SHA-256 of the exact reviewed page-plan bytes, the declaring reviewer's ID, and `approved`, `pending`, or `declined`. Do not refresh a stale pin to bypass review. Changes to the allocation bytes, including whitespace, need a new declaration; changes to the manuscript plan also need a new page-plan pin. A declaration is not authenticated and cannot clear evidence findings.
 
+### Separate figure and prose allotments
+
+In the [venue overlay example](draft-preflight-and-outreach.md#evidence-and-manuscript-preflight), track prose and figure quarter-pages separately before adding them (up to eight figure quarter-pages within 24 total). Reconcile the sum with the section allocations above without counting figure space twice. Check each section against its own allotment even when the total fits. Map each planned figure to an adjudicated claim and exact supporting locator; preserve unresolved figures as owned blockers, not drafts or silently omitted rows. This is planned space with no rendered observation. The overlay does not add fields to the page-plan schema above.
+
 ## Run the check
 
 ```sh

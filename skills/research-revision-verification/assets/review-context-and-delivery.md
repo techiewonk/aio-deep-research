@@ -17,4 +17,4 @@ Use [the bounded round checker](../scripts/check-bounded-review-rounds.mjs) sepa
 
 ## Synthetic checks
 
-From the source checkout, run `node --test test/review-context-and-delivery.test.mjs test/bounded-review-rounds.test.mjs`. The cases cover a late v1 response with v2 still queued, exact partial claim coverage and an unavailable context, a v2 producer check with failed handback, a stale v1 observation beside a current rejection, and a newly dated response with stale evidence and no second context. The existing bounded-round case checks the shared cap condition separately.
+From the source checkout, run `node --test test/research-revision-verification/scripts/check-review-context-and-delivery.test.mjs test/research-revision-verification/bounded-review-rounds.test.mjs`. The cases cover a late v1 response with v2 still queued, exact partial claim coverage and an unavailable context, a v2 producer check with failed handback, a stale v1 observation beside a current rejection, and a newly dated response with stale evidence and no second context. The existing bounded-round case checks the shared cap condition separately.

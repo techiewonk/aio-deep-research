@@ -18,7 +18,7 @@ Get-Command pdftoppm,pdfimages,pdftotext -CommandType Application | Select-Objec
 $env:FIGURE_PROOF_PDFTOPPM = 'C:\absolute\path\to\pdftoppm.exe'
 $env:FIGURE_PROOF_PDFIMAGES = 'C:\absolute\path\to\pdfimages.exe'
 $env:FIGURE_PROOF_PDFTOTEXT = 'C:\absolute\path\to\pdftotext.exe'
-node --test test/clipped-two-panel-proof.test.mjs
+node --test test/research-figure-audit/clipped-two-panel-proof.test.mjs
 ```
 
 If any tool path is unset, the rendering test explicitly skips; only the ledger, embedded sample and PDF byte pins are checked. A skip is **not** a rendering proof. With all three absolute paths set, tool invocation or measurement failures fail the test.

@@ -18,7 +18,7 @@ A crystal-ball analogy that claims to tell how many cards will arrive tomorrow i
 From the repository root:
 
 ```sh
-node --test test/held-audience-explanations.test.mjs
+node --test test/research-manuscript-drafting/scripts/check-held-audience-explanations.test.mjs
 ```
 
 The `explainMethods` export in [`check-held-audience-explanations.mjs`](../scripts/check-held-audience-explanations.mjs) accepts `{ held, pin, audiences, analogies }`. `held` contains `revision`, `locator`, and `passage`. `pin` is the lowercase SHA-256 of the UTF-8 JSON encoding of `[revision, locator, passage]`. Supply both `novice` and `specialist` once each; `analogies` is an optional array of up to eight `{ audience, text }` proposals. The returned `explanations` carry the requested audience order and exact source metadata; the separate `findings` identify the audience and text of each withheld proposal.

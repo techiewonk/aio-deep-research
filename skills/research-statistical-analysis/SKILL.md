@@ -31,6 +31,12 @@ List the full family of comparisons used for the same decision, including null, 
 - [Replay two confirmatory outcomes](assets/two-outcome-family-replay.md): require a defined family and verify the separate effects, marginal intervals, and adjusted p-values against reference values.
 - [Replay design-bound inference](assets/design-bound-inference-replay.md): distinguish independent, paired, and sparse binary designs; verify the ledger and table without switching procedures when pair IDs change.
 - [Replay sparse contrasts and a comparison family](assets/sparse-contrast-and-family-replay.md): retain null results, exact raw and adjusted values, and separately labeled interval assumptions.
+- [Normalize amounts and check scope comparability](assets/amount-and-scope-normalization-replay.md): rebase source price years before currency conversion and mark overlapping unbridged scopes incomparable.
+- [Replay exact rank tests and a Holm family](assets/exact-rank-and-holm-family-replay.md): pair exact Mann–Whitney or Wilcoxon signed-rank checks with a predeclared Holm family without using the omnibus test as a gate.
+- [Audit forecast holdout windows](assets/forecast-holdout-audit.md): freeze expanding chronological windows, verify feature availability timestamps, and block crossed quantiles.
+- [Audit fit diagnostics and exports](assets/fit-diagnostics-and-export-audit.md): enforce family-specific diagnostics, eligible-ID parity across nested fits, and fingerprint-bound table/figure inputs.
+- [Audit embedding partitions](assets/embedding-partition-audit.md): align observation IDs and separate seed variation from neighborhood sensitivity via co-membership disagreement.
+- Replay modular event, denominator, and panel checks via [survival risk sets](scripts/check-survival-risk-sets.mjs), [grouped denominators](scripts/check-grouped-denominators.mjs), and [within-entity panel fits](scripts/check-within-entity-panel.mjs) (see [survival-grouped-and-panel-replays.md](assets/survival-grouped-and-panel-replays.md) for the `0.2.0` compatibility entrypoint).
 
 ## Output and acceptance
 

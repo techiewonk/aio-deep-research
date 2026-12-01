@@ -11,7 +11,7 @@ Keep the reviewed outline, notes, evidence, and figure from the earlier build. M
 ## Run from a checkout
 
 ```sh
-node --test test/deck-notes-revision-proof.test.mjs
+node --test test/research-deck-assembly/deck-notes-revision-proof.test.mjs
 ```
 
 To opt into the visual test, set `DECK_NOTES_PROOF_CHROMIUM` to the absolute path of a trusted, preinstalled local Chrome or Chromium executable. The test uses a fresh profile, a debugging pipe, and offline page loading; it does not download a renderer. No renderer means an explicit visual skip, not a pass. Setting `DECK_NOTES_PROOF_TMPDIR` to an existing scratch directory preserves synthetic PNG screenshots there for independent visual inspection. Inspect the image-only result and the legend at the reported viewport; review the entire notes-free derivative as well.

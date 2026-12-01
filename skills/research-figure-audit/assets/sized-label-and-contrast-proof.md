@@ -4,7 +4,7 @@ This recipe exercises four distinct findings on one fixed synthetic PDF and rete
 
 ## Run locally
 
-Select trusted, preinstalled `pdftoppm` and `pdftotext` via their absolute paths in `FIGURE_PROOF_PDFTOPPM` and `FIGURE_PROOF_PDFTOTEXT`. Optionally set `FIGURE_PROOF_SCRATCH` to an existing scratch directory. Run `test/sized-label-and-contrast-proof.test.mjs` using the trusted local Node executable with `--test`. Missing selections skip the render test as `not-tested`; they do not skip the PDF pin and receipt-gate test. The render test streams only the two fixtures to the tools, selects page 1, bounds output and execution time, and logs PDF, raster and text-extraction hashes with tool versions and warnings.
+Select trusted, preinstalled `pdftoppm` and `pdftotext` via their absolute paths in `FIGURE_PROOF_PDFTOPPM` and `FIGURE_PROOF_PDFTOTEXT`. Optionally set `FIGURE_PROOF_SCRATCH` to an existing scratch directory. Run `test/research-figure-audit/sized-label-and-contrast-proof.test.mjs` using the trusted local Node executable with `--test`. Missing selections skip the render test as `not-tested`; they do not skip the PDF pin and receipt-gate test. The render test streams only the two fixtures to the tools, selects page 1, bounds output and execution time, and logs PDF, raster and text-extraction hashes with tool versions and warnings.
 
 Page 1 is 288 × 144 pt. The figure occupies `[72,36,216,108]` pt (2 × 1 in); raster samples on both sides of the four edges check that placement. Locators below use PDF points from bottom-left; `pdftotext -bbox` reports bounds from top-left. At 288 dpi the renderer produces a 1152 × 576 RGB PPM (four pixels per point).
 

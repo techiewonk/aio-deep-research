@@ -25,3 +25,11 @@ All three invented publications are titled **Desk tray**. `toy-a` and `toy-b` sh
 | rubber foot | None in the focus family | Unresolved; the outsider’s claim does not supply a match |
 
 A located feature confirms a literal phrase at the declared locator, not a finding about technical equivalence or legal scope. An unresolved feature is not evidence of absence beyond the held comparison. Both search and legal assessment are reported as not performed.
+
+## Scoped claim and reference trace
+
+Select toy claim records in the declared jurisdiction and date scope. The trace format has one numbered claim per line, `; ` between element labels, and optional `depends on N; ` before a dependent claim's own elements. Keep dangling dependency edges without adding inherited elements. Match elements only to exact standalone reference lines and compare `FIG. N: M = label` lines for conflicting numeral uses. Missing elements, disputed numerals, and uncertain supplied candidates remain open in the selected scope. This is neither the literal chart parser below nor a determination of disclosure, clearance, infringement, or freedom to operate.
+
+## Literal claim chart
+
+Use a pinned revision of held text with exact one-based lines such as `Claim 1: …`, `Claim 2 from 1: … [Fig A]`, and `Fig A: …`. For a named dependent claim, look for one occurrence of each supplied phrase in each claim line. Keep the exact line and its zero-based, end-exclusive **line-relative UTF-16** span. Preserve ambiguity, missing phrases, and absent exhibit locators without guessing. The exhibits are held text diagrams, not inspected figures; a match is not legal scope or validity.

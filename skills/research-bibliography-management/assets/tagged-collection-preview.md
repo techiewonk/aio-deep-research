@@ -57,4 +57,4 @@ node skills/research-bibliography-management/scripts/check-held-collection-keys.
 
 The checker reports `stale-export-key` for `Paper-007` and `failed-item` for `Paper-009`; `Paper-007` is one work with two links. Its links come from the expected selection; inspect the preview's `memberships` to see the links observed in the export. The preview and key checker do not perform or authorize provider writes.
 
-To verify the complete example from a source checkout, run `node --test test/tagged-collection-preview.test.mjs test/held-collection-keys.test.mjs`.
+To verify the complete example from a source checkout, run `node --test test/research-bibliography-management/tagged-collection-preview.test.mjs test/research-bibliography-management/scripts/check-held-collection-keys.test.mjs`.

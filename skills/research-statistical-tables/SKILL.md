@@ -10,3 +10,7 @@ Use the verified ledger, not values copied from a draft or plot. Choose which me
 Run `node scripts/paired-table.mjs RESULTS-LEDGER > table.csv`. Record the command, validate the header and row values against the source ledger, and preserve both the ledger and export. A stale or internally inconsistent ledger returns to analysis instead of being fixed in the table.
 
 For the optional sharp-null demonstration, run `node scripts/randomization-table.mjs VERIFIED-LEDGER EXPECTED-SHA256 > inference-table.csv`. Supply the digest from fresh pilot verification. The CSV keeps the exact assignment multiplicities and tail fraction; it is the text companion to the null distribution plot.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

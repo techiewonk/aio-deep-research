@@ -20,3 +20,9 @@ The query `paper lanterns` uses case-sensitive literal matching. Rank passages b
 Only the pinned `Route` passage changes. The index revision hashes the ranking method and ordered indexed IDs, locators, and text digests. The revised index has valid ranks of its own, but the receipt marks the old rank comparison `stale` with reason `index-revision-changed`. The rank reversal is not a change in relevance on a fixed index.
 
 This replay does not parse files, authorize access to real sources, assess coverage, or establish that a hit supports a claim.
+
+## Scoped passage and citation checks
+
+Check the caller's trusted collection allowlist before inspecting item metadata or requesting any payload. For a saved catalog/index binding, require the current source and page revisions, then verify the exact passage digest before searching. Keep `unindexed`, `stale`, `unavailable` and `searched` distinct. This replay returns the first case-sensitive literal match per passage with UTF-16 offsets; it is not the ranked match-count fixture above. Same-title external metadata does not replace an indexed record.
+
+For opposing notes, retain both exact quotes, their versioned locators and pins. Compare the answer against the **typed reading attached to its exact citation**, not against the rank or an agreeing but uncited note. A reversed citation stays reversed. The typed reading is supplied by the caller; this check does not infer a reading, decide entailment, authorize acquisition or transfer, or establish corpus completeness.

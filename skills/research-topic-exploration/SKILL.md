@@ -41,4 +41,6 @@ Each option offers a distinct direction, links to exact source revisions, and sa
 
 ## Additional local fixture replays
 
+Use the [bounded exploration dossier](assets/bounded-exploration-dossier.md) when a shortlist needs a record of which fields were compared, where evidence is missing, or which questions are confirmed. Its replay section documents the inputs to the local checker.
+
 See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

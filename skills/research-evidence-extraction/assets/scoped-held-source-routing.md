@@ -23,5 +23,5 @@ A checked excerpt identifies the recorded words, not whether the snippet or cand
 From the repository checkout root, run the local synthetic exercise and the underlying contract tests (Node.js; no network or additional dependencies):
 
 ```sh
-node --test test/scoped-held-source-routing.test.mjs test/mixed-source-evidence-packet.test.mjs test/query-linked-evidence-brief.test.mjs
+node --test test/research-evidence-extraction/scoped-held-source-routing.test.mjs test/research-evidence-extraction/scripts/mixed-source-evidence-packet.test.mjs test/research-evidence-extraction/query-linked-evidence-brief.test.mjs
 ```

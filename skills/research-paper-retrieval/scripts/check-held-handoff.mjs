@@ -1,8 +1,6 @@
-import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { closeSync, constants, fstatSync, lstatSync, openSync, readSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const digest = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
@@ -15,7 +13,6 @@ const pdfName = value => typeof value === 'string' && /^[A-Za-z0-9][A-Za-z0-9_-]
   !/^(?:con|prn|aux|nul|com[0-9]|lpt[0-9])\./i.test(value);
 const shape = (value, keys) => value && typeof value === 'object' && !Array.isArray(value) &&
   Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
-const localReconcile = fileURLToPath(new URL('../../research-bibliography-management/scripts/reconcile-identities.mjs', import.meta.url));
 const KiB = 1024;
 const MiB = KiB * KiB;
 
@@ -67,13 +64,28 @@ function worklist(path, expected) {
       input.records.some(row => !id(row?.id) || !doi(row.doi) || !text(row.title, 1024) || !version(row.version))) {
     throw new Error('Expected 1–16 bibliography records with canonical DOI, title and exact version.');
   }
-  const result = spawnSync(process.execPath, [localReconcile, path], { encoding: 'utf8', timeout: 5000, maxBuffer: 256 * KiB });
-  if (result.error || result.status !== 0) throw new Error('Local bibliography reconciliation failed.');
-  const checked = JSON.parse(result.stdout);
-  if (checked.inputSha256 !== expected || checked.merged.length || checked.unresolved.length) {
-    throw new Error('Use a reconciled bibliography revision without duplicate or unresolved records.');
+  // The bibliography producer merges or marks unresolved every component
+  // linked by a shared DOI or PMID. This handoff rejects both outcomes, so
+  // only uniqueness is needed here, on the already pinned snapshot. Title/year
+  // suggestions are not identity links. DOI/version are already canonical above.
+  const targets = new Map();
+  for (const row of input.records) {
+    if (targets.has(row.id) || !Number.isInteger(row.year) || row.year < 1000 || row.year > 9999 ||
+        (row.pmid != null && (typeof row.pmid !== 'string' || !/^[1-9]\d{0,15}$/.test(row.pmid)))) {
+      throw new Error('Local bibliography reconciliation failed.');
+    }
+    targets.set(row.id, row);
   }
-  return new Map(input.records.map(row => [row.id, row]));
+  const dois = new Set();
+  const pmids = new Set();
+  for (const row of targets.values()) {
+    if (dois.has(row.doi) || (row.pmid != null && pmids.has(row.pmid))) {
+      throw new Error('Use a reconciled bibliography revision without duplicate or unresolved records.');
+    }
+    dois.add(row.doi);
+    if (row.pmid != null) pmids.add(row.pmid);
+  }
+  return targets;
 }
 
 function attemptsFor(entry, target, directory) {

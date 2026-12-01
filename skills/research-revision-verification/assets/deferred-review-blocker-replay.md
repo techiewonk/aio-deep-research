@@ -13,4 +13,4 @@ From this skill directory, run `node scripts/check-bounded-review-rounds.mjs FIN
 
 All four cases exit 1, with both revision digests recorded and the blocker still assigned in the saved handoff on B. Owner, dissent, comparator state, scope IDs, and handoff fields are archival declarations. The replay checks their retention; the bounded checker does not interpret them as evidence. A distinct reviewer ID or an internally consistent `closed` declaration does not establish review independence, authenticate a reviewer, or authorize implementation or release. Exhausting the cap is not approval or permission to start another round.
 
-In a source checkout, run `node --test test/deferred-review-blocker-replay.test.mjs` from the repository root to replay the four pinned synthetic ledgers. The checkout test is not bundled with this skill.
+In a source checkout, run `node --test test/research-revision-verification/deferred-review-blocker-replay.test.mjs` from the repository root to replay the four pinned synthetic ledgers. The checkout test is not bundled with this skill.

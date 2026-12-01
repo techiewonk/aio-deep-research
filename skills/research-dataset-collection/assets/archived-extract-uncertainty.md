@@ -7,7 +7,7 @@ Use this offline check when a saved worklist contains an ambiguous record, a gap
 From the checkout root, with Node.js 22 or newer:
 
 ```sh
-node --test test/archived-extract-uncertainty.test.mjs test/recorded-extract-group-coverage.test.mjs
+node --test test/research-dataset-collection/scripts/check-archived-extract-uncertainty.test.mjs test/research-dataset-collection/scripts/check-recorded-extract-group.test.mjs
 ```
 
 The three uncertainty worklists are independent synthetic fixtures. Each test uses a fixed SHA-256 pin for the exact UTF-8 bytes, including the BOM and CRLFs. The existing coverage gate separately checks a denied attempt, a revised observation with unchanged observation dates, and a declared parent/component overlap. Denial has no recorded field or count, and conflicting inputs are withheld rather than summed.

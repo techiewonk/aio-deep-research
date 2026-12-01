@@ -38,5 +38,5 @@ The checkout test verifies the snapshot bytes, then uses the existing evidence-s
 From the repository root in a checkout:
 
 ```sh
-node --test test/published-benchmark-comparability.test.mjs
+node --test test/research-algorithm-benchmarking/assets/published-benchmark-comparability.test.mjs
 ```

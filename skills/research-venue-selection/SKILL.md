@@ -24,7 +24,7 @@ For the handoff to [submission packaging](../research-submission-packaging/SKILL
 
 A venue or policy revision change invalidates the old checklist and any receipts bound to its digest, even when rule IDs did not change. Reevaluate affected venue-specific rules. Unchanged observations can be reused only after confirming they still apply to the exact candidate and current rule; do not relabel stale receipts as current. A current receipt is a declaration, not verification of evidence or permission to submit. Keep release settings unchanged and route any submission decision separately to the owner.
 
-From the repository root, run `node --test test/venue-checklist-handoff.test.mjs` for an offline example. It uses two fictional policy snapshots, a changed disclosure rule, a venue switch, and a text-only candidate. The submission receipt checker verifies byte bindings and declared review outcomes, not policy currency, evidence validity, or owner approval.
+From the repository root, run `node --test test/research-submission-packaging/scripts/check-submission-receipts.test.mjs` for an offline example. It uses two fictional policy snapshots, a changed disclosure rule, a venue switch, and a text-only candidate. From the repository root, run `node --test test/research-submission-packaging/scripts/check-submission-receipts.test.mjs` for an offline example. It uses two fictional policy snapshots, a changed disclosure rule, a venue switch, and a text-only candidate. The submission receipt checker verifies byte bindings and declared review outcomes, not policy currency, evidence validity, or owner approval.
 
 ## Acceptance check
 

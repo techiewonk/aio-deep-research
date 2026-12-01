@@ -28,7 +28,7 @@ Use a separate grammar-only control. In the checkout exercise, `was` → `were` 
 ## Run from the checkout root
 
 ```sh
-node --test test/audience-and-register-copyedit.test.mjs
+node --test test/research-manuscript-drafting/audience-and-register-copyedit.test.mjs
 node skills/research-manuscript-drafting/scripts/verify-copyedit.mjs SOURCE CANDIDATE WORKLIST
 ```
 

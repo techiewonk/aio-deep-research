@@ -15,7 +15,7 @@ Use Node.js with the built-in test runner, assertion library and SHA-256 hashing
 - Fixture SHA-256: `2e06988f41f07f1568e70f58e5448f42bf17ed562a8e91716882acd33b088406`
 - Protocol SHA-256: `ea025dd144fb2ee72117f36e9d0a36780231891e9bba4ffbd85738d42e517a18`
 
-From the repository root, run `node --test test/duplicate-triage-pilot-contract.test.mjs`. The dry-run threshold is all six checks passing, including each of these distinct outcomes:
+From the repository root, run `node --test test/research-pilot-readiness/duplicate-triage-pilot-contract.test.mjs`. The dry-run threshold is all six checks passing, including each of these distinct outcomes:
 
 | Pair | Fixture evidence | Required output |
 | --- | --- | --- |
@@ -28,3 +28,5 @@ The remaining checks cover the problem link and scope limit, missing or unsuppor
 ## What remains open
 
 This exercise does not measure reviewer usability, error rates or behavior on real imports. The synthetic identity rule is not a production matching policy. An independently documented user observation and evidence from the intended environment are still missing. Any move to real data or a live pilot requires separate review of the protocol, permitted data and access, and approval from the applicable owner or authority. Neither a green test run nor this contract supplies that approval.
+
+Before using the proposed correction workflow outside this fixture, obtain a scoped observation of a researcher correcting an eligibility suggestion. Retain the observed correction and the resulting revision or an explicit rationale for retaining the current design. Keep that witness distinct from the mock P2 correction and from authorization to merge or run a pilot.

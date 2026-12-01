@@ -7,7 +7,7 @@ Use this offline exercise to check whether a saved page chain contains the exact
 From the repository root, with Node.js 22 or later:
 
 ```sh
-node --test test/pmid-branch-completeness.test.mjs
+node --test test/research-scholarly-search/scripts/check-pmid-branch-completeness.test.mjs
 ```
 
 The title/abstract replay has two saved pages containing three distinct toy PMIDs. A separate controlled-term replay contains two of those PMIDs. The third record has no index terms and contains the toy search phrase in its abstract, not its title. The test also removes that expected ID without changing the count and demonstrates why matching a total alone is insufficient.

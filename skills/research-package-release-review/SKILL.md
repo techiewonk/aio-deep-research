@@ -27,3 +27,7 @@ Release readiness verdict and exact archive fingerprint. Identify exact sources 
 ## Acceptance check
 
 A successful local build cannot authorize publishing, change Git history or stand in for live CI. If the check fails, return to the stage that owns the source artifact and keep the finding open.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

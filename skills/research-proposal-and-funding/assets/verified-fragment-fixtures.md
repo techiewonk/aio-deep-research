@@ -2,9 +2,10 @@
 
 These local replays exercise specific acceptance cases. Use the recorded assumptions and limits; an unperformed test remains open. These examples do not authorize external activity.
 
-- [Fictional proposal reviews](bundle-245a3d1952aa1ea5.md)
-- [Fictional solicitation preflight](bundle-64635c6ce10d52ae.md)
-- [Frozen funding exercises](bundle-84a6e4654027c5b3.md)
-- [Proposal review exercises](bundle-89a810b724f526d4.md)
-- [Fictional proposal preflight and planning checks](bundle-9eeaa3a22ae06830.md)
-- [Offline funding proposal checks](bundle-e014599fcbff5d29.md)
+- [Fictional proposal reviews](doctoral-intake-and-funding-review-fixtures.md)
+- [Fictional solicitation preflight](fictional-solicitation-preflight-examples.md)
+- [Frozen funding exercises](rubric-shortlist-and-award-ledger-review.md)
+- [Proposal review exercises](budget-burn-intake-and-call-screening.md)
+- [Fictional proposal preflight and planning checks](amendment-funnel-and-award-reconciliation.md)
+- [Offline funding proposal checks](offline-funding-proposal-evidence.md)
+- [Wayfinding project funding records](wayfinding-award-variance-and-sponsor-closeout.md)

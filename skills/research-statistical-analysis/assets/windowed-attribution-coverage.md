@@ -43,4 +43,4 @@ Each row is `[day, feed, unit ID]`. Feed order in each window is paid, unpaid, o
 }
 ```
 
-From the checkout root, run `node --test test/windowed-attribution-coverage.test.mjs` to replay the pinned inputs and check the counts, shares and claim limits.
+From the checkout root, run `node --test test/research-statistical-analysis/assets/windowed-attribution-coverage.test.mjs` to replay the pinned inputs and check the counts, shares and claim limits.

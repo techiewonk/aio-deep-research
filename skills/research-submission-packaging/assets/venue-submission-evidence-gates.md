@@ -18,7 +18,7 @@ Use this offline exercise to decide whether a *specific* blinded package is read
 From the source checkout, run:
 
 ```text
-node --test test/venue-submission-evidence-gates.test.mjs
+node --test test/research-submission-packaging/venue-submission-evidence-gates.test.mjs
 ```
 
 The replay uses only Node, the existing local checkers, and bounded text fixtures. Its host and citation extraction recognize only the fixture syntax. It does not check general anonymization, verify bibliographic metadata or claim support, inspect PDFs, validate real venue rules or portal state, or contact or submit to anything.

@@ -2,7 +2,7 @@
 
 A change of location does not close a finding. At the round cap, keep the original finding ID, name the unchecked material, and stop without declaring readiness—even when a separate wording fix was recorded as closed.
 
-From the source checkout root, run `node --test test/review-stable-finding-coverage.test.mjs`. The fixtures use small synthetic text files and declarations. The PDF snapshots are text stand-ins, not actual renders. Nothing dispatches a review, runs a model, or promotes a draft.
+From the source checkout root, run `node --test test/research-revision-verification/review-stable-finding-coverage.test.mjs`. The fixtures use small synthetic text files and declarations. The PDF snapshots are text stand-ins, not actual renders. Nothing dispatches a review, runs a model, or promotes a draft.
 
 ## At the round cap
 

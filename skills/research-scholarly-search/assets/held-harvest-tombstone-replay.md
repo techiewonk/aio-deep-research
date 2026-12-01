@@ -7,7 +7,7 @@ Use this check when two saved metadata batches overlap and the cursor for the ne
 From the checkout root, using Node.js 22 or later:
 
 ```sh
-node --test test/held-harvest-tombstone-replay.test.mjs
+node --test test/research-scholarly-search/scripts/check-held-harvest-tombstone-replay.test.mjs
 ```
 
 The first batch leaves `synthetic-page-2` pending. The second batch matches that checkpoint, repeats one observation, replaces its metadata with a newer observation, and records a tombstone for `record-02`. Another observation of `record-02` after the tombstone stays in history without reviving it; `record-020` is unaffected. A separate held receipt marks `synthetic-page-3` expired. The report keeps that cursor and the last good batch pin, with `complete: false`.
@@ -25,3 +25,19 @@ The [checker](../scripts/check-held-harvest-tombstone-replay.mjs) exports `repla
 Each exact ID has one current observation and a history in receipt order. Repeats do not create another current record, and older same-kind observations do not displace newer ones. A tombstone takes precedence over metadata for that ID throughout the held replay: a later metadata observation is not proof that the source restored it. For live entries use only records whose `current.kind` is `metadata`.
 
 `complete` describes the held sequence only: an explicit terminal batch can set it to `true`; a missing terminal batch or recorded expiry cannot. Pins verify byte identity, not provider authenticity, corpus completeness, or permission to retrieve anything. The checker does not save state to disk; retain the pinned inputs to replay the checkpoint.
+
+## Windowed harvest
+
+`replayWindowedHarvest({ first, second, windows })` adds a separate held list of inclusive `{ batchSha256, from, through }` windows to the existing batch schema. Supply only page 1 and its window while interrupted; on replay supply page 2 and both windows. Windows must overlap and advance, and each source datestamp must be inside the window for its own page. `uniqueIdentityCount` includes tombstoned identities; it is not a live-record count. Check the distinct-ID count alongside each identity’s history using [the existing replay result](#read-the-result). A terminal page closes only the held sequence.
+
+The held replay inputs use `{ bytes, sha256 }`, with a Buffer containing compact UTF-8 JSON followed by LF (maximum 64 KiB) and the expected SHA-256 of those exact bytes. For an actual replay, obtain pins from the reviewed capture record; hashing arbitrary data does not authenticate it.
+
+## Repository license sidecar
+
+Call `reconcileHeldRepository({ first, second, licenses })`. The first two inputs use the existing [held metadata harvest format](#supply-held-inputs). Use independently reviewed pins: `licenses` is separately pinned compact UTF-8 JSON with final LF (up to 64 KiB):
+
+- `batchSha256s`: the two batch pins in order.
+- `permit`: the exact license codes allowed by this local manifest policy.
+- `observations`: one `{ page, id, sourceDate, license }` per distinct metadata key in the two batches, including overlaps and suppressed metadata but excluding tombstones.
+
+The replay rejects a sidecar with missing or extra observations or conflicting license codes for the same native revision. It reports withdrawals, revisions, retained duplicates, and changes of license separately. The manifest contains only the current, non-withdrawn records whose exact license codes are allowlisted. It contains IDs, source dates, license codes, and batch pins, not download locations. A remaining cursor makes the result nonexhaustive; an unobserved record is not a withdrawal. The permit list is an input policy, not a determination of legal rights or authorization to retrieve files.

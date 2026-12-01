@@ -16,5 +16,11 @@ The negative proposals locate an altered hedge, a lost unit, a changed citation 
 From the checkout root:
 
 ```sh
-node --test test/source-bounded-style-review.test.mjs
+node --test test/research-manuscript-drafting/source-bounded-style-review.test.mjs
 ```
+
+## Structure-only exemplar coaching
+
+Before looking for a move, bind the exact exemplar revision to explicit permission for that rhetorical purpose. Record the label, exact source line and digest, and a no-copy note. Import only the abstract rhetorical move; draft with project evidence and project citation keys alone. Log the draft revision, sentence locator, before/after text and project evidence ID; retain a rejected transfer and why it was excluded.
+
+In the [fictional library exercise](abstract-coaching-and-build-diagnostics.md#worked-exercise-a-fictional-library-check), transfer question → bounded observation → limitation without borrowing results, wording, certainty or citation trail. In the [move audit](manuscript-revision-handoffs.md#manuscript-draft-and-handoff-checks), recognize only the declared gap sentence shape. Reject an unlabeled phrase and emit no located card for stale permission. Permission for rhetoric does not permit examination for another purpose or confer permission to copy evidence.

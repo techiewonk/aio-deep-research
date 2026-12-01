@@ -49,3 +49,15 @@ The checker pairs observation ID and locale, preserving observations and their l
 To exercise a missing report, keep its `pin` and set its `reportJson` to `null`. The missing side and every otherwise available observation are marked `unknown`; the other side's recorded evidence is retained. This is not equivalent to supplying an exact held report with an empty observation list. Exit code `0` means the receipt was produced, even if the comparison is unknown or observations remain open.
 
 This exercise does not validate scanner coverage, reproduce an accessibility issue in a browser, verify a correction, or establish accessibility conformance. A correction needs a separate check of the exact revised build and the affected interaction, locale, and conditions.
+
+## Grouped held report witness
+
+Use `interface.records` under the [grouped held packet](interface-adoption-cohort-instrument-packet.md#interface-handoff) without copying or reordering it. For `baseline-report`, take the first two records; for `current-report`, take the first and third in that order. Build each report from `buildId`, `reportId`, `scannerId`, `scannerRevision`, `scopeId`, then `observations`; pin those exact serialized report bytes independently.
+
+| Held observation | Receipt |
+| --- | --- |
+| `continue-name` | Persistent; current observed label is `Back`. |
+| `consent-copy` | Newly observed, scope includes the French observation. |
+| `save-status` | No longer observed, not verified fixed. |
+
+Leave the current pin in place with null `reportJson` to exercise an unavailable current report: the comparison and both baseline observations are unknown. Appending one space to the current bytes without changing its pin must reject the input, not produce an absence. This is authored scanner-record evidence, not a browser capture, status-announcement observation, or manual/automation/device/AT retest.

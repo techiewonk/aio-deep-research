@@ -23,7 +23,7 @@ The passages, estimates, and citekeys below are synthetic; they are not evidence
 From the repository root, with the project's Node version:
 
 ```sh
-node --test test/multilingual-copyedit-preservation.test.mjs test/bilingual-claim-fidelity.test.mjs test/copyedit-claim-scope.test.mjs
+node --test test/research-manuscript-drafting/multilingual-copyedit-preservation.test.mjs test/research-manuscript-drafting/bilingual-claim-fidelity.test.mjs test/research-manuscript-drafting/copyedit-claim-scope.test.mjs
 ```
 
 The shared bilingual fixture accepts grammar-only changes and reports independently reviewed hedge, unit, and citation regressions at their exact source byte ranges. For prepared records of your own, run:

@@ -16,4 +16,4 @@ Call `checkIndependentWorkOrderGates(plan, selectedNativeToolIds)` from `scripts
 
 Independent checks are reported separately: a current pass is `pass-recorded`; otherwise they stay `eligible` for local checking. In the synthetic fixture, the inventory order has a bound approval, the manifest order has a passing receipt but still awaits a decision, and the labels check remains eligible without having been run.
 
-Run the standalone synthetic test from the repository root with `node --test test/independent-work-order-gates.test.mjs`. It uses Node's built-in SHA-256 on fixed strings and no live tools beyond Node, external inputs, or transfers.
+Run the standalone synthetic test from the repository root with `node --test test/research-task-contracts/scripts/check-independent-work-order-gates.test.mjs`. It uses Node's built-in SHA-256 on fixed strings and no live tools beyond Node, external inputs, or transfers.

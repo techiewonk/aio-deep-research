@@ -22,7 +22,7 @@ r09,B,3,2
 ## Run from a source checkout
 
 ```powershell
-node --test test/zero-missing-plot-parity.test.mjs
+node --test test/research-figure-audit/assets/zero-missing-plot-parity.test.mjs
 ```
 
 The model and rejection checks always run. For raster and PDF-text checks, explicitly select reviewed, preinstalled Poppler executables by absolute path. Neither tool is discovered, installed, or downloaded by the test.
@@ -30,7 +30,7 @@ The model and rejection checks always run. For raster and PDF-text checks, expli
 ```powershell
 $env:ZERO_MISSING_PDFTOPPM = 'C:\absolute\path\to\pdftoppm.exe'
 $env:ZERO_MISSING_PDFTOTEXT = 'C:\absolute\path\to\pdftotext.exe'
-node --test test/zero-missing-plot-parity.test.mjs
+node --test test/research-figure-audit/assets/zero-missing-plot-parity.test.mjs
 ```
 
 If both variables are unset, the two render checks are skipped; partial or failing configuration fails them. Both programs receive only a generated, fixed-size synthetic PDF on stdin, with time and output bounds. The raster checks sample observed, missing and gap geometry; PDF text checks labels and the grain note. Neither substitutes for checks of exact values and contributing row IDs, or for review at a venue's intended placement.

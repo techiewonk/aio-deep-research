@@ -18,7 +18,7 @@ The fixtures reuse the held synthetic `refs.bib` from the submission-packaging r
 Run from the checkout root. With the three `AIO_BIB_DIAG_*` variables unset, this command reviews the two frozen BibTeX logs, compares raw SHA-256 pins against the fixture inputs and log bytes, and skips native capture. A replay pass does not claim a new compile.
 
 ```powershell
-node --test test/native-bibliography-diagnostics.test.mjs
+node --test test/research-bibliography-management/assets/native-bibliography-diagnostics.test.mjs
 ```
 
 To explicitly opt into a fresh synthetic capture, set `AIO_BIB_DIAG_PDFLATEX` and `AIO_BIB_DIAG_BIBTEX` to the absolute paths of trusted installed MiKTeX executables and `AIO_BIB_DIAG_SCRATCH` to the absolute path of an existing local disposable scratch directory. Invoke the same checkout command with a trusted Node executable. An invalid setting when opted in, timeout, missing installed dependency, or diagnostic mismatch fails the test. The test does not auto-discover tools or install dependencies. The frozen receipt is not overwritten. Use the frozen receipt for replay of the historical bytes; a recapture need not reproduce time-dependent TeX logs or PDF hashes.

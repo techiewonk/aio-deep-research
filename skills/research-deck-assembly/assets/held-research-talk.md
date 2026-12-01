@@ -7,7 +7,7 @@ Use this check for a bounded local exercise: turn a short fictional paper into a
 From the repository root:
 
 ```sh
-node --test test/held-research-talk.test.mjs
+node --test test/research-deck-assembly/held-research-talk.test.mjs
 ```
 
 The test builds and verifies the kit in a fresh temporary directory with the existing deck command. It pins the paper's exact result passage and PNG before building. Both the shortened claim and the embedded PNG locate to `s-result` in the generated HTML. The private notes are keyed to the same slide order, with 12, 25, and 8 planned seconds against a 45-second budget. A second build changes only the result note to overstate the finding. The HTML bytes and figure lineage stay unchanged; the checker reports `note-drift` for `result` / `s-result`. Keep the original note pin when running this check; replacing it with the new draft's digest would hide the change.

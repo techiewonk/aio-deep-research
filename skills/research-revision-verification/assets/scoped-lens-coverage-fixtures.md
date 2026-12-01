@@ -5,7 +5,7 @@ A clean lens is not a clean review. Keep the status of each declared path batch 
 From the source checkout root, run:
 
 ```sh
-node --test test/scoped-lens-coverage-fixtures.test.mjs
+node --test test/research-revision-verification/scoped-lens-coverage-fixtures.test.mjs
 ```
 
 ## Expected results

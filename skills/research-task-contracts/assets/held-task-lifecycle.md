@@ -2,7 +2,7 @@
 
 A dispatch, acknowledgement, or reminder does not satisfy an output contract. Keep the task outstanding with its contracted due date until current reviewed artifact evidence matches, or stop when its attempt budget is exhausted.
 
-From a checkout root, run `node --test test/held-task-lifecycle.test.mjs`. The original synthetic case is a three-mark tally with one recorder, a separate checker, no external dependencies, a fixed due date, and two attempts total (initial dispatch plus one retry).
+From a checkout root, run `node --test test/research-task-contracts/scripts/check-held-task-lifecycle.test.mjs`. The original synthetic case is a three-mark tally with one recorder, a separate checker, no external dependencies, a fixed due date, and two attempts total (initial dispatch plus one retry).
 
 | Replay | Expected result |
 | --- | --- |

@@ -27,7 +27,7 @@ Preserve the frozen protocol and its original judgments. Record the date, old an
 From the repository root, run the offline synthetic exercise (Node.js, no other dependencies):
 
 ```sh
-node --test test/review-protocol-handoff.test.mjs
+node --test test/research-study-screening/scripts/review-pairs.test.mjs
 ```
 
 The fixture includes known inclusion and exclusion cases and a boundary abstract about archived kiosk logs. The existing screening-pair checker routes the original disagreement to adjudication. After the eligibility clarification, the old pair and a pair with only one renewed judgment both yield `pending` (`review-context-stale`). Two fresh judgments yield `include` at title/abstract screening, not final study inclusion.

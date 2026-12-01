@@ -15,7 +15,7 @@ The fixture represents a public aggregate survey with two made-up areas and no r
 From the repository root, with Node.js 22 or newer:
 
 ```sh
-node --test test/instrument-revision-dependencies.test.mjs
+node --test test/research-workflow-routing/instrument-revision-dependencies.test.mjs
 ```
 
 The fixture uses separate SHA-256 pins for the original and revised proxy bytes, the feasibility declarations, and the synthetic receipts. Checkpoint replay is bound to the original checkpoint bytes: a changed artifact yields `revalidation-required`; a mismatched receipt or unparseable worklist is rejected without a resume report. The feasibility checker rejects hash mismatches, malformed UTF-8, duplicate keys, and out-of-schema declarations. The readiness selector is exercised with fixture-generated worklists; its proposed selection is not authentication or authorization.

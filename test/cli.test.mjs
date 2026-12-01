@@ -31,18 +31,19 @@ test("catalog lists and validates shipped skills", () => {
     "research-figure-audit", "research-supplement-packaging", "research-study-screening", "research-evidence-extraction", "research-model-training",
   ]);
   assert.deepEqual([...new Set(entries.map(item => item.phase))].sort(), Array.from({ length: 45 }, (_, i) => `R${String(i).padStart(2, "0")}`));
-  assert.equal(entries.length, 81);
+  assert.equal(entries.length, 82);
   assert.ok(entries.some(entry => entry.id === "research-run-comparison" && entry.phase === "R27"));
-  const deck = entries.at(-1);
-  assert.equal(deck.id, "research-deck-assembly");
-  assert.equal(deck.phase, "R33");
+  assert.equal(entries.find(entry => entry.id === "research-deck-assembly")?.phase, "R33");
+  const evidenceIndex = entries.at(-1);
+  assert.equal(evidenceIndex.id, "research-evidence-index");
+  assert.equal(evidenceIndex.phase, "R44");
   const agents = run("list", "--agents", "--json");
   assert.equal(agents.status, 0, agents.stderr);
   assert.equal(JSON.parse(agents.stdout).length, 21);
   assert.equal(run("list", "--agents", "--packs").status, 1);
   const check = run("validate");
   assert.equal(check.status, 0, check.stderr);
-  assert.match(check.stdout, /81 skill bundles and 21 role definitions/);
+  assert.match(check.stdout, /82 skill bundles and 21 role definitions/);
 });
 
 test("lists exact pack membership in both formats", () => {
@@ -81,8 +82,10 @@ test("engineering pack previews, installs only replacement skill files, and refu
       'assets/migration-metadata-parity-hold.md',
       'assets/version-matched-debug-evidence.md', 'scripts/check-version-matched-debug-evidence.mjs',
       'assets/compute-cost-crossover-fixture.md', 'scripts/check-compute-cost-crossover-fixture.mjs',
-      'assets/bundle-491a9eed8cc2fe21.md', 'scripts/check-bundle-491a9eed8cc2fe21.mjs',
-      'assets/bundle-685f76c071d8c347.md', 'scripts/check-bundle-685f76c071d8c347.mjs',
+      'assets/software-adoption-and-suitability.md', 'scripts/check-software-adoption-and-suitability.mjs',
+      'assets/pinned-api-stored-response-and-reuse-evidence.md', 'scripts/check-pinned-api-stored-response-and-reuse-evidence.mjs',
+      'assets/software-selection-readiness-and-reference-fixtures.md', 'scripts/check-software-selection-readiness-and-reference-fixtures.mjs',
+      'assets/scoped-capability-and-adoption-receipts.md', 'scripts/check-scoped-capability-and-adoption-receipts.mjs',
       'assets/verified-fragment-fixtures.md',
     ],
     'research-code-testing': [
@@ -92,15 +95,25 @@ test("engineering pack previews, installs only replacement skill files, and refu
       'assets/weighted-batch-state-replay.md', 'scripts/check-weighted-batch-state-replay.mjs',
       'assets/mobile-empty-state-and-caution.md', 'scripts/check-mobile-empty-state-and-caution.mjs',
       'assets/mobile-keyboard-observed-proof.md', 'assets/verified-fragment-fixtures.md',
-      'assets/bundle-bad6e021a679d68a.md', 'assets/bundle-c7ca0a86d348812d.md',
+      'assets/property-mutant-and-worker-fault-checks.md', 'assets/migration-rollback-and-assertion-replay.md',
+      'assets/anomaly-replay-and-browser-handoff.md', 'scripts/check-anomaly-replay-and-browser-handoff.mjs',
+      'assets/testing-rules-and-execution-receipts.md', 'scripts/check-testing-rules-and-execution-receipts.mjs',
+      'assets/change-compatibility-and-suite-audit.md', 'scripts/check-change-compatibility-and-suite-audit.mjs',
+      'assets/stateful-replay-fault-matrix-and-port-contract.md',
+      'assets/native-observed-narrow-report.md',
+      'assets/native-observed-survey-navigation.md', 'scripts/check-native-observed-survey-navigation.mjs',
     ],
     'research-code-verification': [
       'assets/residual-and-conditioning-evidence.md',
       'assets/convergence-and-sensitivity-cases.md',
       'assets/numerical-reference-and-identification.md',
       'assets/fixed-grid-convergence-control.md',
-      'assets/bundle-20c58e791946c640.md', 'scripts/check-bundle-20c58e791946c640.mjs',
-      'assets/bundle-77206165ed9b4698.md', 'scripts/check-bundle-77206165ed9b4698.mjs',
+      'assets/convergence-and-notebook-preflight-replay.md', 'scripts/check-convergence-and-notebook-preflight-replay.mjs',
+      'assets/driven-journey-coverage-and-run-log-evidence.md', 'scripts/check-driven-journey-coverage-and-run-log-evidence.mjs',
+      'assets/pinned-log-and-interchange-replay.md', 'scripts/check-pinned-log-and-interchange-replay.mjs',
+      'assets/offline-verification-receipts.md', 'scripts/check-offline-verification-receipts.mjs',
+      'assets/research-code-handoff-audit.md', 'scripts/check-research-code-handoff-audit.mjs',
+      'assets/failure-diagnosis-and-numerical-controls.md', 'scripts/check-failure-diagnosis-and-numerical-controls.mjs',
       'assets/verified-fragment-fixtures.md',
       'scripts/check-convergence-and-sensitivity-cases.mjs',
       'scripts/check-numerical-reference-and-identification.mjs',

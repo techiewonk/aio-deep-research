@@ -2,7 +2,7 @@
 
 Use this standalone replay to distinguish a missing declaration, an unconfirmed role, a disputed role, and a stale record. These are separate findings; a reported signature for one author or an earlier revision satisfies neither another author's requirement nor the current requirement. This exercise uses three fictional contributors and a fictional venue. Its `reported-signed` entries are test labels, not signatures.
 
-From the repository root, run `node --test test/contribution-declaration-bounds.test.mjs`. The test uses only Node's standard library and the adjacent checker; it does not run the submission workflow or source tools.
+From the repository root, run `node --test test/research-submission-packaging/scripts/check-contribution-declaration-bounds.test.mjs`. The test uses only Node's standard library and the adjacent checker; it does not run the submission workflow or source tools.
 
 ## Local record format
 
@@ -21,6 +21,8 @@ Freeze the candidate inventory and applicable venue checklist before review, the
 The checker throws on invalid input or pin mismatch. It reports each expected row as missing, stale, or in its supplied current state. A stale row still shows the old reported state and lists the mismatched bindings (`candidate`, `checklist`, `author`). `recorded-current` means only that all expected rows have the right bindings and reported states. The checker does not read the manuscript or underlying evidence bytes, verify a signature or author identity, establish the applicability or completeness of venue rules, decide attribution or author order, or authorize release. `release` is always `withheld`.
 
 ## Acceptance comparisons
+
+Compare the declaration with the supplied records at the exact scope and revision: keep the author or subject, item or activity, applicable candidate and policy/checklist revision, and any recorded reviewer and disposition together. For manuscript assistance, use the author-declared activity and exact span; do not infer how text was written. Keep omissions and claims without matching accountable records separate. A recorded reviewer, disposition or reported signature does not certify the declaration or establish author assent.
 
 The replay keeps three distinct failure modes separate:
 

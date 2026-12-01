@@ -66,4 +66,4 @@ Three,5
 
 ## Reproduce
 
-Run `node --test test/plot-threshold-and-set-accounting.test.mjs`. For the independent raster and exported-text checks, also set `PLOT_ACCOUNTING_PDFTOPPM` and `PLOT_ACCOUNTING_PDFTOTEXT` to explicitly selected trusted absolute paths to installed Poppler executables. With neither set, the raster and text tests skip; a partial configuration is an error. The tests send only locally generated, bounded PDFs to these tools, never external or upstream content.
+Run `node --test test/research-figure-audit/scripts/check-plot-threshold-and-set-accounting.test.mjs`. For the independent raster and exported-text checks, also set `PLOT_ACCOUNTING_PDFTOPPM` and `PLOT_ACCOUNTING_PDFTOTEXT` to explicitly selected trusted absolute paths to installed Poppler executables. With neither set, the raster and text tests skip; a partial configuration is an error. The tests send only locally generated, bounded PDFs to these tools, never external or upstream content.

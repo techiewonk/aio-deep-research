@@ -7,7 +7,7 @@ A successful compile is not a layout pass. This local exercise measures two synt
 From a source checkout with Node.js and explicitly installed MiKTeX `pdflatex` and Poppler `pdftoppm`, set `AIO_TEST_PDFLATEX` and `AIO_TEST_PDFTOPPM` to their absolute executable paths, then run:
 
 ```text
-node --test test/two-round-render-review.test.mjs
+node --test test/research-submission-packaging/scripts/check-two-round-render-review.test.mjs
 ```
 
 Without either variable the command checks only CLI argument rejection; the compiler/rasterizer proof is reported **not run**. The proof compiles a fixed first-party source (same bytes for all three builds), once per isolated directory, with the package installer and TeX shell escape disabled. It captures the original, a wide first round, and a narrower second round. To retain the complete synthetic artifacts, set `AIO_TEST_RENDER_SCRATCH` to an absolute local scratch directory and `AIO_TEST_RETAIN_RENDER_EVIDENCE=1`. The test reports the new evidence directory. Otherwise it removes the temporary evidence after the run.

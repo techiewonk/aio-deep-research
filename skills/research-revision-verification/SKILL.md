@@ -24,7 +24,7 @@ Run `node scripts/check-revision-review.mjs REVISED-ARTIFACT WORKLIST`. Use `kin
 
 The checker reads the exact candidate bytes and reports missing, stale, same-author, blocked, and unsupported closure records. It does not inspect the evidence or authenticate reviewer identity. Verify actual independence and evidence before approval.
 
-The repository fixture `node --test test/manuscript-review-closure.test.mjs` reruns the number check against each candidate and uses its actual output digest as closure evidence. A wording-only change does not close an incorrect denominator. Changing the candidate after the successful recheck invalidates that receipt.
+The repository fixture `node --test test/research-revision-verification/manuscript-review-closure.test.mjs` reruns the number check against each candidate and uses its actual output digest as closure evidence. A wording-only change does not close an incorrect denominator. Changing the candidate after the successful recheck invalidates that receipt.
 
 ## Check a bounded ledger of recorded rounds
 
@@ -69,7 +69,7 @@ For the local synthetic case, run `node scripts/check-independent-post-fix-diff.
 - Use a `code-review-receipt` with `scope.kind: "diff"`, the exact diff digest, and a top-level `reviewerId` matching the revision review. Its required check for the finding's `id` must carry that finding's `closureCriterionSha256`. Set the revision review's `evidenceSha256` to the SHA-256 of the exact receipt file. Duplicate JSON keys in either record are invalid.
 - Exit 0 (`declared-independent-review-recorded`) means the declared closure and the receipt are consistent with the observed candidate bytes and exact diff. Exit 1 (`blocked`) includes producer-only checks, stale receipts, or mismatched bindings. Exit 2 means malformed or unreadable input or a dependency failure. The check does not authenticate anyone, verify actual independence or the timing of a review, assess correctness, or authorize release.
 
-Run `node --test test/independent-post-fix-diff.test.mjs` from the source checkout for all three outcomes in one synthetic case.
+Run `node --test test/research-revision-verification/scripts/check-independent-post-fix-diff.test.mjs` from the source checkout for all three outcomes in one synthetic case.
 
 ## Handoff
 

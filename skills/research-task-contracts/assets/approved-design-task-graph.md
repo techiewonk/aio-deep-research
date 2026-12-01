@@ -61,5 +61,5 @@ node -e 'const fs = require("node:fs"); process.stdout.write(JSON.stringify({app
 Focused tests from a repository checkout (not shipped as part of the skill):
 
 ```sh
-node --test test/approved-design-task-graph.test.mjs
+node --test test/research-task-contracts/scripts/check-approved-design-task-graph.test.mjs
 ```

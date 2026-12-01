@@ -37,3 +37,7 @@ The `study-appraisal-handoff` output records the exact `reviewSha256`, source di
 ## Acceptance check
 
 Each material judgment has evidence or stays unresolved; quality is not reduced to an unexplained score. If the check fails, return to the stage that owns the source artifact and keep the finding open.
+
+## Additional local fixture replays
+
+See the [synthetic fixture index](assets/verified-fragment-fixtures.md) for scope-specific checks and known gaps.

@@ -12,7 +12,7 @@ The milestone is a handoff of a fictional local screening template. Uptake means
 
 Delivery is recorded as complete. Throughput improves from 100 to 120 records per session, but the quality check finds **3 false exclusions among 100 adjudicated eligible records**, above the ceiling of **2/100**. The revised uptake comparison passes; the overall outcome against the revised target does not. Neither result changes the delivery receipt.
 
-The block below is the complete bounded example used by the offline test. IDs, evidence, dates and approval are invented; none attest to a real decision, deployment or result. From the package root, run `node --test test/rebaselined-outcome-commitments.test.mjs` to replay it.
+The block below is the complete bounded example used by the offline test. IDs, evidence, dates and approval are invented; none attest to a real decision, deployment or result. From the package root, run `node --test test/research-supervision-milestones/scripts/check-rebaselined-outcome-commitments.test.mjs` to replay it.
 
 ```json
 {

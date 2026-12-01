@@ -17,6 +17,12 @@ The checker is read-only. It checks that each location matches the frozen source
 - **Sentence split:** Split after the citation in “The median was 4 ms lower than the baseline in the sampled sites [@local:log], and the sample had gaps, and those gaps were logged.” Keep the comparison, `4 ms`, scope restriction, and citation together. Decline deletion of the restriction; run a protected-span check on that exact occurrence.
 - **Common gate:** Changing `was` to `were` passes in the synthetic source “Résumé: The counts was higher. The difference may reach 4 ms [@local:log].” Separately test `may` → `will` at bytes `[48, 51)`, deletion of ` ms` at `[59, 62)`, and `[@local:log]` → `[@local:other]` at `[63, 75)`. Each must flag its exact source range. Reviewers select these spans; the checker does not discover hedges or units.
 
+### Literal concision and scoped prefix examples
+
+For a [venue concision request](revision-bound-manuscript-preflight.md#review-a-venues-concision-request), align source and candidate lines under exact revision pins. Removing only the declared filler prefix passes the literal check; changing `associated with` to `caused` and dropping the exact subgroup clause are separate located findings. Other changed lines remain unclassified. A separate meaning and scope review is required.
+
+The [offline manuscript fixture](offline-manuscript-text-and-page-checks.md#offline-manuscript-checks) keeps its scoped-copyedit input in the second JSON block. Its one anchored prefix deletion leaves the claim and unrelated Methods and Notes bytes unchanged. This is a proposal, not evidence of human approval.
+
 ## Review-only example
 
 Freeze the source below (UTF-8, LF line endings, with a final LF). The following diagnostics are reviewer-supplied and attached to that exact revision, not judgments about who wrote the text.
@@ -38,4 +44,4 @@ The log was short. The note was short. The table was short.
 
 Keep these diagnostics separate from any rewrite. To verify their locations in review-only mode, put them in `edits` with `after` equal to `before` and `decision` set to `pending`, and use an exact copy of the source as the candidate. The expected result is `not-ready` with `author-decisions-pending` only. A mismatched span or a changed candidate is an additional failure, not a suggestion to apply the rewrite. The verifier checks the spans and unchanged candidate, not the severity, reason, or completeness of the review.
 
-From the repository checkout, run `node --test test/located-copyedit-review.test.mjs` to verify these synthetic cases. The fixture does not evaluate live prose, infer authorship, or certify citation support.
+From the repository checkout, run `node --test test/research-manuscript-drafting/located-copyedit-review.test.mjs` to verify these synthetic cases. The fixture does not evaluate live prose, infer authorship, or certify citation support.

@@ -7,7 +7,7 @@ From a source checkout, use Node.js 22 or later and explicitly select a trusted,
 ```powershell
 Get-Command pdftoppm -CommandType Application | Select-Object Source
 $env:FIGURE_PROOF_PDFTOPPM = 'C:\absolute\path\to\pdftoppm.exe'
-node --test test/grayscale-series-preview.test.mjs test/final-size-figure-review.test.mjs test/placed-grayscale-proof.test.mjs
+node --test test/research-figure-audit/scripts/check-grayscale-series-preview.test.mjs test/research-figure-audit/final-size-figure-review.test.mjs test/research-figure-audit/placed-grayscale-proof.test.mjs
 ```
 
 If `FIGURE_PROOF_PDFTOPPM` is unset, the rendering test explicitly skips as `not-tested`; generating the PDF and validating its receipt still run. A selected renderer that cannot run or whose output fails the measurement is a test failure, not a skip. The test can use an existing temporary directory selected by `FIGURE_PROOF_SCRATCH`; it cleans up its scratch files.

@@ -4,7 +4,7 @@ Use this trace to distinguish a criterion with no declared case from a linked ca
 
 ## Inspect pinned evidence locally
 
-Run `node --test test/criterion-closure-coverage-trace.test.mjs` from the repository root to replay the synthetic fixture. This runs assertions on records, not the cases described by those records.
+Run `node --test test/research-task-contracts/scripts/check-criterion-closure-coverage-trace.test.mjs` from the repository root to replay the synthetic fixture. This runs assertions on records, not the cases described by those records.
 
 The companion library [`traceCriterionCoverage`](../scripts/check-criterion-closure-coverage-trace.mjs) accepts `{ planBytes, planSha256, candidateBytes, candidateSha256, receiptBytes, receiptSha256 }`. Supply each record as a Node `Buffer` and obtain the expected SHA-256 pins independently of the bytes being checked. Each buffer must contain 1–16,384 bytes. Plan and receipt records use compact UTF-8 `JSON.stringify` encoding with `schemaVersion: 1`, no BOM, duplicate keys, or trailing newline. Candidate bytes are opaque and are hashed exactly, including any trailing newline. Each list accepts at most 32 rows.
 

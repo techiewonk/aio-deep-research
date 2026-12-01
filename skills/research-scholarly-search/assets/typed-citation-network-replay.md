@@ -43,4 +43,4 @@ For other inputs, keep independently recorded pins from the review; do not recom
 
 Projection weights count distinct witnesses in the pinned references only. The two projections are computed separately from the incoming and outgoing citation lists, never from each other or from similarity links. The receipt preserves the pins, reports scientific support as `not-assessed`, and makes no claim about references outside this capture.
 
-Run the focused replay and acceptance checks with `node --test test/typed-citation-network-replay.test.mjs`.
+Run the focused replay and acceptance checks with `node --test test/research-scholarly-search/scripts/check-typed-citation-network-replay.test.mjs`.

@@ -76,4 +76,4 @@ The proposed follow-up changes the variant and proximal outcome window after fir
 }
 ```
 
-From the repository root in a checkout, run `node --test test/prospective-experiment-decision-gate.test.mjs`. The test checks both byte pins, evaluates only the fixed toy paths, and uses the existing [preregistration chronology checker](../../research-preregistration/scripts/check-chronology.mjs) for the declared outcome change. That checker does not authenticate the bytes or timestamps itself or establish the scientific validity of either revision.
+From the repository root in a checkout, run `node --test test/research-study-design/assets/prospective-experiment-decision-gate.test.mjs`. The test checks both byte pins, evaluates only the fixed toy paths, and uses the existing [preregistration chronology checker](../../research-preregistration/scripts/check-chronology.mjs) for the declared outcome change. That checker does not authenticate the bytes or timestamps itself or establish the scientific validity of either revision.

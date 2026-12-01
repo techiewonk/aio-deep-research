@@ -13,6 +13,10 @@ The Methods procedure table is placed in Methods and has a pinned source for the
 
 Remove the tag appendix in a declared scope reduction and retain the reviewed Methods and Synthesis sections with their order, allocations, claims, and pins unchanged. A recorded approval of the base plan does not carry over. Even a fresh plan approval does not remove the evidence and display blockers; the revised allocation is 220 of 250 words.
 
+### Roster gated support and dissent
+
+Use the [classification replay](manuscript-revision-handoffs.md#manuscript-draft-and-handoff-checks) to check the supplied placements against the supplied category roster. Exclude a misplaced record from the subsection evidence pack without silently reassigning it. Give dissent its own locator and block only sections that lack a correctly placed supporting record. Roster agreement does not appraise the record, assign new work or prove actual approval.
+
 ## Run the check
 
 ```sh
