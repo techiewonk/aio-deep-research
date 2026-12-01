@@ -103,7 +103,7 @@ Ask for a research task in plain language, for example "screen these abstracts a
 
 ## Data it sends
 
-None. This plugin contains only Markdown guides, JSON and YAML examples, and images. It has no code, makes no network requests, and collects nothing. See the [privacy note](https://github.com/techiewonk/aio-deep-research/blob/main/PRIVACY.md).
+None. This plugin contains only Markdown guides, JSON and YAML examples, and images. It has no code, makes no network requests, and collects nothing. See the [privacy note](https://github.com/techiewonk/aio-deep-research/blob/main/PRIVACY.md) and [terms of use](https://github.com/techiewonk/aio-deep-research/blob/main/TERMS.md).
 
 ## Full edition
 
@@ -153,6 +153,7 @@ async function buildDirectoryEdition(edition, root, claudeBuild, destination, { 
     documentationUrl: "https://github.com/techiewonk/aio-deep-research#readme",
     supportUrl: "https://github.com/techiewonk/aio-deep-research/issues",
     privacyPolicyUrl: "https://github.com/techiewonk/aio-deep-research/blob/main/PRIVACY.md",
+    termsOfServiceUrl: "https://github.com/techiewonk/aio-deep-research/blob/main/TERMS.md",
     keywords: edition.keywords,
     license: "Apache-2.0",
     icon: ".claude-plugin/icon.png",
@@ -175,6 +176,7 @@ export const codexInterface = {
   capabilities: ["Read", "Write"],
   websiteURL: `${projectUrl}#readme`,
   privacyPolicyURL: `${projectUrl}/blob/main/PRIVACY.md`,
+  termsOfServiceURL: `${projectUrl}/blob/main/TERMS.md`,
   supportURL: `${projectUrl}/issues`,
   defaultPrompt: [
     "Screen these abstracts against my inclusion criteria and give me reconciled flow counts.",

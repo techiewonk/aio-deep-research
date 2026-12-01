@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3
+
+- New terms of use (`TERMS.md`): Apache-2.0 governs use, there is no service or account, no warranty, and the project is independent of Anthropic and OpenAI. Every Claude directory edition and the Codex plugin now link to it, along with the privacy note.
+- The privacy note now covers every distribution: npm, the GitHub marketplace, the three Claude directory editions, and the OpenAI plugin directory listing.
+- The README footer links the privacy note and the terms.
+
 ## 1.0.2
 
 - The README's "How it works" diagram is now an image, so it shows on npm as well as GitHub (npm does not render Mermaid).

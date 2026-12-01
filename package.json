@@ -1,6 +1,6 @@
 {
   "name": "aio-deep-research",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Installable skills and workflows for reproducible research, research software, and publication.",
   "type": "module",
   "license": "Apache-2.0",

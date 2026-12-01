@@ -77,7 +77,7 @@ In a new session, ask in plain language or call a skill by name:
 | To… | Run |
 |---|---|
 | Update after a release | `claude plugin marketplace update aio-deep-research` |
-| Stay on one version | Add the marketplace with `#codex-v1.0.2` instead of `#codex-marketplace` |
+| Stay on one version | Add the marketplace with `#codex-v1.0.3` instead of `#codex-marketplace` |
 | Remove it | `claude plugin marketplace remove aio-deep-research` |
 
 Skills that need external tools or network access still ask for permission as usual.
@@ -114,7 +114,7 @@ Start a **new Codex session**, then ask in plain language or name the skill you 
 | To… | Run |
 |---|---|
 | Update after a release | `codex plugin marketplace upgrade` |
-| Stay on one version | Add the marketplace with `--ref codex-v1.0.2` |
+| Stay on one version | Add the marketplace with `--ref codex-v1.0.3` |
 | Remove it | `codex plugin marketplace remove aio-deep-research` |
 
 <details>
@@ -523,6 +523,8 @@ With Node.js and Python with Pillow, run `python -I scripts/render-pilot-demo.py
 <p align="center">
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="LICENSE">Apache-2.0</a> ·
-  <a href="NOTICE">Notice</a>
+  <a href="NOTICE">Notice</a> ·
+  <a href="PRIVACY.md">Privacy</a> ·
+  <a href="TERMS.md">Terms</a>
   <br /><a href="#top">↑ back to top</a>
 </p>
