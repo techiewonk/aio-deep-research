@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+
+- **Install from GitHub in two commands.** Each stable release now publishes prebuilt Claude Code and Codex plugins, with all 82 skills and 21 review roles, to the `codex-marketplace` branch and a `codex-vX.Y.Z` tag. Add it with `claude plugin marketplace add` or `codex plugin marketplace add`; no local build is needed. `scripts/build-marketplace.mjs` builds the layout and the release workflow publishes it.
+- Fix: the statistics incident-panel checker printed nothing when run from a folder reached through a symlink, such as macOS temporary folders. It now compares real paths.
+- Redesigned README: two-command installs for both hosts, update, pin and remove commands, example requests mapped to skills, and a collapsible catalog of every skill and review role. The host guide documents the GitHub install.
+- Tests resolve Windows short temporary paths, so the extraction-only install test passes on Windows runners.
+
 ## 0.3.0
 
 - New optional skill bundle: evidence index. The catalog now includes 82 skills and 21 roles across 45 research phases; default packs are unchanged.

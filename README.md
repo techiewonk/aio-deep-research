@@ -77,7 +77,7 @@ In a new session, ask in plain language or call a skill by name:
 | To… | Run |
 |---|---|
 | Update after a release | `claude plugin marketplace update aio-research` |
-| Stay on one version | Add the marketplace with `#codex-v0.3.0` instead of `#codex-marketplace` |
+| Stay on one version | Add the marketplace with `#codex-v0.4.0` instead of `#codex-marketplace` |
 | Remove it | `claude plugin marketplace remove aio-research` |
 
 Skills that need external tools or network access still ask for permission as usual.
@@ -114,7 +114,7 @@ Start a **new Codex session**, then ask in plain language or name the skill you 
 | To… | Run |
 |---|---|
 | Update after a release | `codex plugin marketplace upgrade` |
-| Stay on one version | Add the marketplace with `--ref codex-v0.3.0` |
+| Stay on one version | Add the marketplace with `--ref codex-v0.4.0` |
 | Remove it | `codex plugin marketplace remove aio-research` |
 
 <details>

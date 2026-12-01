@@ -11,7 +11,7 @@ Each stable release publishes prebuilt plugins, with every skill and role, to th
 | Codex | `codex plugin marketplace add techiewonk/aio-research --ref codex-marketplace` | `codex plugin add aio-research@aio-research` | `codex plugin marketplace upgrade` |
 | Claude Code | `claude plugin marketplace add https://github.com/techiewonk/aio-research.git#codex-marketplace` | `claude plugin install aio-research@aio-research` | `claude plugin marketplace update aio-research` |
 
-Pin a version with `--ref codex-v0.3.0` (Codex) or `#codex-v0.3.0` (Claude Code). Both hosts were tested installing from this branch in isolated configurations. Use a local build, below, to choose a pack, add the Claude Code startup hook, or work offline.
+Pin a version with `--ref codex-v0.4.0` (Codex) or `#codex-v0.4.0` (Claude Code). Both hosts were tested installing from this branch in isolated configurations. Use a local build, below, to choose a pack, add the Claude Code startup hook, or work offline.
 
 ## Build locally
 
