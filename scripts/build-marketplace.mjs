@@ -17,11 +17,14 @@ export const branch = "codex-marketplace";
 // Split by research area so each stays under the directory's 512-file content screen.
 export const directoryEditions = [
   { name: "aio-deep-research-planning", displayName: "AIO Deep Research: Planning", focus: "scoping a project, framing questions, searching and screening literature, extracting evidence, and designing studies",
-    areas: ["Orientation", "Direction", "Evidence", "Design", "Across all phases"] },
+    areas: ["Orientation", "Direction", "Evidence", "Design", "Across all phases"],
+    keywords: ["research", "literature review", "systematic review", "study design", "evidence"] },
   { name: "aio-deep-research-analysis", displayName: "AIO Deep Research: Analysis", focus: "running experiments, collecting and preparing data, statistics, qualitative and mixed methods, and verifying research code",
-    areas: ["Execution", "Analysis"] },
+    areas: ["Execution", "Analysis"],
+    keywords: ["research", "statistics", "data analysis", "qualitative research", "reproducibility"] },
   { name: "aio-deep-research-publishing", displayName: "AIO Deep Research: Publishing", focus: "figures, tables, claim checks, manuscripts, submissions, theses, releases, and post-publication corrections",
-    areas: ["Publication", "Doctoral completion", "Release", "After publication"] },
+    areas: ["Publication", "Doctoral completion", "Release", "After publication"],
+    keywords: ["research", "academic writing", "scientific figures", "peer review", "thesis"] },
 ];
 export const directoryAllowed = /\.(?:md|markdown|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$/i;
 
@@ -147,6 +150,10 @@ async function buildDirectoryEdition(edition, root, claudeBuild, destination, { 
     author: { name: "aio-deep-research contributors" },
     homepage: "https://github.com/techiewonk/aio-deep-research#readme",
     repository: "https://github.com/techiewonk/aio-deep-research",
+    documentationUrl: "https://github.com/techiewonk/aio-deep-research#readme",
+    supportUrl: "https://github.com/techiewonk/aio-deep-research/issues",
+    privacyPolicyUrl: "https://github.com/techiewonk/aio-deep-research/blob/main/PRIVACY.md",
+    keywords: edition.keywords,
     license: "Apache-2.0",
     icon: ".claude-plugin/icon.png",
   });
