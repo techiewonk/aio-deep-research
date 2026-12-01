@@ -77,7 +77,7 @@ In a new session, ask in plain language or call a skill by name:
 | To… | Run |
 |---|---|
 | Update after a release | `claude plugin marketplace update aio-deep-research` |
-| Stay on one version | Add the marketplace with `#codex-v1.0.1` instead of `#codex-marketplace` |
+| Stay on one version | Add the marketplace with `#codex-v1.0.2` instead of `#codex-marketplace` |
 | Remove it | `claude plugin marketplace remove aio-deep-research` |
 
 Skills that need external tools or network access still ask for permission as usual.
@@ -114,7 +114,7 @@ Start a **new Codex session**, then ask in plain language or name the skill you 
 | To… | Run |
 |---|---|
 | Update after a release | `codex plugin marketplace upgrade` |
-| Stay on one version | Add the marketplace with `--ref codex-v1.0.1` |
+| Stay on one version | Add the marketplace with `--ref codex-v1.0.2` |
 | Remove it | `codex plugin marketplace remove aio-deep-research` |
 
 <details>
@@ -194,20 +194,9 @@ Not sure where to begin? Ask for `research-workflow-routing`, or run `npx --yes 
 
 ## 🗺️ How it works
 
-```mermaid
-flowchart LR
-    Q([Research question]) --> P[Pick skills<br/>pack or single skill]
-    P --> H{Host}
-    H -->|plugin| C[Claude Code]
-    H -->|plugin| X[Codex]
-    H -->|.agents/skills| A[Other agents]
-    C & X & A --> W[Assistant follows<br/>the skill's method]
-    W --> S[Bundled scripts<br/>check the output]
-    S --> E[(Evidence with<br/>exact sources)]
-    E --> K{{Claim check}}
-    K -->|pass| R([Result others can rerun])
-    K -->|drift or gap| W
-```
+<p align="center">
+  <img src="docs/media/how-it-works.svg" width="920" alt="A research question leads to picking skills, which install into Claude Code, Codex, or other agents. The assistant follows the skill's method, bundled scripts check the output, and the evidence keeps exact sources. A claim check passes to a result others can rerun, or sends drift and gaps back to the assistant." />
+</p>
 
 Each skill is a folder with one `SKILL.md` (the method), `assets/` (worked examples and fixtures), and `scripts/` (local checks). Review roles are separate definitions that combine several skills into a reviewer's job, such as a research methodologist or a reproducibility verifier.
 

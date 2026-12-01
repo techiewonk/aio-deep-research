@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- The README's "How it works" diagram is now an image, so it shows on npm as well as GitHub (npm does not render Mermaid).
+- The Codex plugin on the `codex-marketplace` branch now carries its listing details (display name, descriptions, category, links, example prompts, brand color, and icon), so the Codex app shows a proper card and the plugin meets the OpenAI plugin directory's manifest requirements.
+
 ## 1.0.1
 
 - The guides-only directory edition is now three plugins split by research area, so each stays within the public directory's file screen: **AIO Deep Research: Planning** (orientation, direction, evidence and design), **AIO Deep Research: Analysis** (execution and analysis), and **AIO Deep Research: Publishing** (publication, doctoral completion, release and after publication). Together they cover all 82 skills once.

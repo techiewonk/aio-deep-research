@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, sep } from "node:path";
 import { test } from "node:test";
-import { branch, buildMarketplace, directoryAllowed, directoryEditions, marketplaceName } from "../../scripts/build-marketplace.mjs";
+import { branch, buildMarketplace, codexInterface, directoryAllowed, directoryEditions, marketplaceName } from "../../scripts/build-marketplace.mjs";
 
 const json = path => JSON.parse(readFileSync(path, "utf8"));
 const { version } = json(new URL("../../package.json", import.meta.url));
@@ -21,7 +21,12 @@ test("marketplace build serves Codex and Claude Code from one layout", async t =
   assert.equal(codex.name, marketplaceName);
   assert.deepEqual(codex.plugins.map(plugin => [plugin.name, plugin.source]),
     [[marketplaceName, { source: "local", path: `./plugins/${marketplaceName}` }]]);
-  assert.equal(json(join(output, "plugins", marketplaceName, ".codex-plugin", "plugin.json")).version, version);
+  const codexManifest = json(join(output, "plugins", marketplaceName, ".codex-plugin", "plugin.json"));
+  assert.equal(codexManifest.version, version);
+  assert.deepEqual(codexManifest.interface, codexInterface);
+  assert.ok(codexInterface.displayName.length <= 30 && codexInterface.shortDescription.length <= 30);
+  assert.ok(codexInterface.defaultPrompt.length <= 3 && codexInterface.defaultPrompt.every(prompt => prompt.length <= 128));
+  assert.ok(readFileSync(join(output, "plugins", marketplaceName, "assets", "icon.png")).length > 0);
 
   const claude = json(join(output, ".claude-plugin", "marketplace.json"));
   assert.equal(claude.name, marketplaceName);

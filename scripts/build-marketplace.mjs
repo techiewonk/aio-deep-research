@@ -139,7 +139,7 @@ async function buildDirectoryEdition(edition, root, claudeBuild, destination, { 
   for (const skill of await readdir(join(target, "skills"))) {
     await appendFile(join(target, "skills", skill, "SKILL.md"), `\n---\n\n*${edition.displayName} is a guides-only edition. Scripts named in this guide ship in the full aio-deep-research plugin; see https://github.com/techiewonk/aio-deep-research#readme.*\n`);
   }
-  const icon = [root, ownRoot].map(base => join(base, "docs", "media", "icon.png")).find(path => existsSync(path)) ?? fail("Missing docs/media/icon.png.");
+  const icon = findIcon(root);
   await mkdir(join(target, ".claude-plugin"), { recursive: true });
   await copyFile(icon, join(target, ".claude-plugin", "icon.png"));
   await writeJson(join(target, ".claude-plugin", "plugin.json"), {
@@ -162,6 +162,46 @@ async function buildDirectoryEdition(edition, root, claudeBuild, destination, { 
   return { path: relative(destination, target).replaceAll("\\", "/"), files: kept, skills: ids.size };
 }
 
+const projectUrl = "https://github.com/techiewonk/aio-deep-research";
+const findIcon = root => [root, ownRoot].map(base => join(base, "docs", "media", "icon.png")).find(path => existsSync(path)) ?? fail("Missing docs/media/icon.png.");
+
+// Listing details the Codex app and the OpenAI plugin directory read from .codex-plugin/plugin.json.
+export const codexInterface = {
+  displayName: "AIO Deep Research",
+  shortDescription: "Research methods with checks",
+  longDescription: "82 research skills and 21 review roles that take a project from research question to a result someone else can check: literature search and screening, evidence extraction, study design, statistics, qualitative and mixed methods, figures and tables, claim checks, manuscripts, submissions, and theses. Each skill is a written method with worked examples, and many include small local scripts that check the output offline. Evidence keeps exact sources, locators, and revisions. The plugin never calls an AI model, collects no data, and makes no network requests on its own.",
+  developerName: "aio-deep-research contributors",
+  category: "Education & Research",
+  capabilities: ["Read", "Write"],
+  websiteURL: `${projectUrl}#readme`,
+  privacyPolicyURL: `${projectUrl}/blob/main/PRIVACY.md`,
+  supportURL: `${projectUrl}/issues`,
+  defaultPrompt: [
+    "Screen these abstracts against my inclusion criteria and give me reconciled flow counts.",
+    "Run the planned analysis on data.csv and report estimates with uncertainty.",
+    "Check every number in my results section against results.json.",
+  ],
+  brandColor: "#4338CA",
+  composerIcon: "./assets/icon.png",
+  logo: "./assets/icon.png",
+};
+
+async function addCodexListing(plugin, root) {
+  const file = join(plugin, ".codex-plugin", "plugin.json");
+  const manifest = JSON.parse(await readFile(file, "utf8"));
+  await mkdir(join(plugin, "assets"), { recursive: true });
+  await copyFile(findIcon(root), join(plugin, "assets", "icon.png"));
+  await writeJson(file, {
+    ...manifest,
+    author: { name: "aio-deep-research contributors", url: projectUrl },
+    homepage: `${projectUrl}#readme`,
+    repository: projectUrl,
+    license: "Apache-2.0",
+    keywords: ["research", "literature review", "statistics", "reproducibility", "academic writing"],
+    interface: codexInterface,
+  });
+}
+
 export async function buildMarketplace(output, { commit = "", root = ownRoot } = {}) {
   const destination = resolve(output);
   if (existsSync(destination)) fail(`Output already exists: ${destination}`);
@@ -174,6 +214,7 @@ export async function buildMarketplace(output, { commit = "", root = ownRoot } =
     buildPlugin(root, "claude-code", join(work, "claude"));
     await mkdir(destination, { recursive: true });
     await cp(join(work, "codex", "plugins", marketplaceName), join(destination, "plugins", marketplaceName), { recursive: true });
+    await addCodexListing(join(destination, "plugins", marketplaceName), root);
     await cp(join(work, "claude"), join(destination, "claude", marketplaceName), { recursive: true });
 
     const codex = JSON.parse(await readFile(join(work, "codex", ".agents", "plugins", "marketplace.json"), "utf8"));
