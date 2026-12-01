@@ -8,6 +8,16 @@
   },
   "homepage": "https://github.com/techiewonk/aio-deep-research#readme",
   "repository": "https://github.com/techiewonk/aio-deep-research",
+  "documentationUrl": "https://github.com/techiewonk/aio-deep-research#readme",
+  "supportUrl": "https://github.com/techiewonk/aio-deep-research/issues",
+  "privacyPolicyUrl": "https://github.com/techiewonk/aio-deep-research/blob/main/PRIVACY.md",
+  "keywords": [
+    "research",
+    "academic writing",
+    "scientific figures",
+    "peer review",
+    "thesis"
+  ],
   "license": "Apache-2.0",
   "icon": ".claude-plugin/icon.png"
 }
