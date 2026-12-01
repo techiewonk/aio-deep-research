@@ -1,7 +1,6 @@
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { resolve } from 'node:path';
 import { replayFirst, replaySecond } from './panel-design-replay.mjs';
 import { missingDataAudit } from './check-experiment-decision-anomaly-and-pooling-replay.mjs';
 import { replay as designChecks } from './check-causal-receipts-and-measurement-handoffs.mjs';
@@ -187,7 +186,8 @@ export function examples() {
   return { reports, att, counts, association, pairs };
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Compare real paths: an installed copy can be reached through a symlinked folder (macOS /var → /private/var).
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   requireThat(process.argv.length === 2, 'This checkout demo takes no arguments.');
   const { reports, att, counts, association, pairs } = examples();
   console.log(JSON.stringify({ signal: signalAudit(reports), panel: panelAudit(), att: attAudit(att),
