@@ -8,7 +8,7 @@ import test from "node:test";
 import { phaseRows, planPhase } from "../workflows/plan-phase.mjs";
 import { buildLocalPlugin } from "../plugins/build-local.mjs";
 
-const cli = fileURLToPath(new URL("../bin/aio-research.mjs", import.meta.url));
+const cli = fileURLToPath(new URL("../bin/aio-deep-research.mjs", import.meta.url));
 const run = (...args) => spawnSync(process.execPath, [cli, ...args], { encoding: "utf8" });
 const readJson = async file => JSON.parse(await readFile(file, "utf8"));
 
@@ -60,17 +60,17 @@ test("creates local plugin trees for both hosts and only includes an explicit ho
     assert.equal(output.status, "built-not-registered");
     assert.deepEqual(await readdir(join(path, output.pluginDirectory, "skills")), ["research-figure-planning", "research-paper-retrieval", "research-statistical-analysis"]);
   }
-  assert.equal((await readJson(join(standard, ".claude-plugin", "plugin.json"))).name, "aio-research");
+  assert.equal((await readJson(join(standard, ".claude-plugin", "plugin.json"))).name, "aio-deep-research");
   await assert.rejects(readdir(join(standard, "hooks")), { code: "ENOENT" });
   const { hooks } = await readJson(join(bundled, "hooks", "hooks.json"));
   assert.equal(hooks.SessionStart[0].matcher, "startup");
   const hook = spawnSync(process.execPath, [join(bundled, "hooks", "session-start.mjs")], { encoding: "utf8" });
   assert.equal(hook.status, 0, hook.stderr);
   assert.equal(JSON.parse(hook.stdout).hookSpecificOutput.hookEventName, "SessionStart");
-  const local = join(codex, "plugins", "aio-research");
-  assert.equal((await readJson(join(local, "plugin.json"))).name, "aio-research");
+  const local = join(codex, "plugins", "aio-deep-research");
+  assert.equal((await readJson(join(local, "plugin.json"))).name, "aio-deep-research");
   assert.equal((await readJson(join(local, ".codex-plugin", "plugin.json"))).skills, "./skills/");
-  assert.equal((await readJson(join(codex, ".agents", "plugins", "marketplace.json"))).plugins[0].source.path, "./plugins/aio-research");
+  assert.equal((await readJson(join(codex, ".agents", "plugins", "marketplace.json"))).plugins[0].source.path, "./plugins/aio-deep-research");
   const noRole = run("plugin", "--target", "claude-code", "--output", join(temp, "named-with-roles"), "--with-roles");
   assert.equal(noRole.status, 1);
   assert.match(noRole.stderr, /no complete role bindings/);
@@ -83,8 +83,8 @@ test("creates local plugin trees for both hosts and only includes an explicit ho
   const portable = join(temp, "codex-all");
   const codexRoles = run("plugin", "--target", "codex", "--output", portable, "--all", "--with-roles");
   assert.equal(codexRoles.status, 0, codexRoles.stderr);
-  assert.equal((await readdir(join(portable, "plugins", "aio-research", "roles"))).length, 21);
-  await assert.rejects(readdir(join(portable, "plugins", "aio-research", "agents")), { code: "ENOENT" });
+  assert.equal((await readdir(join(portable, "plugins", "aio-deep-research", "roles"))).length, 21);
+  await assert.rejects(readdir(join(portable, "plugins", "aio-deep-research", "agents")), { code: "ENOENT" });
   const listed = JSON.parse(run("list", "--json").stdout).map(skill => skill.id).sort();
   assert.deepEqual((await readdir(join(all, "skills"))).sort(), listed);
   assert.equal(run("plugin", "--target", "claude-code", "--output", join(temp, "mixed"), "--pack", "starter", "--all").status, 1);

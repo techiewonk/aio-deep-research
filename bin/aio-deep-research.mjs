@@ -8,15 +8,15 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const skillRoot = join(root, "skills");
 const validId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-const help = `aio-research
+const help = `aio-deep-research
 
 Usage:
-  aio-research list [--packs | --agents] [--json]
-  aio-research validate
-  aio-research audit --project <directory>
-  aio-research plan --phase <R00–R44> [--route create|review|revise|resume]
-  aio-research plugin --target <claude-code|codex> --output <new-directory> [--pack <id> | --all] [--with-roles] [--with-hook]
-  aio-research install --project <directory> [--dry-run] [--pack <id> | skill ...]
+  aio-deep-research list [--packs | --agents] [--json]
+  aio-deep-research validate
+  aio-deep-research audit --project <directory>
+  aio-deep-research plan --phase <R00–R44> [--route create|review|revise|resume]
+  aio-deep-research plugin --target <claude-code|codex> --output <new-directory> [--pack <id> | --all] [--with-roles] [--with-hook]
+  aio-deep-research install --project <directory> [--dry-run] [--pack <id> | skill ...]
 `;
 
 async function fileInfo(path) {
@@ -163,7 +163,7 @@ async function install({ skills, packs }, args) {
 
   await managedDirectory(agents, true);
   await managedDirectory(installRoot, true);
-  const lock = join(installRoot, ".aio-research-install.lock");
+  const lock = join(installRoot, ".aio-deep-research-install.lock");
   try {
     await mkdir(lock);
   } catch (error) {
@@ -252,6 +252,6 @@ async function main() {
 try {
   await main();
 } catch (error) {
-  console.error(`aio-research: ${error.message}`);
+  console.error(`aio-deep-research: ${error.message}`);
   process.exitCode = 1;
 }

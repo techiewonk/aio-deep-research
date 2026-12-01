@@ -230,9 +230,9 @@ test('Local survival-risk-ledger matches statistical-analysis survival contract 
 });
 
 test('Installed research-model-evaluation bundle executes evaluateEventHorizons offline without cross-skill imports', async () => {
-  const projectDir = mkdtempSync(join(tmpdir(), 'aio-research-eval-smoke-'));
+  const projectDir = mkdtempSync(join(tmpdir(), 'aio-deep-research-eval-smoke-'));
   try {
-    const cliPath = fileURLToPath(new URL('../../bin/aio-research.mjs', import.meta.url));
+    const cliPath = fileURLToPath(new URL('../../bin/aio-deep-research.mjs', import.meta.url));
     execFileSync(process.execPath, [cliPath, 'install', '--project', projectDir, 'research-model-evaluation'], {
       encoding: 'utf8',
     });

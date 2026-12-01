@@ -11,7 +11,7 @@ import { closeReading } from '../../../skills/research-evidence-synthesis/script
 
 const owner = 'research-evidence-synthesis';
 const script = 'check-held-evidence-review.mjs';
-const installer = fileURLToPath(new URL('../../../bin/aio-research.mjs', import.meta.url));
+const installer = fileURLToPath(new URL('../../../bin/aio-deep-research.mjs', import.meta.url));
 const held = (sourceId, text, version = 'r1') => ({
   sourceId, version, text, sha256: createHash('sha256').update(text).digest('hex'),
 });

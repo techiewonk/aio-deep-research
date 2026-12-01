@@ -11,7 +11,7 @@ import { at } from '../../skills/research-manuscript-peer-review/scripts/check-o
 import { draftRevision, evaluateReview, rubric } from '../../skills/research-manuscript-peer-review/scripts/check-applicability-and-critical-review-gate.mjs';
 import { auditCatalogTrial, catalogReceiptStatus, citationWorklist } from '../../skills/research-manuscript-peer-review/scripts/check-reporting-applicability-and-exact-records.mjs';
 
-const cli = fileURLToPath(new URL('../../bin/aio-research.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../../bin/aio-deep-research.mjs', import.meta.url));
 
 const sha = text => createHash('sha256').update(text).digest('hex');
 

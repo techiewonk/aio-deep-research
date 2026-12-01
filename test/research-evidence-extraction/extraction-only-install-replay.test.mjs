@@ -167,7 +167,7 @@ test('explicit extraction-only install preserves tagged exports and canonical fi
     assert.equal(result.stderr, '');
     return result.stdout;
   };
-  const cli = fileURLToPath(new URL('../../bin/aio-research.mjs', import.meta.url));
+  const cli = fileURLToPath(new URL('../../bin/aio-deep-research.mjs', import.meta.url));
   const skills = join(project, '.agents', 'skills');
   const installed = join(skills, skill);
   assert.equal(run(cli, 'install', '--project', project, '--dry-run', skill).trimEnd(), `Would install ${skill} → ${installed}`);

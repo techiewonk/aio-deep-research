@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
-const cli = fileURLToPath(new URL("../../../bin/aio-research.mjs", import.meta.url));
+const cli = fileURLToPath(new URL("../../../bin/aio-deep-research.mjs", import.meta.url));
 const skill = "research-experiment-execution";
 const run = (script, ...args) => spawnSync(process.execPath, [script, ...args], { encoding: "utf8" });
 

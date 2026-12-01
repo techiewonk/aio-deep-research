@@ -36,7 +36,7 @@ Source inventories and role comparisons are maintained separately in the source 
 
 ## Included role definitions
 
-The package contains **21 portable role definitions**, including the repository/npm maintainer described below. Run `aio-research list --agents` for the canonical role-to-skill mapping. The skill installer does not register roles. The [host builder](host-compatibility.md) can include compatible roles only on explicit request. Selected handoffs appear below.
+The package contains **21 portable role definitions**, including the repository/npm maintainer described below. Run `aio-deep-research list --agents` for the canonical role-to-skill mapping. The skill installer does not register roles. The [host builder](host-compatibility.md) can include compatible roles only on explicit request. Selected handoffs appear below.
 
 | Role file | Initial responsibility |
 |---|---|

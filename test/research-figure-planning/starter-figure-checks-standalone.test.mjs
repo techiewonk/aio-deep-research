@@ -10,7 +10,7 @@ import { checkSectorTracks } from '../../skills/research-figure-planning/scripts
 import { parsePinnedRecord } from '../../skills/research-task-contracts/scripts/check-revision-bound-slice-evidence.mjs';
 
 const bundle = 'check-sector-track-and-storyboard-planning.mjs';
-const cli = fileURLToPath(new URL('../../bin/aio-research.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../../bin/aio-deep-research.mjs', import.meta.url));
 const maxBytes = 16 * 1024;
 const sizeError = 'Expected at most 16 KiB of bytes.';
 const pinError = 'Record pin mismatch.';

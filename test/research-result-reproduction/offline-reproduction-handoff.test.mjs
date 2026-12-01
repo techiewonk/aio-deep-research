@@ -11,7 +11,7 @@ import {
   meshReceipt, reconstructMethod, rerunWorkspaceReceipt, retentionFlags,
 } from '../../skills/research-result-reproduction/scripts/check-method-mesh-and-rerun-workspace.mjs';
 
-const cli = fileURLToPath(new URL('../../bin/aio-research.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../../bin/aio-deep-research.mjs', import.meta.url));
 
 const pin = label => createHash('sha256').update(label).digest('hex');
 

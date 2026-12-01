@@ -8,37 +8,37 @@ Each stable release publishes prebuilt plugins, with every skill and role, to th
 
 | Host | Add the marketplace | Install | Update |
 |---|---|---|---|
-| Codex | `codex plugin marketplace add techiewonk/aio-research --ref codex-marketplace` | `codex plugin add aio-research@aio-research` | `codex plugin marketplace upgrade` |
-| Claude Code | `claude plugin marketplace add https://github.com/techiewonk/aio-research.git#codex-marketplace` | `claude plugin install aio-research@aio-research` | `claude plugin marketplace update aio-research` |
+| Codex | `codex plugin marketplace add techiewonk/aio-deep-research --ref codex-marketplace` | `codex plugin add aio-deep-research@aio-deep-research` | `codex plugin marketplace upgrade` |
+| Claude Code | `claude plugin marketplace add https://github.com/techiewonk/aio-deep-research.git#codex-marketplace` | `claude plugin install aio-deep-research@aio-deep-research` | `claude plugin marketplace update aio-deep-research` |
 
-Pin a version with `--ref codex-v0.4.0` (Codex) or `#codex-v0.4.0` (Claude Code). Both hosts were tested installing from this branch in isolated configurations. Use a local build, below, to choose a pack, add the Claude Code startup hook, or work offline.
+Pin a version with `--ref codex-v1.0.0` (Codex) or `#codex-v1.0.0` (Claude Code). Both hosts were tested installing from this branch in isolated configurations. Use a local build, below, to choose a pack, add the Claude Code startup hook, or work offline.
 
 ## Build locally
 
-The commands below run from a checkout. Without one, replace `node bin/aio-research.mjs` with `npx --yes aio-research@latest`; the README has the same steps in that form.
+The commands below run from a checkout. Without one, replace `node bin/aio-deep-research.mjs` with `npx --yes aio-deep-research@latest`; the README has the same steps in that form.
 
 ### Claude Code
 
 From the repository root, with a new output path:
 
 ```sh
-node bin/aio-research.mjs plugin --target claude-code --output ./aio-claude
+node bin/aio-deep-research.mjs plugin --target claude-code --output ./aio-claude
 claude plugin validate ./aio-claude --strict
 claude --plugin-dir ./aio-claude
 ```
 
-In a new session, use a namespaced skill such as `/aio-research:research-paper-retrieval`. Add `--with-hook` to the **build** command only if you want the included `SessionStart` hook. It adds static guidance and does not inspect project data, start workers or approve actions. Skills that require external tools or permitted retrieval still need separate authorization.
+In a new session, use a namespaced skill such as `/aio-deep-research:research-paper-retrieval`. Add `--with-hook` to the **build** command only if you want the included `SessionStart` hook. It adds static guidance and does not inspect project data, start workers or approve actions. Skills that require external tools or permitted retrieval still need separate authorization.
 
 ### Codex
 
 ```sh
-node bin/aio-research.mjs plugin --target codex --output ./aio-codex
+node bin/aio-deep-research.mjs plugin --target codex --output ./aio-codex
 codex plugin marketplace add ./aio-codex
-codex plugin add aio-research@aio-research-local
-codex plugin list --marketplace aio-research-local
+codex plugin add aio-deep-research@aio-deep-research-local
+codex plugin list --marketplace aio-deep-research-local
 ```
 
-The output includes a local marketplace index plus the plugin under `plugins/aio-research/`. The last three commands register and install in the selected Codex configuration. To test without changing your ordinary configuration, point `CODEX_HOME` to a new isolated directory first. Start a fresh session for use. Codex builds reject `--with-hook`; the Claude startup hook is not a cross-host feature.
+The output includes a local marketplace index plus the plugin under `plugins/aio-deep-research/`. The last three commands register and install in the selected Codex configuration. To test without changing your ordinary configuration, point `CODEX_HOME` to a new isolated directory first. Start a fresh session for use. Codex builds reject `--with-hook`; the Claude startup hook is not a cross-host feature.
 
 ## Verified scope
 

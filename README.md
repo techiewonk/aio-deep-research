@@ -1,14 +1,14 @@
 <a id="top"></a>
 
-<h1 align="center">🔬 aio-research</h1>
+<h1 align="center">🔬 aio-deep-research</h1>
 
 <p align="center"><strong>From research question to a result someone else can check.</strong><br />
 82 research skills and 21 review roles for Claude Code, Codex, and any agent that reads skill folders.</p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/aio-research"><img alt="npm version" src="https://img.shields.io/npm/v/aio-research?color=cb3837&logo=npm" /></a>
-  <a href="https://github.com/techiewonk/aio-research/actions/workflows/ci.yml"><img alt="Package checks" src="https://github.com/techiewonk/aio-research/actions/workflows/ci.yml/badge.svg" /></a>
-  <a href="https://github.com/techiewonk/aio-research/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/techiewonk/aio-research?color=2ea44f" /></a>
+  <a href="https://www.npmjs.com/package/aio-deep-research"><img alt="npm version" src="https://img.shields.io/npm/v/aio-deep-research?color=cb3837&logo=npm" /></a>
+  <a href="https://github.com/techiewonk/aio-deep-research/actions/workflows/ci.yml"><img alt="Package checks" src="https://github.com/techiewonk/aio-deep-research/actions/workflows/ci.yml/badge.svg" /></a>
+  <a href="https://github.com/techiewonk/aio-deep-research/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/techiewonk/aio-deep-research?color=2ea44f" /></a>
   <img alt="Node.js 22+" src="https://img.shields.io/badge/node-%E2%89%A522-339933?logo=nodedotjs&logoColor=white" />
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue" /></a>
 </p>
@@ -30,7 +30,7 @@
 
 ---
 
-## ✨ Why aio-research
+## ✨ Why aio-deep-research
 
 Each skill teaches your AI assistant one research method: finding papers, screening studies, running statistics, planning figures, checking a claim against its evidence, and more. Many skills also ship small local scripts that **check the result**, so the work leaves a trail someone else can follow.
 
@@ -52,7 +52,7 @@ Pick your assistant and run two commands. Each installs all 82 skills and the 21
 
 | <img src="https://img.shields.io/badge/-Claude%20Code-d97757" alt="Claude Code" /> | <img src="https://img.shields.io/badge/-Codex-10a37f" alt="Codex" /> |
 |---|---|
-| <pre>claude plugin marketplace add https://github.com/techiewonk/aio-research.git#codex-marketplace<br>claude plugin install aio-research@aio-research</pre> | <pre>codex plugin marketplace add techiewonk/aio-research --ref codex-marketplace<br>codex plugin add aio-research@aio-research</pre> |
+| <pre>claude plugin marketplace add https://github.com/techiewonk/aio-deep-research.git#codex-marketplace<br>claude plugin install aio-deep-research@aio-deep-research</pre> | <pre>codex plugin marketplace add techiewonk/aio-deep-research --ref codex-marketplace<br>codex plugin add aio-deep-research@aio-deep-research</pre> |
 
 Then start a new session and [ask for a research task](#what-to-ask). Using another agent? [Copy the skills into your project](#copy-skills) with Node.js 22+.
 
@@ -63,22 +63,22 @@ Then start a new session and [ask for a research task](#what-to-ask). Using anot
 ## 🟠 Claude Code
 
 ```sh
-claude plugin marketplace add https://github.com/techiewonk/aio-research.git#codex-marketplace
-claude plugin install aio-research@aio-research
+claude plugin marketplace add https://github.com/techiewonk/aio-deep-research.git#codex-marketplace
+claude plugin install aio-deep-research@aio-deep-research
 ```
 
 In a new session, ask in plain language or call a skill by name:
 
 ```text
-/aio-research:research-paper-retrieval
-/aio-research:research-statistical-analysis
+/aio-deep-research:research-paper-retrieval
+/aio-deep-research:research-statistical-analysis
 ```
 
 | To… | Run |
 |---|---|
-| Update after a release | `claude plugin marketplace update aio-research` |
-| Stay on one version | Add the marketplace with `#codex-v0.4.0` instead of `#codex-marketplace` |
-| Remove it | `claude plugin marketplace remove aio-research` |
+| Update after a release | `claude plugin marketplace update aio-deep-research` |
+| Stay on one version | Add the marketplace with `#codex-v1.0.0` instead of `#codex-marketplace` |
+| Remove it | `claude plugin marketplace remove aio-deep-research` |
 
 Skills that need external tools or network access still ask for permission as usual.
 
@@ -86,7 +86,7 @@ Skills that need external tools or network access still ask for permission as us
 <summary><b>Build it locally instead (choose a pack, add the startup hook)</b></summary>
 
 ```sh
-npx --yes aio-research@latest plugin --target claude-code --output ./aio-claude
+npx --yes aio-deep-research@latest plugin --target claude-code --output ./aio-claude
 claude plugin validate ./aio-claude --strict    # optional check
 claude --plugin-dir ./aio-claude                 # start a session with it
 ```
@@ -104,9 +104,9 @@ claude --plugin-dir ./aio-claude                 # start a session with it
 ## 🟢 Codex
 
 ```sh
-codex plugin marketplace add techiewonk/aio-research --ref codex-marketplace
-codex plugin add aio-research@aio-research
-codex plugin list --marketplace aio-research    # shows "installed, enabled"
+codex plugin marketplace add techiewonk/aio-deep-research --ref codex-marketplace
+codex plugin add aio-deep-research@aio-deep-research
+codex plugin list --marketplace aio-deep-research    # shows "installed, enabled"
 ```
 
 Start a **new Codex session**, then ask in plain language or name the skill you want, such as `research-paper-retrieval`.
@@ -114,16 +114,16 @@ Start a **new Codex session**, then ask in plain language or name the skill you 
 | To… | Run |
 |---|---|
 | Update after a release | `codex plugin marketplace upgrade` |
-| Stay on one version | Add the marketplace with `--ref codex-v0.4.0` |
-| Remove it | `codex plugin marketplace remove aio-research` |
+| Stay on one version | Add the marketplace with `--ref codex-v1.0.0` |
+| Remove it | `codex plugin marketplace remove aio-deep-research` |
 
 <details>
 <summary><b>Build it locally instead (choose a pack, work offline)</b></summary>
 
 ```sh
-npx --yes aio-research@latest plugin --target codex --output ./aio-codex
+npx --yes aio-deep-research@latest plugin --target codex --output ./aio-codex
 codex plugin marketplace add ./aio-codex
-codex plugin add aio-research@aio-research-local
+codex plugin add aio-deep-research@aio-deep-research-local
 ```
 
 - Builds the starter pack by default. Use `--pack research-engineering`, or `--all --with-roles` for every skill plus the review roles as portable role documents.
@@ -141,10 +141,10 @@ codex plugin add aio-research@aio-research-local
 Copy skills into a project's `.agents/skills/` folder. This also keeps a project's skills under version control. You need [Node.js 22 or later](https://nodejs.org/); nothing is installed globally.
 
 ```sh
-npx --yes aio-research@latest install --project . --dry-run                       # preview
-npx --yes aio-research@latest install --project .                                 # starter pack
-npx --yes aio-research@latest install --project . --pack research-engineering     # a pack
-npx --yes aio-research@latest install --project . research-experiment-execution   # one skill
+npx --yes aio-deep-research@latest install --project . --dry-run                       # preview
+npx --yes aio-deep-research@latest install --project .                                 # starter pack
+npx --yes aio-deep-research@latest install --project . --pack research-engineering     # a pack
+npx --yes aio-deep-research@latest install --project . research-experiment-execution   # one skill
 ```
 
 | Selector | What you get |
@@ -158,11 +158,11 @@ The installer never overwrites an existing skill folder and does not configure t
 <details>
 <summary><b>Install from the GitHub release instead of npm</b></summary>
 
-Download the tarball and its `.sha256` file from the [Releases page](https://github.com/techiewonk/aio-research/releases), verify the checksum, and run from the download folder (replace `VERSION`):
+Download the tarball and its `.sha256` file from the [Releases page](https://github.com/techiewonk/aio-deep-research/releases), verify the checksum, and run from the download folder (replace `VERSION`):
 
 ```sh
-npx --offline --yes --package ./aio-research-VERSION.tgz -- aio-research list --packs
-npx --offline --yes --package ./aio-research-VERSION.tgz -- aio-research install --project . --dry-run
+npx --offline --yes --package ./aio-deep-research-VERSION.tgz -- aio-deep-research list --packs
+npx --offline --yes --package ./aio-deep-research-VERSION.tgz -- aio-deep-research install --project . --dry-run
 ```
 
 </details>
@@ -188,7 +188,7 @@ Once installed, describe the task the way you would to a colleague. The assistan
 | *"Prepare this manuscript as a submission candidate for my approval."* | `research-submission-packaging` |
 | *"Pick up where we left off, from the last verified checkpoint."* | `research-checkpoint-resume` |
 
-Not sure where to begin? Ask for `research-workflow-routing`, or run `npx --yes aio-research@latest plan --phase R04 --route create` to get a suggested starting point for any of the [45 phases](docs/research-phases.md).
+Not sure where to begin? Ask for `research-workflow-routing`, or run `npx --yes aio-deep-research@latest plan --phase R04 --route create` to get a suggested starting point for any of the [45 phases](docs/research-phases.md).
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -231,7 +231,7 @@ Each skill is a folder with one `SKILL.md` (the method), `assets/` (worked examp
 | 🔔 After publication | 2 | post-publication monitoring, correction assessment |
 | 🔁 Across all phases | 9 | workflow routing, checkpoints and resume, decision memory, skill evaluation |
 
-Expand an area for every skill, its phase, and what it does. The same list is available with `npx --yes aio-research@latest list`.
+Expand an area for every skill, its phase, and what it does. The same list is available with `npx --yes aio-deep-research@latest list`.
 
 <details>
 <summary><b>🧭 Orientation</b> · 3 skills</summary>
@@ -461,7 +461,7 @@ node examples/synthetic-experiment/pilot.mjs verify ../aio-pilot-output
 ## ❓ FAQ
 
 <details>
-<summary><b>Does aio-research call an AI model or send my data anywhere?</b></summary>
+<summary><b>Does aio-deep-research call an AI model or send my data anywhere?</b></summary>
 
 It never calls an AI model. It gives skills (methods plus local scripts) to the assistant you already use. The CLI, plugin builds, and bundled checks run offline. One optional adapter, used by the paper-retrieval and dataset-collection skills, downloads a single pinned public file (such as an arXiv PDF) only when it is run, through your assistant's usual permission prompts.
 </details>
@@ -469,7 +469,7 @@ It never calls an AI model. It gives skills (methods plus local scripts) to the 
 <details>
 <summary><b>Will it change my Claude Code or Codex settings?</b></summary>
 
-Only when you ask it to. The GitHub install adds one marketplace entry and one plugin, which the host's `marketplace remove` command takes away again. A local build only writes a new folder, and `--plugin-dir` loads it for one session. aio-research grants no permissions and enables no hooks unless you build with `--with-hook`.
+Only when you ask it to. The GitHub install adds one marketplace entry and one plugin, which the host's `marketplace remove` command takes away again. A local build only writes a new folder, and `--plugin-dir` loads it for one session. aio-deep-research grants no permissions and enables no hooks unless you build with `--with-hook`.
 </details>
 
 <details>
@@ -482,6 +482,12 @@ Yes. Pass a skill ID to `install`, for example `install --project . research-stu
 <summary><b>Do the checks prove my results are correct?</b></summary>
 
 They prove narrower things: that outputs match their declared inputs, that sources and revisions line up, and that nothing drifted since the last check. Scientific judgment stays with you and your reviewers.
+</details>
+
+<details>
+<summary><b>I used aio-research before. What changed?</b></summary>
+
+From 1.0.0 the project is **aio-deep-research**: the npm package, the command, the plugins, and the repository were renamed. Skills and skill IDs are the same. Remove the old marketplace (`claude plugin marketplace remove aio-research` or `codex plugin marketplace remove aio-research`) and install with the commands above. The [changelog](CHANGELOG.md) lists every step.
 </details>
 
 <details>

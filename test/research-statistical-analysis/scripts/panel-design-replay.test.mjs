@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-const cli = fileURLToPath(new URL('../../../bin/aio-research.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../../../bin/aio-deep-research.mjs', import.meta.url));
 const statistics = new URL('../../../skills/research-statistical-analysis/', import.meta.url);
 const studyDesign = new URL('../../../skills/research-study-design/', import.meta.url);
 const checker = 'scripts/check-incident-panel-and-count-audit-replays.mjs';

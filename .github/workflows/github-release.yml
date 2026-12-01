@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   verify-published:
-    if: github.repository == 'techiewonk/aio-research' && github.event_name == 'push' && github.ref == 'refs/heads/automation/github-releases'
+    if: github.repository == 'techiewonk/aio-deep-research' && github.event_name == 'push' && github.ref == 'refs/heads/automation/github-releases'
     runs-on: ubuntu-latest
     steps:
       - name: Verify the already published beta without modifying it
@@ -38,7 +38,7 @@ jobs:
           RELEASE_SHA256: cdcf294304bad609f26e3551c2b7e53d6694db1fc6d13adc54a38a89b50ea0f3
         run: |
           set -euo pipefail
-          file="aio-research-${RELEASE_TAG#v}.tgz"
+          file="aio-deep-research-${RELEASE_TAG#v}.tgz"
           ref=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" --jq '.object | select(.type == "commit") | .sha')
           test "$ref" = "$RELEASE_COMMIT"
           gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease,assets | jq -e \
@@ -51,7 +51,7 @@ jobs:
           printf 'Verified existing prerelease %s at %s. No release changes made.\n' "$RELEASE_TAG" "$RELEASE_COMMIT"
 
   resolve:
-    if: github.repository == 'techiewonk/aio-research' && (github.ref_type == 'tag' || github.event_name == 'workflow_dispatch')
+    if: github.repository == 'techiewonk/aio-deep-research' && (github.ref_type == 'tag' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.target.outputs.tag }}
@@ -115,7 +115,7 @@ jobs:
           node --input-type=module <<'NODE'
           import { readFileSync } from "node:fs";
           const { name, version } = JSON.parse(readFileSync("package.json", "utf8"));
-          if (name !== "aio-research" || `v${version}` !== process.env.RELEASE_TAG) {
+          if (name !== "aio-deep-research" || `v${version}` !== process.env.RELEASE_TAG) {
             throw new Error("Package name or version does not match the release tag.");
           }
           NODE
@@ -130,13 +130,13 @@ jobs:
           set -euo pipefail
           dir="$RUNNER_TEMP/github-beta"
           mkdir "$dir"
-          file="aio-research-${RELEASE_TAG#v}.tgz"
+          file="aio-deep-research-${RELEASE_TAG#v}.tgz"
           npm pack --ignore-scripts --pack-destination "$dir" --json > "$RUNNER_TEMP/pack.json"
           node scripts/check-package.mjs < "$RUNNER_TEMP/pack.json"
           consumer="$RUNNER_TEMP/consumer"
           npm install --prefix "$consumer" --offline --ignore-scripts --no-audit --no-fund --no-save --package-lock=false "$dir/$file"
-          "$consumer/node_modules/.bin/aio-research" validate
-          pilot="$consumer/node_modules/aio-research/examples/synthetic-experiment/pilot.mjs"
+          "$consumer/node_modules/.bin/aio-deep-research" validate
+          pilot="$consumer/node_modules/aio-deep-research/examples/synthetic-experiment/pilot.mjs"
           node "$pilot" run "$consumer/synthetic-run"
           node "$pilot" verify "$consumer/synthetic-run"
           (cd "$dir" && sha256sum "$file" > "$file.sha256")
@@ -169,7 +169,7 @@ jobs:
         working-directory: ${{ runner.temp }}/github-beta
         run: |
           set -euo pipefail
-          file="aio-research-${RELEASE_TAG#v}.tgz"
+          file="aio-deep-research-${RELEASE_TAG#v}.tgz"
           ref=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" --jq '.object | select(.type == "commit") | .sha')
           test "$ref" = "$RELEASE_COMMIT"
           sha256sum --check "$file.sha256"
@@ -181,7 +181,7 @@ jobs:
             flags=(--latest)
           fi
           gh release create "$RELEASE_TAG" "$file" "$file.sha256" --repo "$GITHUB_REPOSITORY" \
-            --verify-tag "${flags[@]}" --title "aio-research $RELEASE_TAG" \
+            --verify-tag "${flags[@]}" --title "aio-deep-research $RELEASE_TAG" \
             --notes "Verified archive and SHA-256 checksum. See the changelog in the tagged source. npm publication is a separate step."
 
   dispatch-marketplace:

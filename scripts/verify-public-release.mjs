@@ -6,10 +6,10 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const repo = 'techiewonk/aio-research';
+const repo = 'techiewonk/aio-deep-research';
 const registry = 'https://registry.npmjs.org';
 const api = `https://api.github.com/repos/${repo}`;
-const assetsOrigin = 'https://github.com/techiewonk/aio-research/releases/download';
+const assetsOrigin = 'https://github.com/techiewonk/aio-deep-research/releases/download';
 const hash = (bytes, algorithm, format = 'hex') => createHash(algorithm).update(bytes).digest(format);
 
 const tagPattern = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-beta\.(0|[1-9]\d*))?$/u;
@@ -27,7 +27,7 @@ export async function discoverRelease(tag, get = request, resolve = resolveTag) 
   assert.match(resolved, tagPattern, 'Unexpected public release tag');
   assert((tag ? resolved === tag : !resolved.includes('-')) && release.draft === false, 'Expected public release not found');
   const version = resolved.slice(1);
-  const asset = release.assets.find(item => item.name === `aio-research-${version}.tgz`);
+  const asset = release.assets.find(item => item.name === `aio-deep-research-${version}.tgz`);
   assert.match(asset?.digest ?? '', /^sha256:[a-f0-9]{64}$/u, 'Public archive metadata has no SHA-256');
   const candidate = { version, sha256: asset.digest.slice(7), commit: await resolve(resolved) };
   validateCandidate(candidate);
@@ -51,7 +51,7 @@ async function request(url, { json = false } = {}) {
   for (let i = 0; i < 4; i++) {
     const parsed = new URL(url);
     assert(parsed.protocol === 'https:' && allowedHosts.has(parsed.host) && !parsed.username && !parsed.password, 'Unexpected download host');
-    const response = await fetch(parsed, { redirect: 'manual', signal: AbortSignal.timeout(30_000), headers: { 'User-Agent': 'aio-research-public-smoke' } });
+    const response = await fetch(parsed, { redirect: 'manual', signal: AbortSignal.timeout(30_000), headers: { 'User-Agent': 'aio-deep-research-public-smoke' } });
     if ([301, 302, 303, 307, 308].includes(response.status)) {
       const location = response.headers.get('location');
       await response.body?.cancel();
@@ -109,7 +109,7 @@ export function checkArchiveEntries(paths, types) {
     assert(!names.has(entry.toLowerCase().replace(/\/$/u, '')), 'Archive contains duplicate paths');
     names.add(entry.toLowerCase().replace(/\/$/u, ''));
   }
-  for (const expected of ['package/package.json', 'package/bin/aio-research.mjs', 'package/examples/synthetic-experiment/pilot.mjs']) {
+  for (const expected of ['package/package.json', 'package/bin/aio-deep-research.mjs', 'package/examples/synthetic-experiment/pilot.mjs']) {
     assert(paths.includes(expected), 'Expected file is missing from package');
   }
 }
@@ -128,10 +128,10 @@ async function smoke(root, bytes, candidate) {
   const npm = process.platform === 'win32' ? process.execPath : 'npm';
   const prefix = process.platform === 'win32' ? [join(dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js')] : [];
   requireSuccess(npm, [...prefix, 'install', archive, '--prefix', root, '--cache', join(root, 'cache'), '--offline', '--ignore-scripts', '--no-audit', '--no-fund', '--no-save', '--package-lock=false'], options, 'Offline clean package installation failed');
-  const installed = join(root, 'node_modules', 'aio-research');
+  const installed = join(root, 'node_modules', 'aio-deep-research');
   const manifest = JSON.parse(await readFile(join(installed, 'package.json'), 'utf8'));
-  assert(manifest.name === 'aio-research' && manifest.version === candidate.version, 'Installed package identity differs');
-  const cli = join(installed, 'bin', 'aio-research.mjs');
+  assert(manifest.name === 'aio-deep-research' && manifest.version === candidate.version, 'Installed package identity differs');
+  const cli = join(installed, 'bin', 'aio-deep-research.mjs');
   const pilot = join(installed, 'examples', 'synthetic-experiment', 'pilot.mjs');
   const output = join(root, 'synthetic-output');
   const packs = requireSuccess(process.execPath, [cli, 'list', '--packs'], options, 'Installed CLI failed to list packs');
@@ -157,7 +157,7 @@ export async function verifyPublicRelease(candidate, { requireLatest = false } =
   validateCandidate(candidate);
   const { version, commit, sha256 } = candidate;
   const tag = `v${version}`;
-  const archive = `aio-research-${version}.tgz`;
+  const archive = `aio-deep-research-${version}.tgz`;
   const paths = { github: { status: 'not checked' }, npm: { status: 'not checked' } };
   const receipt = { schemaVersion: 1, checkedAt: new Date().toISOString(), version, tag, commit, sha256, platform: process.platform, node: process.version, paths };
   const root = await mkdtemp(join(tmpdir(), 'aio-public-smoke-'));
@@ -183,15 +183,15 @@ export async function verifyPublicRelease(candidate, { requireLatest = false } =
     });
     await check('npm', async () => {
       const [release, tags] = await Promise.all([
-        request(`${registry}/aio-research/${version}`, { json: true }),
-        request(`${registry}/-/package/aio-research/dist-tags`, { json: true }),
+        request(`${registry}/aio-deep-research/${version}`, { json: true }),
+        request(`${registry}/-/package/aio-deep-research/dist-tags`, { json: true }),
       ]);
-      const expected = `${registry}/aio-research/-/${archive}`;
-      assert(release.name === 'aio-research' && release.version === version && release.dist.tarball === expected, 'Expected pinned npm release not found');
+      const expected = `${registry}/aio-deep-research/-/${archive}`;
+      assert(release.name === 'aio-deep-research' && release.version === version && release.dist.tarball === expected, 'Expected pinned npm release not found');
       if (requireLatest) assert.equal(tags.latest, version, 'npm latest differs from the discovered stable GitHub release');
       const bytes = await request(expected);
       checkNpmBytes(bytes, release.dist.integrity, candidate);
-      return { url: `https://www.npmjs.com/package/aio-research/v/${version}`, artifactDigests: await smoke(join(root, 'npm'), bytes, candidate) };
+      return { url: `https://www.npmjs.com/package/aio-deep-research/v/${version}`, artifactDigests: await smoke(join(root, 'npm'), bytes, candidate) };
     });
   } finally {
     await rm(root, { force: true, recursive: true });

@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import test from "node:test";
 
-const cli = fileURLToPath(new URL("../bin/aio-research.mjs", import.meta.url));
+const cli = fileURLToPath(new URL("../bin/aio-deep-research.mjs", import.meta.url));
 const skill = "research-paper-retrieval";
 const starter = [skill, "research-statistical-analysis", "research-figure-planning"];
 const engineering = ["research-software-selection", "research-code-testing", "research-code-verification"];
@@ -16,7 +16,7 @@ function run(...args) {
 }
 
 async function workspace(t) {
-  const folder = await mkdtemp(join(tmpdir(), "aio-research-test-"));
+  const folder = await mkdtemp(join(tmpdir(), "aio-deep-research-test-"));
   t.after(() => rm(folder, { recursive: true, force: true }));
   return folder;
 }
@@ -151,7 +151,7 @@ test("invalid catalog pack reference prevents project writes", async t => {
   const project = await workspace(t);
   await mkdir(join(packageCopy, "bin"));
   await mkdir(join(packageCopy, "catalog"));
-  const copiedCli = join(packageCopy, "bin", "aio-research.mjs");
+  const copiedCli = join(packageCopy, "bin", "aio-deep-research.mjs");
   await cp(cli, copiedCli);
   const catalog = JSON.parse(await readFile(new URL("../catalog/skills.json", import.meta.url), "utf8"));
   catalog.packs[1].skills.push("unknown-bundle");

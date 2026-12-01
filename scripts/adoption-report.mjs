@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
 import { validateCandidate } from './verify-public-release.mjs';
-const repoApi = 'https://api.github.com/repos/techiewonk/aio-research';
+const repoApi = 'https://api.github.com/repos/techiewonk/aio-deep-research';
 const day = 86_400_000;
 
 export function technicalStatus(receipt, approved, now = Date.now()) {
@@ -29,7 +29,7 @@ export function makeDraft(receipt, approved, now) {
   const heading = ['# Draft launch kit', '', '**Internal draft. Do not post without maintainer approval and a completed opt-in beta.**', '', `Technical gates: ${status}.`];
   if (status !== 'pass') return [...heading, '', 'No install links are included. Fix or recheck the release before drafting public copy.', ''].join('\n');
   const version = approved.version;
-  return [...heading, '', `- Version: \`v${version}\``, `- Commit: \`${approved.commit}\``, `- Archive SHA-256: \`${approved.sha256}\``, `- Consumer verification: ${receipt.checkedAt} (${receipt.platform}, ${receipt.node})`, '', '## Draft README or release intro', '', 'Give a reviewer a result they can check. Run the synthetic paired experiment, trace the claim to its evidence, and check that modifying the disposable table causes verification to fail. Requires Node 22+. This demonstrates deterministic replay, not scientific validity.', '', `- [GitHub release and checksum](https://github.com/techiewonk/aio-research/releases/tag/v${version})`, `- [Pinned npm version](https://www.npmjs.com/package/aio-research/v/${version})`, `- [Versioned walkthrough](https://github.com/techiewonk/aio-research/blob/${approved.commit}/examples/synthetic-experiment/README.md)`, '', '## Draft opt-in beta invite', '', 'I maintain aio-research and am testing a short research handoff exercise. If you are interested, try the versioned walkthrough and tell me where you had to pause or guess. No account or research data is needed. Please redact error reports.', '', '## Before posting', '', '- [ ] Independent tester rechecks the delivery paths.', '- [ ] Beta thresholds pass, including a reviewer tracing the claim and observing tamper rejection.', '- [ ] Maintainer confirms support capacity, venue rules, ownership disclosure and approval.', ''].join('\n');
+  return [...heading, '', `- Version: \`v${version}\``, `- Commit: \`${approved.commit}\``, `- Archive SHA-256: \`${approved.sha256}\``, `- Consumer verification: ${receipt.checkedAt} (${receipt.platform}, ${receipt.node})`, '', '## Draft README or release intro', '', 'Give a reviewer a result they can check. Run the synthetic paired experiment, trace the claim to its evidence, and check that modifying the disposable table causes verification to fail. Requires Node 22+. This demonstrates deterministic replay, not scientific validity.', '', `- [GitHub release and checksum](https://github.com/techiewonk/aio-deep-research/releases/tag/v${version})`, `- [Pinned npm version](https://www.npmjs.com/package/aio-deep-research/v/${version})`, `- [Versioned walkthrough](https://github.com/techiewonk/aio-deep-research/blob/${approved.commit}/examples/synthetic-experiment/README.md)`, '', '## Draft opt-in beta invite', '', 'I maintain aio-deep-research and am testing a short research handoff exercise. If you are interested, try the versioned walkthrough and tell me where you had to pause or guess. No account or research data is needed. Please redact error reports.', '', '## Before posting', '', '- [ ] Independent tester rechecks the delivery paths.', '- [ ] Beta thresholds pass, including a reviewer tracing the claim and observing tamper rejection.', '- [ ] Maintainer confirms support capacity, venue rules, ownership disclosure and approval.', ''].join('\n');
 }
 
 function validateTally(tally) {
@@ -75,7 +75,7 @@ export function makeDigest(receipt, approved, metrics, tally = null, now) {
 }
 
 async function json(url, token) {
-  const headers = { 'User-Agent': 'aio-research-adoption-metrics' };
+  const headers = { 'User-Agent': 'aio-deep-research-adoption-metrics' };
   if (token) {
     assert(new URL(url).origin === 'https://api.github.com');
     headers.Authorization = `Bearer ${token}`;
@@ -94,7 +94,7 @@ export async function snapshot(now = new Date(), trafficToken) {
   const start = ymd(today - 7 * day);
   const end = ymd(today - day);
   const [repo, npm, views, clones] = await Promise.all([
-    json(repoApi), json(`https://api.npmjs.org/downloads/point/${start}:${end}/aio-research`),
+    json(repoApi), json(`https://api.npmjs.org/downloads/point/${start}:${end}/aio-deep-research`),
     trafficToken ? json(`${repoApi}/traffic/views`, trafficToken) : null,
     trafficToken ? json(`${repoApi}/traffic/clones`, trafficToken) : null,
   ]);

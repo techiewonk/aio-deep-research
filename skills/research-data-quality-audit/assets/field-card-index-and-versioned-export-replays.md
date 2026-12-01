@@ -1,6 +1,6 @@
 # Held metadata audit replay
 
-From the `aio-research` checkout root, run:
+From the `aio-deep-research` checkout root, run:
 
 ```sh
 node --test test/research-data-quality-audit/scripts/check-opaque-metadata-ledgers-and-offsets.test.mjs

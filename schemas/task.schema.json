@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "aio-research local task receipt v1",
+  "title": "aio-deep-research local task receipt v1",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "id", "revision", "phase", "route", "objective", "outputs", "openFindings"],

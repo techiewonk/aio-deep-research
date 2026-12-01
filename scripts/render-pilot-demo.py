@@ -46,7 +46,7 @@ def frame(number, title, description, rows, details, faces, command=None):
 
     draw.rounded_rectangle((18, 18, WIDTH - 19, HEIGHT - 19), radius=17, fill="#111e30", outline=EDGE, width=2)
     draw.line((19, 61, WIDTH - 20, 61), fill=EDGE, width=1)
-    label(42, 34, "aio-research  /  synthetic pilot", small, MUTED)
+    label(42, 34, "aio-deep-research  /  synthetic pilot", small, MUTED)
     label(750, 34, f"0{number} / 04", small, ACCENT)
     label(42, 84, title, large)
     label(43, 122, description, small, MUTED)
@@ -87,7 +87,7 @@ def main():
     options = parser.parse_args()
     faces = fonts(options.font)
     pilot = "examples/synthetic-experiment/pilot.mjs"
-    catalog = {entry["id"]: entry for entry in cli("bin/aio-research.mjs", "list", "--json")}
+    catalog = {entry["id"]: entry for entry in cli("bin/aio-deep-research.mjs", "list", "--json")}
     with tempfile.TemporaryDirectory(dir=options.scratch, prefix="aio-readme-") as temporary:
         output = Path(temporary) / "aio-demo-output"
         run = cli(pilot, "run", str(output))

@@ -1,6 +1,6 @@
 # Release adoption runbook
 
-Use this before sharing an `aio-research` release. The workflow verifies both public distribution paths and builds a draft kit and a weekly digest. It never releases, posts, messages, or adds tracking to the package.
+Use this before sharing an `aio-deep-research` release. The workflow verifies both public distribution paths and builds a draft kit and a weekly digest. It never releases, posts, messages, or adds tracking to the package.
 
 ## Run it
 

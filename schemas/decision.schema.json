@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "aio-research decision record v1",
+  "title": "aio-deep-research decision record v1",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "taskId", "taskRevision", "recordSha256", "action", "actor", "decision", "expiresAt"],

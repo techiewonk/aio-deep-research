@@ -52,8 +52,8 @@ From the checkout root, run `node --test test/research-checkpoint-resume/checkpo
 
 ## Recover from local command rejection
 
-- For an unknown install pack, run `node bin/aio-research.mjs list --packs` and choose a listed pack before retrying.
-- If an audit omitted `--project`, supply the intended existing project directory explicitly: `node bin/aio-research.mjs audit --project <directory>`.
+- For an unknown install pack, run `node bin/aio-deep-research.mjs list --packs` and choose a listed pack before retrying.
+- If an audit omitted `--project`, supply the intended existing project directory explicitly: `node bin/aio-deep-research.mjs audit --project <directory>`.
 - When `node memory/checkpoint.mjs check <workspace> <checkpoint>` reports a changed file, return to the stage that owns that file and review what changed. Do not replace the checkpoint to clear the failure or treat a new digest as approval.
 
 These are operator instructions. The existing command outputs do not themselves provide the full recovery guidance, so this asset does not close the cross-command recovery acceptance case.

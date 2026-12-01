@@ -10,7 +10,7 @@ if (!Array.isArray(pack?.files) || !pack.files.length) {
   throw new Error("Expected the file list from npm pack --json.");
 }
 const files = new Set(pack.files.map(entry => entry.path));
-const required = ["README.md", "AGENTS.md", "LICENSE", "NOTICE", "bin/aio-research.mjs", "catalog/skills.json"];
+const required = ["README.md", "AGENTS.md", "LICENSE", "NOTICE", "bin/aio-deep-research.mjs", "catalog/skills.json"];
 const manifest = JSON.parse(readFileSync(new URL("package.json", root), "utf8"));
 const standard = new Set(["package.json", "README.md", "LICENSE"]);
 const declarations = manifest.files;

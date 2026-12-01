@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   publish:
-    if: github.repository == 'techiewonk/aio-research' && github.ref == 'refs/heads/main'
+    if: github.repository == 'techiewonk/aio-deep-research' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -73,9 +73,9 @@ jobs:
           site="$RUNNER_TEMP/marketplace-branch"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          tag_exists=false
           if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
-            echo "Tag $tag already exists; the marketplace for this release is already published."
-            exit 0
+            tag_exists=true
           fi
           if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
             git fetch --no-tags origin "$branch"
@@ -88,8 +88,15 @@ jobs:
           fi
           cp -a "$RUNNER_TEMP/marketplace/." "$site/"
           git -C "$site" add -A
-          git -C "$site" commit -q -m "Marketplace for aio-research $RELEASE_VERSION" -m "Built from $RELEASE_COMMIT."
-          git -C "$site" push origin "$branch"
-          git -C "$site" tag "$tag"
-          git -C "$site" push origin "refs/tags/$tag"
-          printf 'Published %s and %s.\n' "$branch" "$tag" >> "$GITHUB_STEP_SUMMARY"
+          if git -C "$site" diff --cached --quiet; then
+            echo "The $branch branch already matches this build."
+          else
+            git -C "$site" commit -q -m "Marketplace for aio-deep-research $RELEASE_VERSION" -m "Built from $RELEASE_COMMIT with tooling from $GITHUB_SHA."
+            git -C "$site" push origin "$branch"
+          fi
+          # A version tag marks the first publication of a release and is never moved.
+          if [[ "$tag_exists" == false ]]; then
+            git -C "$site" tag "$tag"
+            git -C "$site" push origin "refs/tags/$tag"
+          fi
+          printf 'Published %s (tag %s existed: %s).\n' "$branch" "$tag" "$tag_exists" >> "$GITHUB_STEP_SUMMARY"

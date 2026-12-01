@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.0
+
+**aio-research is now aio-deep-research.** The project, npm package, command, plugins, and GitHub repository all use the new name. Skills, skill IDs, packs, and behavior are unchanged.
+
+- **Upgrade from aio-research:**
+  - npm: use `npx aio-deep-research@latest …`. The `aio-research` package is deprecated and gets no new versions.
+  - Command: `aio-research` is now `aio-deep-research`; the old command name is not kept.
+  - Claude Code: `claude plugin marketplace remove aio-research`, then add `https://github.com/techiewonk/aio-deep-research.git#codex-marketplace` and `claude plugin install aio-deep-research@aio-deep-research`. Skills are now called as `/aio-deep-research:<skill>`.
+  - Codex: `codex plugin marketplace remove aio-research`, then `codex plugin marketplace add techiewonk/aio-deep-research --ref codex-marketplace` and `codex plugin add aio-deep-research@aio-deep-research`.
+  - Links to the old GitHub repository redirect to the new one.
+- New guides-only edition, **AIO Deep Research**, for public plugin directories: every skill's written method and worked examples, with no scripts. It is built alongside the full plugins on the `codex-marketplace` branch.
+- New project icon and a privacy note (`PRIVACY.md`): the project collects no data.
+
 ## 0.4.0
 
 - **Install from GitHub in two commands.** Each stable release now publishes prebuilt Claude Code and Codex plugins, with all 82 skills and 21 review roles, to the `codex-marketplace` branch and a `codex-vX.Y.Z` tag. Add it with `claude plugin marketplace add` or `codex plugin marketplace add`; no local build is needed. `scripts/build-marketplace.mjs` builds the layout and the release workflow publishes it.

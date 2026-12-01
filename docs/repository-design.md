@@ -7,7 +7,7 @@ Keep one canonical set of skills under `skills/`. The installer copies selected 
 This is a roadmap, not the current filesystem. Add folders with their first tested use. The [delivery plan](delivery-plan.md) tracks capability coverage and current status; the [skill roadmap](skill-roadmap.md#implementation-and-packaging-boundaries) names planned bundle IDs.
 
 ```text
-aio-research/
+aio-deep-research/
 ├── README.md, AGENTS.md, LICENSE, NOTICE  # Product guidance and legal notices
 ├── package.json, package-lock.json      # npm identity and allowlist
 ├── .github/workflows/                   # CI, package smoke checks, explicit release

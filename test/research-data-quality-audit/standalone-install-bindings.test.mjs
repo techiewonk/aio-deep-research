@@ -7,7 +7,7 @@ import test from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const owner = 'research-data-quality-audit';
-const installer = fileURLToPath(new URL('../../bin/aio-research.mjs', import.meta.url));
+const installer = fileURLToPath(new URL('../../bin/aio-deep-research.mjs', import.meta.url));
 
 // Run the assertions outside the checkout so missing installed imports cannot
 // be satisfied by another skill or by the checkout's working directory.

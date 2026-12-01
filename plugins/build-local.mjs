@@ -2,9 +2,9 @@ import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from "no
 import { dirname, join } from "node:path";
 
 const portableSchema = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json";
-const name = "aio-research";
+const name = "aio-deep-research";
 const description = "Versioned workflows for reproducible research.";
-const author = { name: "aio-research contributors" };
+const author = { name: "aio-deep-research contributors" };
 const writeJson = (file, value) => writeFile(file, `${JSON.stringify(value, null, 2)}\n`, { flag: "wx" });
 
 export async function buildLocalPlugin({ target, destination, pack, roleIds = [], withHook, skillsDirectory, packageRoot }) {
@@ -32,12 +32,12 @@ export async function buildLocalPlugin({ target, destination, pack, roleIds = []
 
 async function materialize({ target, destination, pack, roleIds, withHook, skillsDirectory, packageRoot }) {
   const { version } = JSON.parse(await readFile(join(packageRoot, "package.json"), "utf8"));
-  const pluginDirectory = target === "codex" ? "plugins/aio-research" : ".";
+  const pluginDirectory = target === "codex" ? "plugins/aio-deep-research" : ".";
   const bundle = join(destination, pluginDirectory);
   if (target === "codex") await mkdir(bundle, { recursive: true });
   await cp(join(packageRoot, "LICENSE"), join(bundle, "LICENSE"), { force: false, errorOnExist: true });
   await cp(join(packageRoot, "NOTICE"), join(bundle, "NOTICE"), { force: false, errorOnExist: true });
-  await writeFile(join(bundle, "README.md"), `# aio-research\n\nThis local plugin exposes the ${pack.id} skills for planning, documenting and checking research work. It does not register itself, configure services, or grant permissions. Open a new session after loading the reviewed bundle and invoke only the skill needed for the task. ${withHook ? "The optional startup hook supplies static guidance and does not read project data." : "No hook is included."}\n`, { flag: "wx" });
+  await writeFile(join(bundle, "README.md"), `# aio-deep-research\n\nThis local plugin exposes the ${pack.id} skills for planning, documenting and checking research work. It does not register itself, configure services, or grant permissions. Open a new session after loading the reviewed bundle and invoke only the skill needed for the task. ${withHook ? "The optional startup hook supplies static guidance and does not read project data." : "No hook is included."}\n`, { flag: "wx" });
   const skills = join(bundle, "skills");
   await mkdir(skills);
   for (const id of pack.skills) {
@@ -65,7 +65,7 @@ async function materialize({ target, destination, pack, roleIds, withHook, skill
     await writeJson(join(bundle, ".codex-plugin", "plugin.json"), { name, version, description, skills: "./skills/" });
     const marketplace = join(destination, ".agents", "plugins");
     await mkdir(marketplace, { recursive: true });
-    await writeJson(join(marketplace, "marketplace.json"), { name: "aio-research-local", plugins: [{ name,
+    await writeJson(join(marketplace, "marketplace.json"), { name: "aio-deep-research-local", plugins: [{ name,
       source: { source: "local", path: `./${pluginDirectory}` }, policy: { installation: "AVAILABLE", authentication: "ON_INSTALL" }, category: "Research",
     }] });
   }

@@ -1,6 +1,6 @@
 {
-  "name": "aio-research",
-  "version": "0.4.0",
+  "name": "aio-deep-research",
+  "version": "1.0.0",
   "description": "Installable skills and workflows for reproducible research, research software, and publication.",
   "type": "module",
   "license": "Apache-2.0",
@@ -8,7 +8,7 @@
     "node": ">=22"
   },
   "bin": {
-    "aio-research": "bin/aio-research.mjs"
+    "aio-deep-research": "bin/aio-deep-research.mjs"
   },
   "files": [
     "bin/",
@@ -50,15 +50,15 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/techiewonk/aio-research.git"
+    "url": "git+https://github.com/techiewonk/aio-deep-research.git"
   },
   "bugs": {
-    "url": "https://github.com/techiewonk/aio-research/issues"
+    "url": "https://github.com/techiewonk/aio-deep-research/issues"
   },
-  "homepage": "https://github.com/techiewonk/aio-research#readme",
+  "homepage": "https://github.com/techiewonk/aio-deep-research#readme",
   "scripts": {
     "test": "node --test",
-    "validate": "node bin/aio-research.mjs validate"
+    "validate": "node bin/aio-deep-research.mjs validate"
   },
   "publishConfig": {
     "access": "public"

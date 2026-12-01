@@ -22,7 +22,7 @@ test('requires a stable or beta version and exact commit and checksum', () => {
 test('discovers future stable and explicit beta releases from public metadata', async () => {
   const get = async url => {
     const version = url.endsWith('/latest') ? '7.8.9' : '8.0.0-beta.2';
-    return { tag_name: `v${version}`, draft: false, assets: [{ name: `aio-research-${version}.tgz`, digest: `sha256:${candidate.sha256}` }] };
+    return { tag_name: `v${version}`, draft: false, assets: [{ name: `aio-deep-research-${version}.tgz`, digest: `sha256:${candidate.sha256}` }] };
   };
   const resolve = async () => candidate.commit;
   assert.deepEqual(await discoverRelease(undefined, get, resolve), { ...candidate, version: '7.8.9' });
@@ -39,7 +39,7 @@ test('npm bytes must match both npm integrity and the pinned GitHub digest', () 
 });
 
 test('archive entries reject traversal, links and case-insensitive duplicates', () => {
-  const paths = ['package/package.json', 'package/bin/aio-research.mjs', 'package/examples/synthetic-experiment/pilot.mjs'];
+  const paths = ['package/package.json', 'package/bin/aio-deep-research.mjs', 'package/examples/synthetic-experiment/pilot.mjs'];
   assert.doesNotThrow(() => checkArchiveEntries(paths, ['-', '-', '-']));
   assert.throws(() => checkArchiveEntries([...paths, 'package/../outside'], ['-', '-', '-', '-']), /Unsafe/);
   assert.throws(() => checkArchiveEntries(paths, ['-', 'l', '-']), /link/);

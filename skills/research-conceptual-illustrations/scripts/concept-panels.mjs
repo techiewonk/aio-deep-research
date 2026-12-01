@@ -19,7 +19,7 @@ try {
     throw new Error("Expected a version 1 conceptual brief with three valid panels.");
   }
   const title = escape(brief.title);
-  const provenance = { kind: "conceptual", generator: "aio-research/concept-panels-v1", briefRevision: brief.briefRevision,
+  const provenance = { kind: "conceptual", generator: "aio-deep-research/concept-panels-v1", briefRevision: brief.briefRevision,
     briefSha256: sha(bytes), rendererSha256: sha(readFileSync(new URL(import.meta.url))) };
   const panels = brief.panels.map(({ label, icon }, index) => `<g transform="translate(${120 + 210 * index} 112)">
 <rect x="-94" y="-58" width="188" height="118" rx="10" fill="#f6f6f6"/>

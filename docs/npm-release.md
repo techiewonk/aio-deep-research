@@ -4,7 +4,7 @@ The npm release uses the exact tarball from the matching GitHub Release. Stable 
 
 ## Verify the archive before publishing
 
-Download `aio-research-VERSION.tgz` and its checksum from the [matching GitHub release](https://github.com/techiewonk/aio-research/releases), using the exact release version. Verify the SHA-256 and confirm the tag points to the reviewed source. The package checks and synthetic pilot must pass against the exact tarball. Keep source-only research records and private data out of the archive. Do not regenerate different bytes for npm.
+Download `aio-deep-research-VERSION.tgz` and its checksum from the [matching GitHub release](https://github.com/techiewonk/aio-deep-research/releases), using the exact release version. Verify the SHA-256 and confirm the tag points to the reviewed source. The package checks and synthetic pilot must pass against the exact tarball. Keep source-only research records and private data out of the archive. Do not regenerate different bytes for npm.
 
 ## First npm publication
 
@@ -15,8 +15,8 @@ If you prefer an interactive first publish, verify name eligibility and authenti
 ```sh
 npm login --registry https://registry.npmjs.org/
 npm whoami --registry https://registry.npmjs.org/
-npm publish ./aio-research-0.1.0.tgz --registry https://registry.npmjs.org/ --tag latest --access public --ignore-scripts
-npm view aio-research dist-tags --registry https://registry.npmjs.org/
+npm publish ./aio-deep-research-0.1.0.tgz --registry https://registry.npmjs.org/ --tag latest --access public --ignore-scripts
+npm view aio-deep-research dist-tags --registry https://registry.npmjs.org/
 ```
 
 Complete any authenticator prompt in your terminal. Do not send codes or registry credentials in chat. If a version exists, compare its registry archive digest before using it; do not overwrite or reuse a published version.
@@ -28,7 +28,7 @@ On the npm package, a maintainer configures a GitHub Actions trusted publisher:
 | Field | Value |
 |---|---|
 | Organization or user | `techiewonk` |
-| Repository | `aio-research` |
+| Repository | `aio-deep-research` |
 | Workflow filename | `npm-release.yml` |
 | Environment | `npm-release` |
 | Allowed action | Direct publishing |

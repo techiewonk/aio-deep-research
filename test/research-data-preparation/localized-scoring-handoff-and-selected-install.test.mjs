@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const owner = 'research-data-preparation';
 const script = 'check-survey-handoff-and-keyed-materialization.mjs';
-const installer = fileURLToPath(new URL('../../bin/aio-research.mjs', import.meta.url));
+const installer = fileURLToPath(new URL('../../bin/aio-deep-research.mjs', import.meta.url));
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 function runNode(cwd, args) {

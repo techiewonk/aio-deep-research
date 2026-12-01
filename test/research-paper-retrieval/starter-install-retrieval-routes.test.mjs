@@ -141,7 +141,7 @@ test('the actual offline starter install replays both retrieval routes without s
   const workspace = mkdtempSync(join(parent, 'aio-starter-retrieval-'));
   t.after(() => rmSync(workspace, { recursive: true, force: true }));
   const project = realpathSync(workspace);
-  const install = run(project, '--import', guards(), fromRoot('bin/aio-research.mjs'), 'install', '--pack', 'starter', '--project', project);
+  const install = run(project, '--import', guards(), fromRoot('bin/aio-deep-research.mjs'), 'install', '--pack', 'starter', '--project', project);
   assert.ifError(install.error);
   assert.equal(install.status, 0, install.stderr);
   assert.equal(install.stderr, '');
