@@ -61,13 +61,13 @@ Then choose where to use the skills:
 
 | You use… | Go to |
 |---|---|
-| <img src="https://img.shields.io/badge/-Claude%20Code-d97757" alt="" /> **Claude Code** | [Build and load the plugin](#claude-code) |
-| <img src="https://img.shields.io/badge/-Codex-10a37f" alt="" /> **Codex** | [Build and install the plugin](#codex) |
+| <img src="https://img.shields.io/badge/-Claude%20Code-d97757" alt="" /> **Claude Code** | [Install from GitHub in two commands](#claude-code) |
+| <img src="https://img.shields.io/badge/-Codex-10a37f" alt="" /> **Codex** | [Install from GitHub in two commands](#codex) |
 | Any other agent, or no agent | [Copy skills into a project](#copy-skills) |
 
 ### Choose a pack
 
-Every setup accepts the same selector. Leave it out to get the starter pack.
+The GitHub marketplace installs everything: all 82 skills and the 21 review roles. To install less, build a plugin locally or copy skills into a project with one of these selectors. Leave it out to get the starter pack.
 
 | Selector | What you get |
 |---|---|
@@ -82,32 +82,34 @@ Every setup accepts the same selector. Leave it out to get the starter pack.
 
 ## 🟠 Use it with Claude Code
 
+Install straight from GitHub with all skills and the review roles:
+
 ```sh
-# 1. Build the plugin into a new folder
-npx --yes aio-research@latest plugin --target claude-code --output ./aio-claude
-
-# 2. Optional: check it
-claude plugin validate ./aio-claude --strict
-
-# 3. Start Claude Code with it
-claude --plugin-dir ./aio-claude
+claude plugin marketplace add https://github.com/techiewonk/aio-research.git#codex-marketplace
+claude plugin install aio-research@aio-research
 ```
 
-Then ask in plain language, for example *"find recent papers on sleep and memory consolidation and keep the search log"*, or call a skill directly:
+Start a new session, then ask in plain language, for example *"find recent papers on sleep and memory consolidation and keep the search log"*, or call a skill directly:
 
 ```text
 /aio-research:research-paper-retrieval
 /aio-research:research-statistical-analysis
 ```
 
-<details>
-<summary><b>Options for the Claude Code build</b></summary>
+To update after a new release, run `claude plugin marketplace update aio-research`. To stay on one version, add it with `#codex-v0.3.0` instead of `#codex-marketplace`. Skills that need external tools or network access still ask for permission as usual.
 
-- `--all --with-roles` includes every skill plus the review roles as native Claude Code agents.
-- `--pack research-engineering` builds that pack instead of the starter pack.
+<details>
+<summary><b>Build it locally instead (choose a pack, add the startup hook)</b></summary>
+
+```sh
+npx --yes aio-research@latest plugin --target claude-code --output ./aio-claude
+claude plugin validate ./aio-claude --strict    # optional check
+claude --plugin-dir ./aio-claude                 # start a session with it
+```
+
+- Builds the starter pack by default; use `--pack research-engineering`, or `--all --with-roles` for every skill plus the review roles as native agents.
 - `--with-hook` adds a `SessionStart` hook with short, static guidance. It does not read project data or approve actions.
-- Nothing is registered globally. Rebuild the folder to change packs or to update.
-- Skills that need external tools or network access still ask for permission as usual.
+- `--plugin-dir` loads the folder for that session only; nothing is registered globally.
 
 </details>
 
@@ -117,26 +119,30 @@ Then ask in plain language, for example *"find recent papers on sleep and memory
 
 ## 🟢 Use it with Codex
 
+Install straight from GitHub with all skills and the review roles:
+
 ```sh
-# 1. Build the plugin (a local marketplace plus the plugin)
-npx --yes aio-research@latest plugin --target codex --output ./aio-codex
-
-# 2. Register and install it
-codex plugin marketplace add ./aio-codex
-codex plugin add aio-research@aio-research-local
-
-# 3. Confirm: it should show "installed, enabled"
-codex plugin list --marketplace aio-research-local
+codex plugin marketplace add techiewonk/aio-research --ref codex-marketplace
+codex plugin add aio-research@aio-research
+codex plugin list --marketplace aio-research    # should show "installed, enabled"
 ```
 
 Start a **new Codex session**, then ask for a research task in plain language or name the skill you want, such as `research-paper-retrieval`.
 
-<details>
-<summary><b>Options and testing tips for Codex</b></summary>
+To update after a new release, run `codex plugin marketplace upgrade`. To stay on one version, add it with `--ref codex-v0.3.0` instead.
 
-- `--all --with-roles` includes every skill plus the review roles as portable role documents.
-- To try it without touching your normal setup, point `CODEX_HOME` at a new empty folder before step 2.
+<details>
+<summary><b>Build it locally instead (choose a pack, work offline)</b></summary>
+
+```sh
+npx --yes aio-research@latest plugin --target codex --output ./aio-codex
+codex plugin marketplace add ./aio-codex
+codex plugin add aio-research@aio-research-local
+```
+
+- Builds the starter pack by default; use `--pack research-engineering`, or `--all --with-roles` for every skill plus the review roles as portable role documents.
 - `--with-hook` is for Claude Code only; Codex builds reject it.
+- To try either route without touching your normal setup, point `CODEX_HOME` at a new empty folder first.
 
 </details>
 
@@ -252,7 +258,7 @@ It never calls an AI model; it gives skills (methods plus local scripts) to the 
 <details>
 <summary><b>Will it change my Claude Code or Codex settings?</b></summary>
 
-Building a plugin only writes a new folder. Claude Code loads it for a session with `--plugin-dir`; Codex installs it only when you run `codex plugin add`. Nothing is registered globally, and no permissions are granted.
+Only when you ask it to. Installing from the GitHub marketplace adds one marketplace entry and one plugin to your Claude Code or Codex settings, which you can remove with the host's `marketplace remove` command. A local build only writes a new folder, and `--plugin-dir` loads it for one session. aio-research grants no permissions and enables no hooks unless you build with `--with-hook`.
 </details>
 
 <details>

@@ -2,9 +2,22 @@
 
 The same canonical skills can be built into two local plugin formats. Building creates a new folder. It does not register a marketplace, change global settings, grant permissions or invoke a model. By default it selects the three-skill starter pack. Use `--pack research-engineering` for that pack or `--all` to explicitly include every skill. Role definitions are omitted by default. Use `--all --with-roles` to include all 21. With a smaller pack, only roles whose mapped skills are all present are included. Claude Code receives native `agents/` definitions; Codex receives portable `roles/` documents, not automatically registered subagents.
 
+## Install from GitHub
+
+Each stable release publishes prebuilt plugins, with every skill and role, to the `codex-marketplace` branch and a `codex-vX.Y.Z` tag. The release workflow builds them from the tagged source with `scripts/build-marketplace.mjs`.
+
+| Host | Add the marketplace | Install | Update |
+|---|---|---|---|
+| Codex | `codex plugin marketplace add techiewonk/aio-research --ref codex-marketplace` | `codex plugin add aio-research@aio-research` | `codex plugin marketplace upgrade` |
+| Claude Code | `claude plugin marketplace add https://github.com/techiewonk/aio-research.git#codex-marketplace` | `claude plugin install aio-research@aio-research` | `claude plugin marketplace update aio-research` |
+
+Pin a version with `--ref codex-v0.3.0` (Codex) or `#codex-v0.3.0` (Claude Code). Both hosts were tested installing from this branch in isolated configurations. Use a local build, below, to choose a pack, add the Claude Code startup hook, or work offline.
+
+## Build locally
+
 The commands below run from a checkout. Without one, replace `node bin/aio-research.mjs` with `npx --yes aio-research@latest`; the README has the same steps in that form.
 
-## Claude Code
+### Claude Code
 
 From the repository root, with a new output path:
 
@@ -16,7 +29,7 @@ claude --plugin-dir ./aio-claude
 
 In a new session, use a namespaced skill such as `/aio-research:research-paper-retrieval`. Add `--with-hook` to the **build** command only if you want the included `SessionStart` hook. It adds static guidance and does not inspect project data, start workers or approve actions. Skills that require external tools or permitted retrieval still need separate authorization.
 
-## Codex
+### Codex
 
 ```sh
 node bin/aio-research.mjs plugin --target codex --output ./aio-codex
