@@ -80,11 +80,11 @@ jobs:
           if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
             git fetch --no-tags origin "$branch"
             git worktree add -B "$branch" "$site" "origin/$branch"
-            git -C "$site" rm -rq --ignore-unmatch .
+            git -C "$site" rm -rqf --ignore-unmatch .
           else
             git worktree add --detach "$site"
             git -C "$site" checkout --orphan "$branch"
-            git -C "$site" rm -rq --ignore-unmatch .
+            git -C "$site" rm -rqf --ignore-unmatch .
           fi
           cp -a "$RUNNER_TEMP/marketplace/." "$site/"
           git -C "$site" add -A
