@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+
+- Two guides are reworded so the Claude directory's scanner no longer mistakes example text for commands: the figure-audit regression guide spells out its A/B/C pass and fail history in words, and the submission-packaging accessibility guide uses an example image name that is not a file in the plugin. The methods are unchanged.
+
 ## 1.0.3
 
 - New terms of use (`TERMS.md`): Apache-2.0 governs use, there is no service or account, no warranty, and the project is independent of Anthropic and OpenAI. Every Claude directory edition and the Codex plugin now link to it, along with the privacy note.

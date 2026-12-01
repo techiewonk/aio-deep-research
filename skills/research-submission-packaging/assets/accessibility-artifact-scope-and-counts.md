@@ -21,7 +21,7 @@ Supply the SHA-256 retained independently when the revision was frozen; do not r
 
 ## Export Markdown findings
 
-Markdown Source 1.0 is a small local ruleset, **not** a generic Markdown or WCAG validator. Use it only for simple fixtures in which the ATX headings express the intended hierarchy and every standalone image is known to be informative. It accepts up to 256 lines of UTF-8: blanks, simple ASCII prose, `#` headings, and standalone image lines such as an `![alt]` label immediately followed by `(figure.png)` with a simple local filename. It rejects unsupported syntax instead of guessing. In particular, do not use it on Markdown with fences, inline formatting, decorative images, or embedded HTML. An absent target is `not-applicable`, not a source pass.
+Markdown Source 1.0 is a small local ruleset, **not** a generic Markdown or WCAG validator. Use it only for simple fixtures in which the ATX headings express the intended hierarchy and every standalone image is known to be informative. It accepts up to 256 lines of UTF-8: blanks, simple ASCII prose, `#` headings, and standalone image lines such as an `![alt]` label immediately followed by `(chart.png)` with a simple local filename. It rejects unsupported syntax instead of guessing. In particular, do not use it on Markdown with fences, inline formatting, decorative images, or embedded HTML. An absent target is `not-applicable`, not a source pass.
 
 The fixture begins with `# Rain diary`, has `### Tuesday` on line 3 under that heading, and an image reference to `rain.png` with empty alternative text on line 6. Run in `csv` mode for the following ordered findings, each with the artifact digest, finding ID and remediation:
 
